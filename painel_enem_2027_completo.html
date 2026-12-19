@@ -594,7 +594,8 @@
       font-size: 13px;
     }
 
-    .session-side button { margin-top: 4px; }
+    .session-actions { display: flex; justify-content: flex-end; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
+    .session-actions .small-btn { margin-top: 0; padding: 5px 8px; font-size: 10px; }
 
     .empty {
       padding: 28px 8px;
@@ -1022,11 +1023,33 @@
         <button class="small-btn" type="button" data-close="removeModal">Fechar</button>
       </div>
       <div class="divider"></div>
-      <p class="sub">Remover este registro do histórico? O XP já conquistado será mantido intacto.</p>
+      <p class="sub">Excluir esta sessão e descontar o XP que ela concedeu?</p>
       <div class="actions" style="justify-content:flex-end; margin-top:14px">
         <button class="small-btn" type="button" data-close="removeModal">Cancelar</button>
-        <button class="btn danger" type="button" id="confirmRemoveBtn">Remover e manter XP</button>
+        <button class="btn danger" type="button" id="confirmRemoveBtn">Excluir sessão e XP</button>
       </div>
+    </div>
+  </div>
+
+  <div class="modal" id="editSessionModal" role="dialog" aria-modal="true" aria-labelledby="editSessionTitle">
+    <div class="modal-box">
+      <div class="row">
+        <h3 id="editSessionTitle">Corrigir sessão</h3>
+        <button class="small-btn" type="button" data-close="editSessionModal">Fechar</button>
+      </div>
+      <div class="divider"></div>
+      <form id="editSessionForm" class="form-grid">
+        <div><label for="editDate">Data</label><input class="field" id="editDate" type="date" required></div>
+        <div><label for="editMinutes">Duração (minutos)</label><input class="field" id="editMinutes" type="number" min="1" max="720" required></div>
+        <div><label for="editSubject">Matéria</label><select class="field" id="editSubject"></select></div>
+        <div><label for="editType">Tipo de estudo</label><select class="field" id="editType"></select></div>
+        <div class="wide"><label for="editDesc">O que você estudou?</label><input class="field" id="editDesc" maxlength="120" required></div>
+        <div><label for="editXp">XP desta sessão</label><input class="field" id="editXp" type="number" min="0" step="1" required></div>
+        <div class="wide actions" style="justify-content:flex-end">
+          <button class="small-btn" type="button" data-close="editSessionModal">Cancelar</button>
+          <button class="btn primary" type="submit">Salvar correção</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1101,6 +1124,7 @@
     let toastTimer = null;
     let resetArmed = false;
     let pendingRemoveId = null;
+    let pendingEditId = null;
 
     const save = () => {
       try {
@@ -1333,7 +1357,10 @@
                   `</div>` +
                   `<div class="session-side">` +
                     `<strong>${minsFmt(Number(s.minutes) || 0)}</strong>` +
-                    `<button class="small-btn" type="button" data-remove="${safe(s.id)}" aria-label="Remover sessão">Remover</button>` +
+                    `<div class="session-actions">` +
+                      `<button class="small-btn" type="button" data-edit="${safe(s.id)}" aria-label="Editar sessão">Editar</button>` +
+                      `<button class="small-btn" type="button" data-remove="${safe(s.id)}" aria-label="Excluir sessão">Excluir</button>` +
+                    `</div>` +
                   `</div>` +
                 `</article>`
             )
@@ -1346,17 +1373,69 @@
           $('removeModal').classList.add('open');
         });
       });
+
+      document.querySelectorAll('[data-edit]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const session = state.sessions.find((s) => String(s.id) === String(b.dataset.edit));
+          if (!session) return;
+          pendingEditId = session.id;
+          $('editDate').value = session.date || todayISO();
+          $('editMinutes').value = Number(session.minutes) || 1;
+          $('editDesc').value = session.desc || '';
+          $('editXp').value = Number(session.xpAdded) || 0;
+          if (![...$('editSubject').options].some((o) => o.value === (session.subject || 'Interdisciplinar'))) {
+            $('editSubject').add(new Option(session.subject || 'Interdisciplinar', session.subject || 'Interdisciplinar'));
+          }
+          if (![...$('editType').options].some((o) => o.value === (session.type || 'Estudo'))) {
+            $('editType').add(new Option(session.type || 'Estudo', session.type || 'Estudo'));
+          }
+          $('editSubject').value = session.subject || 'Interdisciplinar';
+          $('editType').value = session.type || 'Estudo';
+          $('editSessionModal').classList.add('open');
+        });
+      });
     }
 
     $('confirmRemoveBtn').addEventListener('click', () => {
       if (pendingRemoveId !== null) {
+        const removed = state.sessions.find((s) => String(s.id) === String(pendingRemoveId));
+        state.xp = Math.max(0, Number(state.xp) - (Number(removed?.xpAdded) || 0));
         state.sessions = state.sessions.filter((s) => String(s.id) !== String(pendingRemoveId));
         pendingRemoveId = null;
         save();
         render();
-        toast('Registro removido; XP mantido.');
+        toast('Sessão removida e XP associado corrigido.');
       }
       $('removeModal').classList.remove('open');
+    });
+
+    $('editSubject').innerHTML = $('subjectInput').innerHTML;
+    $('editType').innerHTML = $('typeInput').innerHTML;
+    $('editSessionForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const session = state.sessions.find((s) => String(s.id) === String(pendingEditId));
+      if (!session) return;
+      const minutes = Number($('editMinutes').value);
+      const xp = Number($('editXp').value);
+      const desc = $('editDesc').value.trim();
+      if (!Number.isInteger(minutes) || minutes < 1 || minutes > 720 || !Number.isInteger(xp) || xp < 0 || !desc) {
+        toast('Confira a duração, o XP e a descrição.');
+        return;
+      }
+      state.xp = Math.max(0, Number(state.xp) + xp - (Number(session.xpAdded) || 0));
+      Object.assign(session, {
+        date: $('editDate').value,
+        minutes,
+        desc,
+        subject: $('editSubject').value,
+        type: $('editType').value,
+        xpAdded: xp
+      });
+      pendingEditId = null;
+      save();
+      render();
+      $('editSessionModal').classList.remove('open');
+      toast('Sessão corrigida e XP atualizado.');
     });
 
     $('dateInput').value = todayISO();
@@ -1523,7 +1602,7 @@ const timeOf=v=>{const n=Date.parse(v||'');return Number.isFinite(n)?n:0};
 let syncing=false;
 async function pushToCloud(forceFresh=false){if(!navigator.onLine){status('Offline');return}status('Sincronizando…');const s=getState();if(forceFresh||!s.updatedAt)s.updatedAt=new Date().toISOString();localStorage.setItem(K,JSON.stringify(s));sig=localStorage.getItem(K)||'';try{await rpc('enem_sync_write',{p_sync_code:cleanCfg().code,p_payload:s});status('Sincronizado')}catch(e){status('Local · '+e.message)}}
 async function pullFromCloud(){if(!navigator.onLine){status('Offline');return}status('Baixando da nuvem…');try{const cloud=await rpc('enem_sync_read',{p_sync_code:cleanCfg().code});if(cloud&&cloud.payload){localStorage.setItem(K,JSON.stringify(cloud.payload));status('Dados baixados · atualizando');location.reload()}else status('Código não localizado · final '+cleanCfg().code.slice(-6))}catch(e){status('Local · '+e.message)}}
-async function syncNow(interactive=false){if(syncing)return;if(!navigator.onLine){status('Offline');return}if(!cleanCfg().url||!cleanCfg().key||!cleanCfg().code){status('Local · nuvem não configurada');return}syncing=true;status('Sincronizando…');try{const remote=await rpc('enem_sync_read',{p_sync_code:cleanCfg().code});const local=getState();const cloud=remote?.payload||null;if(!cloud){if(hasData(local))await pushToCloud();else status('Código não localizado · final '+cleanCfg().code.slice(-6));return}const localHas=hasData(local),cloudHas=hasData(cloud);if(!localHas&&cloudHas){await pullFromCloud();return}if(localHas&&!cloudHas){await pushToCloud();return}if(signature(local)===signature(cloud)){status('Sincronizado');return}const lt=timeOf(local.updatedAt),ct=timeOf(remote.updated_at||cloud.updatedAt);const localIds=new Set((local.sessions||[]).map(s=>String(s.id)));const cloudIds=new Set((cloud.sessions||[]).map(s=>String(s.id)));const localOnly=(local.sessions||[]).filter(s=>!cloudIds.has(String(s.id)));const cloudOnly=(cloud.sessions||[]).filter(s=>!localIds.has(String(s.id)));const conflict=(localOnly.length>0&&cloudOnly.length>0)||(localOnly.length>0&&ct&&(!lt||ct>=lt))||(cloudOnly.length>0&&lt&&(!ct||lt>=ct));if(conflict){if(interactive){const keepLocal=confirm('Há sessões diferentes neste aparelho e na nuvem. OK = enviar as sessões deste aparelho; Cancelar = baixar as sessões da nuvem.');if(keepLocal)await pushToCloud();else await pullFromCloud()}else status('Sessões diferentes · toque em Sincronizar agora para escolher');return}if(lt&&ct&&lt>ct){await pushToCloud();return}if(ct>lt){await pullFromCloud();return}if(interactive){const keepLocal=confirm('Há dados diferentes neste aparelho e na nuvem. OK = enviar os dados deste aparelho; Cancelar = baixar os dados da nuvem para este aparelho.');if(keepLocal)await pushToCloud();else await pullFromCloud()}else status('Dados diferentes · toque em Sincronizar agora para escolher')}catch(e){status('Local · '+e.message)}finally{syncing=false}}
+async function syncNow(interactive=false){if(syncing)return;if(!navigator.onLine){status('Offline');return}if(!cleanCfg().url||!cleanCfg().key||!cleanCfg().code){status('Local · nuvem não configurada');return}syncing=true;status('Sincronizando…');try{const remote=await rpc('enem_sync_read',{p_sync_code:cleanCfg().code});const local=getState();const cloud=remote?.payload||null;if(!cloud){if(hasData(local))await pushToCloud();else status('Código não localizado · final '+cleanCfg().code.slice(-6));return}const localHas=hasData(local),cloudHas=hasData(cloud);if(!localHas&&cloudHas){await pullFromCloud();return}if(localHas&&!cloudHas){await pushToCloud();return}if(signature(local)===signature(cloud)){status('Sincronizado');return}const lt=timeOf(local.updatedAt),ct=timeOf(remote.updated_at||cloud.updatedAt);const localIds=new Set((local.sessions||[]).map(s=>String(s.id)));const cloudIds=new Set((cloud.sessions||[]).map(s=>String(s.id)));const localOnly=(local.sessions||[]).filter(s=>!cloudIds.has(String(s.id)));const cloudOnly=(cloud.sessions||[]).filter(s=>!localIds.has(String(s.id)));const conflict=localOnly.length>0&&cloudOnly.length>0;if(conflict){if(interactive){const keepLocal=confirm('Há sessões diferentes neste aparelho e na nuvem. OK = enviar as sessões deste aparelho; Cancelar = baixar as sessões da nuvem.');if(keepLocal)await pushToCloud();else await pullFromCloud()}else status('Sessões diferentes · toque em Sincronizar agora para escolher');return}if(lt&&ct&&lt>ct){await pushToCloud();return}if(ct>lt){await pullFromCloud();return}if(interactive){const keepLocal=confirm('Há dados diferentes neste aparelho e na nuvem. OK = enviar os dados deste aparelho; Cancelar = baixar os dados da nuvem para este aparelho.');if(keepLocal)await pushToCloud();else await pullFromCloud()}else status('Dados diferentes · toque em Sincronizar agora para escolher')}catch(e){status('Local · '+e.message)}finally{syncing=false}}
 window.pushToCloud=pushToCloud;window.pullFromCloud=pullFromCloud;
 const bar=document.createElement('section');bar.style='position:fixed;right:12px;bottom:12px;z-index:20;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 24px);background:#121a2c;border:1px solid #293650;border-radius:14px;padding:10px;color:#eef3ff;font:12px system-ui;box-shadow:0 8px 30px #0008';bar.innerHTML='<span id="cloud-status">Offline</span> <button id="cloud-config">Nuvem</button> <button id="cloud-sync">Sincronizar agora</button> <button id="cloud-pull">Baixar da nuvem</button> <button id="cloud-xp">Corrigir XP</button>';document.body.appendChild(bar);
 document.getElementById('cloud-config').onclick=()=>{const c=cfg();const url=prompt('SUPABASE_URL',c.url||'');if(url===null)return;const key=prompt('SUPABASE_ANON_KEY',c.key||'');if(key===null)return;const code=prompt('sync_code (segredo pessoal)',c.code||'');if(code===null)return;localStorage.setItem(C,JSON.stringify({url,key,code}));status('Configuração salva · sincronizando');syncNow(false)};
