@@ -597,11 +597,12 @@
     .session-actions { display: flex; justify-content: flex-end; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
     .session-actions .small-btn { margin-top: 0; padding: 5px 8px; font-size: 10px; }
 
-    .cloud-dock { position: fixed; right: 12px; bottom: 12px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; font: 12px system-ui, sans-serif; }
+    .cloud-dock { position: fixed; right: 12px; bottom: 12px; z-index: 30; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 8px; font: 12px system-ui, sans-serif; }
     .cloud-panel { display: none; flex-direction: column; gap: 7px; width: min(280px, calc(100vw - 24px)); padding: 10px; color: #eef3ff; background: #121a2c; border: 1px solid #293650; border-radius: 14px; box-shadow: 0 8px 30px #0008; }
-    .cloud-dock.open .cloud-panel { display: flex; }
+    .cloud-dock[open] .cloud-panel { display: flex; }
     .cloud-panel .small-btn, .cloud-panel .btn { width: 100%; }
-    .cloud-toggle { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: #eef3ff; background: #121a2c; border: 1px solid #42516b; border-radius: 50%; box-shadow: 0 5px 18px #0008; font-size: 20px; cursor: pointer; }
+    .cloud-toggle { position: relative; display: grid; place-items: center; list-style: none; width: 44px; height: 44px; padding: 0; color: #eef3ff; background: #121a2c; border: 1px solid #42516b; border-radius: 50%; box-shadow: 0 5px 18px #0008; font-size: 20px; cursor: pointer; }
+    .cloud-toggle::-webkit-details-marker { display: none; }
     .cloud-indicator { position: absolute; top: 5px; right: 5px; width: 9px; height: 9px; border: 1px solid #121a2c; border-radius: 50%; background: #9aa7bd; }
     .cloud-indicator[data-state="synced"] { background: #59d6a5; }
     .cloud-indicator[data-state="offline"], .cloud-indicator[data-state="error"] { background: #ff7188; }
@@ -1050,7 +1051,7 @@
       <div class="divider"></div>
       <form id="editSessionForm" class="form-grid">
         <div><label for="editDate">Data</label><input class="field" id="editDate" type="date" required></div>
-        <div><label for="editMinutes">Duração (minutos)</label><input class="field" id="editMinutes" type="number" min="1" max="720" required></div>
+        <div><label for="editMinutes">Duração (minutos)</label><input class="field" id="editMinutes" type="number" min="0" max="720" required></div>
         <div><label for="editSubject">Matéria</label><select class="field" id="editSubject"></select></div>
         <div><label for="editType">Tipo de estudo</label><select class="field" id="editType"></select></div>
         <div class="wide"><label for="editDesc">O que você estudou?</label><input class="field" id="editDesc" maxlength="120" required></div>
@@ -1108,7 +1109,7 @@
       return d.toISOString().slice(0, 10);
     };
 
-    const fresh = () => ({ xp: 0, briniPoints: -30, sessions: [], dailyGoal: 120 });
+    const fresh = () => ({ xp: 0, briniPoints: -30, briniAutoMinutes: 0, sessions: [], dailyGoal: 120 });
 
     function load() {
       try {
@@ -1117,6 +1118,7 @@
         return {
           xp: Number.isFinite(x.xp) ? Math.max(0, x.xp) : 0,
           briniPoints: Number.isFinite(x.briniPoints) ? x.briniPoints : -30,
+          briniAutoMinutes: Number.isFinite(x.briniAutoMinutes) ? Math.max(0, x.briniAutoMinutes) : 0,
           sessions: Array.isArray(x.sessions)
             ? x.sessions.filter((s) => s && typeof s === 'object').map((s) => ({
                 ...s,
@@ -1146,6 +1148,13 @@
         toast('Não foi possível salvar neste navegador.');
       }
     };
+
+    function adjustBriniStudyMinutes(delta) {
+      const before = Math.max(0, Number(state.briniAutoMinutes) || 0);
+      const after = Math.max(0, before + delta);
+      state.briniPoints += Math.floor(after / 60) - Math.floor(before / 60);
+      state.briniAutoMinutes = after;
+    }
 
     const safe = (s) =>
       String(s ?? '').replace(/[&<>"']/g, (c) => ({
@@ -1396,7 +1405,8 @@
           if (!session) return;
           pendingEditId = session.id;
           $('editDate').value = session.date || todayISO();
-          $('editMinutes').value = Number(session.minutes) || 1;
+          const storedMinutes = Number(session.minutes);
+          $('editMinutes').value = Number.isFinite(storedMinutes) ? storedMinutes : 0;
           $('editDesc').value = session.desc || '';
           $('editXp').value = Number(session.xpAdded) || 0;
           if (![...$('editSubject').options].some((o) => o.value === (session.subject || 'Interdisciplinar'))) {
@@ -1416,6 +1426,9 @@
       if (pendingRemoveId !== null) {
         const removed = state.sessions.find((s) => String(s.id) === String(pendingRemoveId));
         state.xp = Math.max(0, Number(state.xp) - (Number(removed?.xpAdded) || 0));
+        if (removed && Object.prototype.hasOwnProperty.call(removed, 'briniTrackedMinutes')) {
+          adjustBriniStudyMinutes(-(Number(removed.briniTrackedMinutes) || 0));
+        }
         state.sessions = state.sessions.filter((s) => String(s.id) !== String(pendingRemoveId));
         pendingRemoveId = null;
         save();
@@ -1425,8 +1438,8 @@
       $('removeModal').classList.remove('open');
     });
 
-    $('editSubject').innerHTML = $('subjectInput').innerHTML;
-    $('editType').innerHTML = $('typeInput').innerHTML;
+    $('editSubject').innerHTML = '<option value="Nenhuma">Nenhuma</option>' + $('subjectInput').innerHTML;
+    $('editType').innerHTML = $('typeInput').innerHTML + '<option value="Não feito">Não feito</option>';
     $('editSessionForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const session = state.sessions.find((s) => String(s.id) === String(pendingEditId));
@@ -1434,11 +1447,16 @@
       const minutes = Number($('editMinutes').value);
       const xp = Number($('editXp').value);
       const desc = $('editDesc').value.trim();
-      if (!Number.isInteger(minutes) || minutes < 1 || minutes > 720 || !Number.isInteger(xp) || xp < 0 || !desc) {
+      if (!Number.isInteger(minutes) || minutes < 0 || minutes > 720 || !Number.isInteger(xp) || xp < 0 || !desc) {
         toast('Confira a duração, o XP e a descrição.');
         return;
       }
       state.xp = Math.max(0, Number(state.xp) + xp - (Number(session.xpAdded) || 0));
+      if (Object.prototype.hasOwnProperty.call(session, 'briniTrackedMinutes')) {
+        const trackedAfter = $('editType').value === 'Não feito' ? 0 : minutes;
+        adjustBriniStudyMinutes(trackedAfter - (Number(session.briniTrackedMinutes) || 0));
+        session.briniTrackedMinutes = trackedAfter;
+      }
       Object.assign(session, {
         date: $('editDate').value,
         minutes,
@@ -1469,9 +1487,11 @@
         desc,
         subject: $('subjectInput').value,
         type: $('typeInput').value,
-        xpAdded: xp
+        xpAdded: xp,
+        briniTrackedMinutes: minutes
       };
       state.sessions.unshift(session);
+      adjustBriniStudyMinutes(minutes);
       $('minutesInput').value = '';
       $('descInput').value = '';
       save();
@@ -1620,14 +1640,13 @@ async function pushToCloud(forceFresh=false){if(!navigator.onLine){status('Offli
 async function pullFromCloud(){if(!navigator.onLine){status('Offline');return}status('Baixando da nuvem…');try{const cloud=await rpc('enem_sync_read',{p_sync_code:cleanCfg().code});if(cloud&&cloud.payload){localStorage.setItem(K,JSON.stringify(cloud.payload));status('Dados baixados · atualizando');location.reload()}else status('Código não localizado · final '+cleanCfg().code.slice(-6))}catch(e){status('Local · '+e.message)}}
 async function syncNow(interactive=false){if(syncing)return;if(!navigator.onLine){status('Offline');return}if(!cleanCfg().url||!cleanCfg().key||!cleanCfg().code){status('Local · nuvem não configurada');return}syncing=true;status('Sincronizando…');try{const remote=await rpc('enem_sync_read',{p_sync_code:cleanCfg().code});const local=getState();const cloud=remote?.payload||null;if(!cloud){if(hasData(local))await pushToCloud();else status('Código não localizado · final '+cleanCfg().code.slice(-6));return}const localHas=hasData(local),cloudHas=hasData(cloud);if(!localHas&&cloudHas){await pullFromCloud();return}if(localHas&&!cloudHas){await pushToCloud();return}if(signature(local)===signature(cloud)){status('Sincronizado');return}const lt=timeOf(local.updatedAt),ct=timeOf(remote.updated_at||cloud.updatedAt);const localIds=new Set((local.sessions||[]).map(s=>String(s.id)));const cloudIds=new Set((cloud.sessions||[]).map(s=>String(s.id)));const localOnly=(local.sessions||[]).filter(s=>!cloudIds.has(String(s.id)));const cloudOnly=(cloud.sessions||[]).filter(s=>!localIds.has(String(s.id)));const conflict=localOnly.length>0&&cloudOnly.length>0;if(conflict){if(interactive){const keepLocal=confirm('Há sessões diferentes neste aparelho e na nuvem. OK = enviar as sessões deste aparelho; Cancelar = baixar as sessões da nuvem.');if(keepLocal)await pushToCloud();else await pullFromCloud()}else status('Sessões diferentes · toque em Sincronizar agora para escolher');return}if(lt&&ct&&lt>ct){await pushToCloud();return}if(ct>lt){await pullFromCloud();return}if(interactive){const keepLocal=confirm('Há dados diferentes neste aparelho e na nuvem. OK = enviar os dados deste aparelho; Cancelar = baixar os dados da nuvem para este aparelho.');if(keepLocal)await pushToCloud();else await pullFromCloud()}else status('Dados diferentes · toque em Sincronizar agora para escolher')}catch(e){status('Local · '+e.message)}finally{syncing=false}}
 window.pushToCloud=pushToCloud;window.pullFromCloud=pullFromCloud;
-const bar=document.createElement('section');bar.id='cloud-dock';bar.className='cloud-dock';bar.innerHTML='<div class="cloud-panel" id="cloud-panel"><span id="cloud-status">Offline</span><button class="small-btn" type="button" id="cloud-config">Configurar nuvem</button><button class="small-btn" type="button" id="cloud-sync">Sincronizar agora</button><button class="small-btn" type="button" id="cloud-pull">Baixar da nuvem</button><button class="small-btn" type="button" id="cloud-xp">Corrigir XP</button></div><button class="cloud-toggle" type="button" id="cloud-toggle" aria-label="Abrir opções da nuvem" aria-expanded="false" title="Opções de sincronização">☁<i class="cloud-indicator" id="cloud-indicator" data-state="offline"></i></button>';document.body.appendChild(bar);
-const cloudToggle=document.getElementById('cloud-toggle');cloudToggle.onclick=()=>{const open=!bar.classList.contains('open');bar.classList.toggle('open',open);cloudToggle.setAttribute('aria-expanded',String(open))};
-document.addEventListener('click',e=>{if(!bar.contains(e.target)){bar.classList.remove('open');cloudToggle.setAttribute('aria-expanded','false')}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){bar.classList.remove('open');cloudToggle.setAttribute('aria-expanded','false')}});
+const bar=document.createElement('details');bar.id='cloud-dock';bar.className='cloud-dock';bar.innerHTML='<summary class="cloud-toggle" id="cloud-toggle" aria-label="Abrir opções da nuvem" title="Opções de sincronização">☁<i class="cloud-indicator" id="cloud-indicator" data-state="offline"></i></summary><div class="cloud-panel" id="cloud-panel"><span id="cloud-status">Offline</span><button class="small-btn" type="button" id="cloud-config">Configurar nuvem</button><button class="small-btn" type="button" id="cloud-sync">Sincronizar agora</button><button class="small-btn" type="button" id="cloud-pull">Baixar da nuvem</button></div>';document.body.appendChild(bar);
+const cloudToggle=document.getElementById('cloud-toggle');bar.addEventListener('toggle',()=>cloudToggle.setAttribute('aria-expanded',String(bar.open)));
+document.addEventListener('click',e=>{if(!bar.contains(e.target))bar.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')bar.open=false});
 document.getElementById('cloud-config').onclick=()=>{const c=cfg();const url=prompt('SUPABASE_URL',c.url||'');if(url===null)return;const key=prompt('SUPABASE_ANON_KEY',c.key||'');if(key===null)return;const code=prompt('sync_code (segredo pessoal)',c.code||'');if(code===null)return;localStorage.setItem(C,JSON.stringify({url,key,code}));status('Configuração salva · sincronizando');syncNow(false)};
 document.getElementById('cloud-sync').onclick=()=>syncNow(true);
 document.getElementById('cloud-pull').onclick=()=>pullFromCloud();
-document.getElementById('cloud-xp').onclick=async()=>{const raw=prompt('Digite o total de XP correto (0 ou mais).',String(getState().xp||0));if(raw===null)return;const n=Number(raw);if(!Number.isInteger(n)||n<0){alert('Digite um XP inteiro igual ou maior que zero.');return}state.xp=n;save();render();clearTimeout(window._cloudDebounce);await pushToCloud(true)};
 let sig=localStorage.getItem(K)||'';setInterval(()=>{const c=cfg();if(!c.url||!c.key||!c.code)return;const v=localStorage.getItem(K)||'';if(v!==sig){sig=v;clearTimeout(window._cloudDebounce);window._cloudDebounce=setTimeout(()=>syncNow(false),1200)}},1800);
 window.addEventListener('online',()=>syncNow(false));window.addEventListener('offline',()=>status('Offline'));if(cfg().url&&cfg().key&&cfg().code){status('Conectando à nuvem…');if(navigator.onLine)setTimeout(()=>syncNow(false),500)}else status('Local · nuvem opcional');
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
