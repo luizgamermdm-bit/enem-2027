@@ -1072,6 +1072,7 @@
     const OLD_MINUTES = 602 + 492 + 188; // 21h22 (1282 min)
     const OLD_MONTH_KEY = '2026-12';
     const OLD_MONTH_MINUTES = 11 * 60 + 20;
+    const BRINI_PENALTY_START_DATE = '2026-12-20';
 
     const ERAS = [
       { level: 0, name: 'Dragon Egg', xp: 0, icon: '🥚', desc: 'Início da jornada — construa o ritmo no seu tempo.' },
@@ -1109,7 +1110,7 @@
       return d.toISOString().slice(0, 10);
     };
 
-    const fresh = () => ({ xp: 0, briniPoints: -30, briniAutoMinutes: 0, sessions: [], dailyGoal: 120 });
+    const fresh = () => ({ xp: 0, briniPoints: -30, briniAutoMinutes: 0, briniPenaltyStartDate: BRINI_PENALTY_START_DATE, briniPenaltyTotal: 0, briniPenaltyStep: 0, briniPenaltyThrough: '', sessions: [], dailyGoal: 120 });
 
     function load() {
       try {
@@ -1119,6 +1120,10 @@
           xp: Number.isFinite(x.xp) ? Math.max(0, x.xp) : 0,
           briniPoints: Number.isFinite(x.briniPoints) ? x.briniPoints : -30,
           briniAutoMinutes: Number.isFinite(x.briniAutoMinutes) ? Math.max(0, x.briniAutoMinutes) : 0,
+          briniPenaltyStartDate: typeof x.briniPenaltyStartDate === 'string' && x.briniPenaltyStartDate ? x.briniPenaltyStartDate : BRINI_PENALTY_START_DATE,
+          briniPenaltyTotal: Number.isFinite(x.briniPenaltyTotal) ? x.briniPenaltyTotal : 0,
+          briniPenaltyStep: Number.isInteger(x.briniPenaltyStep) ? ((x.briniPenaltyStep % 4) + 4) % 4 : 0,
+          briniPenaltyThrough: typeof x.briniPenaltyThrough === 'string' ? x.briniPenaltyThrough : '',
           sessions: Array.isArray(x.sessions)
             ? x.sessions.filter((s) => s && typeof s === 'object').map((s) => ({
                 ...s,
@@ -1155,6 +1160,40 @@
       state.briniPoints += Math.floor(after / 60) - Math.floor(before / 60);
       state.briniAutoMinutes = after;
     }
+
+    const shiftDay = (day, amount) => {
+      const d = new Date(`${day}T00:00:00Z`);
+      d.setUTCDate(d.getUTCDate() + amount);
+      return d.toISOString().slice(0, 10);
+    };
+
+    function recalculateNoStudyPenalties() {
+      const today = todayISO();
+      const through = shiftDay(today, -1);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(state.briniPenaltyStartDate)) state.briniPenaltyStartDate = BRINI_PENALTY_START_DATE;
+      let total = 0;
+      let step = 0;
+      const studiedDates = new Set(state.sessions
+        .filter((s) => Number(s.minutes) > 0 && s.type !== 'Não feito' && /^\d{4}-\d{2}-\d{2}$/.test(s.date || ''))
+        .map((s) => s.date));
+      for (let day = state.briniPenaltyStartDate; day <= through; day = shiftDay(day, 1)) {
+        if (studiedDates.has(day)) continue;
+        total -= 2 * (step + 1);
+        step = (step + 1) % 4;
+      }
+      const oldTotal = Number(state.briniPenaltyTotal) || 0;
+      const changed = state.briniPenaltyTotal !== total || state.briniPenaltyStep !== step || state.briniPenaltyThrough !== through;
+      if (total !== oldTotal) state.briniPoints += total - oldTotal;
+      state.briniPenaltyTotal = total;
+      state.briniPenaltyStep = step;
+      state.briniPenaltyThrough = through;
+      if (changed) {
+        try { localStorage.setItem(KEY, JSON.stringify(state)); }
+        catch (err) { toast('Não foi possível salvar a atualização automática dos pontos.'); }
+      }
+      return changed;
+    }
+
 
     const safe = (s) =>
       String(s ?? '').replace(/[&<>"']/g, (c) => ({
@@ -1430,6 +1469,7 @@
           adjustBriniStudyMinutes(-(Number(removed.briniTrackedMinutes) || 0));
         }
         state.sessions = state.sessions.filter((s) => String(s.id) !== String(pendingRemoveId));
+        recalculateNoStudyPenalties();
         pendingRemoveId = null;
         save();
         render();
@@ -1465,6 +1505,7 @@
         type: $('editType').value,
         xpAdded: xp
       });
+      recalculateNoStudyPenalties();
       pendingEditId = null;
       save();
       render();
@@ -1492,6 +1533,7 @@
       };
       state.sessions.unshift(session);
       adjustBriniStudyMinutes(minutes);
+      recalculateNoStudyPenalties();
       $('minutesInput').value = '';
       $('descInput').value = '';
       save();
@@ -1619,6 +1661,24 @@
       toast('Dados reiniciados.');
     });
 
+    window.enemApplyNoStudyPenalties = () => {
+      const changed = recalculateNoStudyPenalties();
+      if (changed) {
+        save();
+        render();
+      }
+      return changed;
+    };
+    if (!navigator.onLine || !localStorage.getItem('enem2027_cloud_config')) window.enemApplyNoStudyPenalties();
+    let penaltyDay = todayISO();
+    setInterval(() => {
+      const today = todayISO();
+      if (today === penaltyDay) return;
+      penaltyDay = today;
+      if (navigator.onLine && localStorage.getItem('enem2027_cloud_config')) window.enemRunCloudSync?.();
+      else window.enemApplyNoStudyPenalties();
+    }, 60000);
+
     renderQuickGoals();
     render();
   })();
@@ -1633,12 +1693,44 @@ const getState=()=>JSON.parse(localStorage.getItem(K)||'{"xp":0,"briniPoints":-3
 async function rpc(name,body){const c=cleanCfg();if(!c.url||!c.key||!c.code)throw Error('Configure URL, chave pública e sync_code.');const headers={apikey:c.key,'Content-Type':'application/json'};if(!c.key.startsWith('sb_publishable_'))headers.Authorization='Bearer '+c.key;const r=await fetch(c.url+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body)});if(!r.ok)throw Error('Supabase respondeu '+r.status);return r.status===204?null:r.json()}
 const hasData=s=>Number(s?.xp||0)!==0||Number(s?.briniPoints??-30)!==-30||Number(s?.dailyGoal??120)!==120||(Array.isArray(s?.sessions)&&s.sessions.length>0);
 const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.keys(v).sort().reduce((o,k)=>(o[k]=stable(v[k]),o),{}):v;
-const signature=s=>JSON.stringify(stable({xp:s?.xp??0,briniPoints:s?.briniPoints??-30,dailyGoal:s?.dailyGoal??120,sessions:Array.isArray(s?.sessions)?s.sessions:[]}));
+const signature=s=>JSON.stringify(stable({xp:s?.xp??0,briniPoints:s?.briniPoints??-30,briniAutoMinutes:s?.briniAutoMinutes??0,briniPenaltyStartDate:s?.briniPenaltyStartDate??'2026-12-20',briniPenaltyTotal:s?.briniPenaltyTotal??0,briniPenaltyStep:s?.briniPenaltyStep??0,dailyGoal:s?.dailyGoal??120,sessions:Array.isArray(s?.sessions)?s.sessions:[]}));
 const timeOf=v=>{const n=Date.parse(v||'');return Number.isFinite(n)?n:0};
 let syncing=false;
 async function pushToCloud(forceFresh=false){if(!navigator.onLine){status('Offline');return}status('Sincronizando…');const s=getState();if(forceFresh||!s.updatedAt)s.updatedAt=new Date().toISOString();localStorage.setItem(K,JSON.stringify(s));sig=localStorage.getItem(K)||'';try{await rpc('enem_sync_write',{p_sync_code:cleanCfg().code,p_payload:s});status('Sincronizado')}catch(e){status('Local · '+e.message)}}
 async function pullFromCloud(){if(!navigator.onLine){status('Offline');return}status('Baixando da nuvem…');try{const cloud=await rpc('enem_sync_read',{p_sync_code:cleanCfg().code});if(cloud&&cloud.payload){localStorage.setItem(K,JSON.stringify(cloud.payload));status('Dados baixados · atualizando');location.reload()}else status('Código não localizado · final '+cleanCfg().code.slice(-6))}catch(e){status('Local · '+e.message)}}
-async function syncNow(interactive=false){if(syncing)return;if(!navigator.onLine){status('Offline');return}if(!cleanCfg().url||!cleanCfg().key||!cleanCfg().code){status('Local · nuvem não configurada');return}syncing=true;status('Sincronizando…');try{const remote=await rpc('enem_sync_read',{p_sync_code:cleanCfg().code});const local=getState();const cloud=remote?.payload||null;if(!cloud){if(hasData(local))await pushToCloud();else status('Código não localizado · final '+cleanCfg().code.slice(-6));return}const localHas=hasData(local),cloudHas=hasData(cloud);if(!localHas&&cloudHas){await pullFromCloud();return}if(localHas&&!cloudHas){await pushToCloud();return}if(signature(local)===signature(cloud)){status('Sincronizado');return}const lt=timeOf(local.updatedAt),ct=timeOf(remote.updated_at||cloud.updatedAt);const localIds=new Set((local.sessions||[]).map(s=>String(s.id)));const cloudIds=new Set((cloud.sessions||[]).map(s=>String(s.id)));const localOnly=(local.sessions||[]).filter(s=>!cloudIds.has(String(s.id)));const cloudOnly=(cloud.sessions||[]).filter(s=>!localIds.has(String(s.id)));const conflict=localOnly.length>0&&cloudOnly.length>0;if(conflict){if(interactive){const keepLocal=confirm('Há sessões diferentes neste aparelho e na nuvem. OK = enviar as sessões deste aparelho; Cancelar = baixar as sessões da nuvem.');if(keepLocal)await pushToCloud();else await pullFromCloud()}else status('Sessões diferentes · toque em Sincronizar agora para escolher');return}if(lt&&ct&&lt>ct){await pushToCloud();return}if(ct>lt){await pullFromCloud();return}if(interactive){const keepLocal=confirm('Há dados diferentes neste aparelho e na nuvem. OK = enviar os dados deste aparelho; Cancelar = baixar os dados da nuvem para este aparelho.');if(keepLocal)await pushToCloud();else await pullFromCloud()}else status('Dados diferentes · toque em Sincronizar agora para escolher')}catch(e){status('Local · '+e.message)}finally{syncing=false}}
+async function syncNow(interactive=false){
+  if(syncing)return;
+  if(!navigator.onLine){status('Offline');window.enemApplyNoStudyPenalties?.();return}
+  if(!cleanCfg().url||!cleanCfg().key||!cleanCfg().code){status('Local · nuvem não configurada');window.enemApplyNoStudyPenalties?.();return}
+  syncing=true;status('Sincronizando…');
+  const applyPenalties=()=>{const changed=window.enemApplyNoStudyPenalties?.()||false;sig=localStorage.getItem(K)||'';return changed};
+  const pushLocal=async()=>{if(applyPenalties())await pushToCloud(true);else await pushToCloud()};
+  try{
+    const remote=await rpc('enem_sync_read',{p_sync_code:cleanCfg().code});
+    const local=getState();
+    const cloud=remote?.payload||null;
+    if(!cloud){applyPenalties();const current=getState();if(hasData(current))await pushToCloud(true);else status('Código não localizado · final '+cleanCfg().code.slice(-6));return}
+    const localHas=hasData(local),cloudHas=hasData(cloud);
+    if(!localHas&&cloudHas){await pullFromCloud();return}
+    if(localHas&&!cloudHas){await pushLocal();return}
+    if(signature(local)===signature(cloud)){if(applyPenalties())await pushToCloud(true);else status('Sincronizado');return}
+    const lt=timeOf(local.updatedAt),ct=timeOf(remote.updated_at||cloud.updatedAt);
+    const localIds=new Set((local.sessions||[]).map(s=>String(s.id)));
+    const cloudIds=new Set((cloud.sessions||[]).map(s=>String(s.id)));
+    const localOnly=(local.sessions||[]).filter(s=>!cloudIds.has(String(s.id)));
+    const cloudOnly=(cloud.sessions||[]).filter(s=>!localIds.has(String(s.id)));
+    if(localOnly.length>0&&cloudOnly.length>0){
+      if(interactive){const keepLocal=confirm('Há sessões diferentes neste aparelho e na nuvem. OK = enviar as sessões deste aparelho; Cancelar = baixar as sessões da nuvem.');if(keepLocal)await pushLocal();else await pullFromCloud()}
+      else status('Sessões diferentes · toque em Sincronizar agora para escolher');
+      return;
+    }
+    if(lt&&ct&&lt>ct){await pushLocal();return}
+    if(ct>lt){await pullFromCloud();return}
+    if(interactive){const keepLocal=confirm('Há dados diferentes neste aparelho e na nuvem. OK = enviar os dados deste aparelho; Cancelar = baixar os dados da nuvem para este aparelho.');if(keepLocal)await pushLocal();else await pullFromCloud()}
+    else status('Dados diferentes · toque em Sincronizar agora para escolher');
+  }catch(e){status('Local · '+e.message);window.enemApplyNoStudyPenalties?.()}
+  finally{syncing=false}
+}
 window.pushToCloud=pushToCloud;window.pullFromCloud=pullFromCloud;
 const bar=document.createElement('details');bar.id='cloud-dock';bar.className='cloud-dock';bar.innerHTML='<summary class="cloud-toggle" id="cloud-toggle" aria-label="Abrir opções da nuvem" title="Opções de sincronização">☁<i class="cloud-indicator" id="cloud-indicator" data-state="offline"></i></summary><div class="cloud-panel" id="cloud-panel"><span id="cloud-status">Offline</span><button class="small-btn" type="button" id="cloud-config">Configurar nuvem</button><button class="small-btn" type="button" id="cloud-sync">Sincronizar agora</button><button class="small-btn" type="button" id="cloud-pull">Baixar da nuvem</button></div>';document.body.appendChild(bar);
 const cloudToggle=document.getElementById('cloud-toggle');bar.addEventListener('toggle',()=>cloudToggle.setAttribute('aria-expanded',String(bar.open)));
@@ -1648,7 +1740,8 @@ document.getElementById('cloud-config').onclick=()=>{const c=cfg();const url=pro
 document.getElementById('cloud-sync').onclick=()=>syncNow(true);
 document.getElementById('cloud-pull').onclick=()=>pullFromCloud();
 let sig=localStorage.getItem(K)||'';setInterval(()=>{const c=cfg();if(!c.url||!c.key||!c.code)return;const v=localStorage.getItem(K)||'';if(v!==sig){sig=v;clearTimeout(window._cloudDebounce);window._cloudDebounce=setTimeout(()=>syncNow(false),1200)}},1800);
-window.addEventListener('online',()=>syncNow(false));window.addEventListener('offline',()=>status('Offline'));if(cfg().url&&cfg().key&&cfg().code){status('Conectando à nuvem…');if(navigator.onLine)setTimeout(()=>syncNow(false),500)}else status('Local · nuvem opcional');
+window.enemRunCloudSync=()=>syncNow(false);
+window.addEventListener('online',()=>syncNow(false));window.addEventListener('offline',()=>status('Offline'));if(cfg().url&&cfg().key&&cfg().code){status('Conectando à nuvem…');if(navigator.onLine)setTimeout(()=>syncNow(false),500);else window.enemApplyNoStudyPenalties?.()}else{window.enemApplyNoStudyPenalties?.();status('Local · nuvem opcional')}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 })();
 </script>
