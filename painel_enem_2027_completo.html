@@ -1059,6 +1059,8 @@
   (() => {
     const KEY = 'projeto_enem_2027_eras_v1';
     const OLD_MINUTES = 602 + 492 + 188; // 21h22 (1282 min)
+    const OLD_MONTH_KEY = '2026-12';
+    const OLD_MONTH_MINUTES = 11 * 60 + 20;
 
     const ERAS = [
       { level: 0, name: 'Dragon Egg', xp: 0, icon: '🥚', desc: 'Início da jornada — construa o ritmo no seu tempo.' },
@@ -1262,14 +1264,18 @@
       const tm = todaySessions.reduce((n, s) => n + (+s.minutes || 0), 0);
       const wm = weekSessions.reduce((n, s) => n + (+s.minutes || 0), 0);
       const mm = monthSessions.reduce((n, s) => n + (+s.minutes || 0), 0);
+      const monthKey = `${year}-${String(month + 1).padStart(2, '0')}`;
+      const monthBaseline = monthKey === OLD_MONTH_KEY ? OLD_MONTH_MINUTES : 0;
       const all = sessions().reduce((n, s) => n + (+s.minutes || 0), 0);
 
       $('todayTime').textContent = minsFmt(tm);
       $('todayHint').textContent = `${todaySessions.length} ${todaySessions.length === 1 ? 'sessão' : 'sessões'} registradas`;
       $('weekTime').textContent = minsFmt(wm);
       $('weekHint').textContent = `${weekSessions.length} sessões · segunda a domingo`;
-      $('monthTime').textContent = minsFmt(mm);
-      $('monthHint').textContent = `${monthSessions.length} sessões registradas`;
+      $('monthTime').textContent = minsFmt(monthBaseline + mm);
+      $('monthHint').textContent = monthBaseline
+        ? `${minsFmt(monthBaseline)} das duas semanas anteriores + ${minsFmt(mm)} neste painel · ${monthSessions.length} sessões`
+        : `${monthSessions.length} sessões registradas`;
       $('totalTime').textContent = minsFmt(OLD_MINUTES + all);
       $('totalHint').textContent = `${minsFmt(all)} registrados neste painel + 21h22 anteriores`;
 
