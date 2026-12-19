@@ -1,0 +1,1529 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Projeto ENEM 2027 | Painel de Eras</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1020;
+      --panel: #121a2c;
+      --panel2: #172238;
+      --line: #293650;
+      --text: #eef3ff;
+      --muted: #98a7c2;
+      --cyan: #62d9ed;
+      --gold: #f5c46a;
+      --green: #65dfad;
+      --rose: #ff8499;
+      --radius: 20px;
+      --shadow: 0 14px 40px #03071255;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 80% -10%, #123249 0, transparent 38%),
+        radial-gradient(ellipse at 0 5%, #29213a 0, transparent 32%),
+        var(--bg);
+      color: var(--text);
+      font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1100px, calc(100% - 32px));
+      margin: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #0b1020e8;
+      border-bottom: 1px solid #ffffff12;
+      backdrop-filter: blur(16px);
+    }
+
+    .top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: #62d9ed18;
+      border: 1px solid #62d9ed55;
+      font-size: 24px;
+      flex: none;
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--cyan);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 800;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .main { padding: 24px 0 48px; }
+    .grid { display: grid; gap: 16px; }
+    .hero-grid { grid-template-columns: minmax(0, 1.65fr) minmax(240px, 0.85fr); }
+
+    .card {
+      background: linear-gradient(145deg, #172238ef, #11192bef);
+      border: 1px solid #ffffff12;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      min-height: 245px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 1px solid #ffffff0c;
+      right: -90px;
+      bottom: -130px;
+      box-shadow: 0 0 0 28px #ffffff06, 0 0 0 58px #ffffff04;
+      pointer-events: none;
+    }
+
+    .blue-age-glow {
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.48), rgba(30, 58, 138, 0.48)) !important;
+      border-color: rgba(98, 217, 237, 0.8) !important;
+      box-shadow: 0 0 34px rgba(98, 217, 237, 0.32), inset 0 0 24px rgba(98, 217, 237, 0.14) !important;
+    }
+
+    .blue-tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #62d9ed66;
+      background: #62d9ed20;
+      color: var(--cyan);
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #62d9ed50;
+      background: #62d9ed12;
+      color: var(--cyan);
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .hero h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.1;
+      margin: 12px 0 5px;
+      letter-spacing: -0.04em;
+    }
+
+    .sub {
+      color: var(--muted);
+      margin: 0;
+      font-size: 13px;
+    }
+
+    .era-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #ffffff1a;
+      background: #080d19aa;
+      border-radius: 18px;
+      font-size: 32px;
+      flex: none;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 27px 0 9px;
+      font-size: 12px;
+      color: #c5d0e3;
+    }
+
+    .progress {
+      height: 12px;
+      padding: 2px;
+      background: #080d19;
+      border: 1px solid #ffffff12;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress > i {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #43cee8, #748cff, #f4c566);
+      transition: width 0.4s ease;
+    }
+
+    .progress-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    .points {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .points-num {
+      font-size: 42px;
+      letter-spacing: -0.04em;
+      font-weight: 850;
+      margin: 8px 0 0;
+    }
+
+    .point-controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-top: 20px;
+    }
+
+    .btn, .small-btn {
+      border: 1px solid var(--line);
+      background: #ffffff08;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-weight: 750;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover, .small-btn:hover {
+      border-color: #62d9ed80;
+      background: #62d9ed12;
+    }
+
+    .btn.primary {
+      background: linear-gradient(110deg, #4bd4e9, #65b9ed);
+      border: 0;
+      color: #07111b;
+    }
+
+    .btn.gold {
+      background: #f5c46a18;
+      border-color: #f5c46a55;
+      color: var(--gold);
+    }
+
+    .btn.danger {
+      color: var(--rose);
+      border-color: #ff849944;
+    }
+
+    .small-btn {
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+
+    .metrics {
+      grid-template-columns: repeat(4, 1fr);
+      margin: 16px 0;
+    }
+
+    .metric { padding: 17px; }
+
+    .metric .value {
+      font-size: 25px;
+      font-weight: 850;
+      letter-spacing: -0.04em;
+      margin-top: 4px;
+    }
+
+    .metric .hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .section-head h3 { font-size: 17px; margin: 0; }
+    .section-head p { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+
+    .quick-xp-group { margin-top: 12px; }
+    .quick-xp-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin: 0 0 8px;
+    }
+    .quick-xp-label.gold { color: var(--gold); }
+
+    .quick-xp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+    }
+
+    .quick-xp-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: #080e1b99;
+      color: var(--text);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 650;
+      transition: 0.15s ease;
+    }
+
+    .quick-xp-btn:hover {
+      border-color: #62d9ed80;
+      background: #62d9ed14;
+    }
+
+    .quick-xp-btn.special {
+      border-color: #f5c46a44;
+      background: #f5c46a0d;
+    }
+
+    .quick-xp-btn.special:hover {
+      border-color: #f5c46a88;
+      background: #f5c46a1c;
+    }
+
+    .quick-xp-btn .badge {
+      flex: none;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 8px;
+      background: #62d9ed1a;
+      color: var(--cyan);
+      border: 1px solid #62d9ed44;
+    }
+
+    .quick-xp-btn.special .badge {
+      background: #f5c46a1f;
+      color: var(--gold);
+      border-color: #f5c46a55;
+    }
+
+    .goal-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .goal-number {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      margin: 10px 0 12px;
+    }
+
+    .goal-number strong { font-size: 27px; }
+    .goal-number span { color: var(--muted); font-size: 12px; }
+
+    .goal-edit {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .goal-edit input { width: 72px; }
+
+    .field {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 11px;
+      background: #080e1b;
+      color: var(--text);
+    }
+
+    label {
+      display: block;
+      color: #bbc7dc;
+      font-size: 11px;
+      font-weight: 750;
+      margin: 0 0 5px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-grid .wide { grid-column: 1 / -1; }
+
+    .two-col {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      align-items: start;
+    }
+
+    .chart {
+      height: 164px;
+      display: flex;
+      align-items: end;
+      gap: 10px;
+      padding: 10px 0 0;
+    }
+
+    .bar-col {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .bar {
+      height: 124px;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+    }
+
+    .bar i {
+      display: block;
+      width: min(34px, 72%);
+      height: 0;
+      border-radius: 8px 8px 3px 3px;
+      background: linear-gradient(0deg, #488be0, #62d9ed);
+      position: relative;
+      min-height: 3px;
+    }
+
+    .bar i em {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-style: normal;
+      color: #d4e5f6;
+      white-space: nowrap;
+    }
+
+    .bar-label {
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .split-list { display: grid; gap: 10px; }
+
+    .split-row {
+      display: grid;
+      grid-template-columns: 88px 1fr 42px;
+      gap: 8px;
+      align-items: center;
+      font-size: 11px;
+    }
+
+    .split-row .name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #c8d3e6;
+    }
+
+    .split-row .track {
+      height: 7px;
+      border-radius: 99px;
+      background: #080e1b;
+      overflow: hidden;
+    }
+
+    .split-row .track i {
+      height: 100%;
+      display: block;
+      background: linear-gradient(90deg, #65dfad, #62d9ed);
+      border-radius: inherit;
+    }
+
+    .split-row .mins {
+      text-align: right;
+      color: var(--muted);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filters select, .filters input {
+      max-width: 190px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .history {
+      display: grid;
+      gap: 8px;
+      max-height: 420px;
+      overflow: auto;
+    }
+
+    .session {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid #ffffff10;
+      border-radius: 14px;
+      background: #080e1b77;
+    }
+
+    .session-title { font-weight: 750; font-size: 13px; }
+
+    .session-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .pill {
+      font-size: 10px;
+      color: var(--muted);
+      background: #ffffff0b;
+      border-radius: 99px;
+      padding: 3px 7px;
+    }
+
+    .session-side {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .session-side strong {
+      display: block;
+      color: var(--gold);
+      font-size: 13px;
+    }
+
+    .session-side button { margin-top: 4px; }
+
+    .empty {
+      padding: 28px 8px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .eras { display: grid; gap: 8px; }
+
+    .era-row {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 11px;
+      border: 1px solid #ffffff12;
+      border-radius: 14px;
+      background: #ffffff05;
+    }
+
+    .era-row.current {
+      border-color: #62d9ed88;
+      background: #62d9ed12;
+    }
+
+    .era-row.blue-age {
+      border-color: #62d9ed66;
+      background: #0e749022;
+    }
+
+    .era-row .icon { font-size: 22px; }
+    .era-row .name { font-size: 12px; font-weight: 800; }
+    .era-row .desc { font-size: 10px; color: var(--muted); }
+    .era-row .xp { font-size: 11px; font-weight: 800; color: var(--cyan); }
+
+    .foot {
+      color: #73819b;
+      font-size: 11px;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .divider {
+      height: 1px;
+      background: #ffffff10;
+      margin: 16px 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: #02040ad9;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-box {
+      width: min(560px, 100%);
+      max-height: 86vh;
+      overflow: auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-box h3 { margin: 0; }
+
+    .toast {
+      position: fixed;
+      z-index: 20;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #e6faff;
+      color: #07111b;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 10px 15px;
+      border-radius: 99px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+    }
+
+    .toast.show { opacity: 1; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 760px) {
+      .hero-grid, .two-col { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .top-inner { align-items: flex-start; }
+      .top-actions { flex-wrap: wrap; justify-content: end; }
+      .top-actions .btn { padding: 8px; font-size: 11px; }
+      .hero { min-height: 0; }
+      .card { padding: 17px; }
+      .main { padding-top: 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 22px, 1100px); }
+      .brand h1 { font-size: 14px; }
+      .brand p { font-size: 9px; }
+      .brand-icon { width: 38px; height: 38px; }
+      .top-inner { gap: 8px; }
+      .top-actions { max-width: 145px; }
+      .top-actions .btn { font-size: 10px; padding: 7px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .wide { grid-column: auto; }
+      .section-head { flex-direction: column; }
+      .filters select, .filters input { max-width: none; flex: 1; }
+      .progress-foot { font-size: 10px; }
+    }
+  </style>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0b1020">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <div class="brand-icon" id="brandIcon">🥚</div>
+        <div>
+          <h1>Projeto ENEM 2027</h1>
+          <p>Painel de Eras · sua jornada de estudos</p>
+        </div>
+      </div>
+      <nav class="top-actions">
+        <button class="btn" type="button" id="openEras">Ver eras</button>
+        <button class="btn" type="button" id="exportBtn">Exportar</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    <section class="grid hero-grid">
+      <article class="card hero" id="eraCard">
+        <div class="hero-top">
+          <div>
+            <span class="tag" id="levelTag">Nível 0</span>
+            <h2 id="eraName">Dragon Egg</h2>
+            <p class="sub" id="eraDesc">Início da jornada — construa o ritmo no seu tempo.</p>
+          </div>
+          <div class="era-icon" id="eraIcon">🥚</div>
+        </div>
+        <div class="progress-head">
+          <span>Próxima era: <b id="nextName">Baby Dragon</b></span>
+          <b><span id="xpNow">0</span> / <span id="xpTarget">100</span> XP</b>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Progresso até a próxima era" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <i id="xpBar"></i>
+        </div>
+        <div class="progress-foot">
+          <span id="stageRange">Etapa atual: 0 → 100 XP</span>
+          <span id="xpLeft">Faltam 100 XP</span>
+        </div>
+      </article>
+
+      <article class="card points">
+        <div>
+          <div class="row">
+            <span class="eyebrow">Brini Points</span>
+            <button class="small-btn" type="button" id="editPoints">Editar saldo</button>
+          </div>
+          <div class="points-num" id="pointsNum">-30</div>
+          <p class="sub" id="pointsStatus">Saldo separado das Eras.</p>
+        </div>
+        <div class="point-controls">
+          <button class="small-btn" type="button" data-points="-5">−5</button>
+          <button class="small-btn" type="button" data-points="-1">−1</button>
+          <button class="small-btn" type="button" data-points="1">+1</button>
+          <button class="small-btn" type="button" data-points="5">+5</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid metrics" aria-label="Resumo de estudos">
+      <article class="card metric">
+        <div class="eyebrow">Hoje</div>
+        <div class="value" id="todayTime">0h00</div>
+        <div class="hint" id="todayHint">0 sessões registradas</div>
+      </article>
+      <article class="card metric">
+        <div class="eyebrow">Esta semana</div>
+        <div class="value" id="weekTime">0h00</div>
+        <div class="hint" id="weekHint">0 sessões · segunda a domingo</div>
+      </article>
+      <article class="card metric">
+        <div class="eyebrow">Este mês</div>
+        <div class="value" id="monthTime">0h00</div>
+        <div class="hint" id="monthHint">0 sessões registradas</div>
+      </article>
+      <article class="card metric">
+        <div class="eyebrow">Acumulado</div>
+        <div class="value" id="totalTime">21h22</div>
+        <div class="hint" id="totalHint">Inclui o histórico anterior</div>
+      </article>
+    </section>
+
+    <section class="card" style="margin-bottom:16px" aria-label="Conquistar XP Rápido">
+      <div class="section-head" style="margin-bottom:8px">
+        <div>
+          <h3>Conquistar XP Rápido</h3>
+          <p>Toque em um objetivo concluído para somar XP direto, sem preencher o formulário.</p>
+        </div>
+      </div>
+      <div class="quick-xp-group">
+        <p class="quick-xp-label">Objetivos Base</p>
+        <div class="quick-xp-grid" id="baseGoalsGrid"></div>
+      </div>
+      <div class="quick-xp-group">
+        <p class="quick-xp-label gold">Objetivos Especiais (Marcos)</p>
+        <div class="quick-xp-grid" id="specialGoalsGrid"></div>
+      </div>
+    </section>
+
+    <section class="grid two-col">
+      <article class="card goal-card">
+        <div style="flex:1">
+          <div class="section-head">
+            <div>
+              <h3>Meta diária</h3>
+              <p>Uma referência flexível para acompanhar seu ritmo.</p>
+            </div>
+            <span class="tag" id="goalPercent">0%</span>
+          </div>
+          <div class="goal-number">
+            <strong id="goalProgress">0</strong>
+            <span>de <b id="goalTargetText">120</b> min hoje</span>
+          </div>
+          <div class="progress"><i id="goalBar"></i></div>
+        </div>
+        <div class="goal-edit">
+          <label for="goalInput" class="hidden">Meta em minutos</label>
+          <input class="field" id="goalInput" type="number" min="15" max="720" step="15" aria-label="Meta diária em minutos">
+          <button class="small-btn" type="button" id="saveGoal">Salvar</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="section-head">
+          <div>
+            <h3>Últimos 7 dias</h3>
+            <p>Minutos estudados por dia.</p>
+          </div>
+          <span class="tag" id="chartTotal">0h00</span>
+        </div>
+        <div class="chart" id="weekChart" aria-label="Gráfico de estudo dos últimos sete dias"></div>
+      </article>
+    </section>
+
+    <section class="grid two-col" style="margin-top:16px">
+      <article class="card">
+        <div class="section-head">
+          <div>
+            <h3>Registrar sessão</h3>
+            <p>Escolha a matéria, anote o foco e registre o tempo.</p>
+          </div>
+        </div>
+        <form id="sessionForm" class="form-grid">
+          <div>
+            <label for="dateInput">Data</label>
+            <input class="field" id="dateInput" type="date" required>
+          </div>
+          <div>
+            <label for="minutesInput">Duração (minutos)</label>
+            <input class="field" id="minutesInput" type="number" min="1" max="720" placeholder="Ex.: 50" required>
+          </div>
+          <div>
+            <label for="subjectInput">Matéria</label>
+            <select class="field" id="subjectInput">
+              <option>Matemática</option>
+              <option>Redação</option>
+              <option>Linguagens</option>
+              <option>Física</option>
+              <option>Química</option>
+              <option>Biologia</option>
+              <option>História</option>
+              <option>Geografia</option>
+              <option>Filosofia</option>
+              <option>Sociologia</option>
+              <option>Inglês/Espanhol</option>
+              <option>Interdisciplinar</option>
+              <option>Outra</option>
+            </select>
+          </div>
+          <div>
+            <label for="typeInput">Tipo de estudo</label>
+            <select class="field" id="typeInput">
+              <option>Aula / conteúdo novo</option>
+              <option>Exercícios</option>
+              <option>Revisão</option>
+              <option>Redação</option>
+              <option>Simulado</option>
+              <option>Correção de erros</option>
+              <option>Leitura / resumo</option>
+            </select>
+          </div>
+          <div class="wide">
+            <label for="descInput">O que você estudou?</label>
+            <input class="field" id="descInput" maxlength="120" placeholder="Ex.: funções do 1º grau e lista 3" required>
+          </div>
+          <div>
+            <label for="xpInput">Conquista de XP</label>
+            <select class="field" id="xpInput">
+              <option value="0">Sem XP adicional</option>
+              <option value="10">Anotações organizadas · +10</option>
+              <option value="15">Exercícios ou revisão · +15</option>
+              <option value="20" selected>Sessão concluída · +20</option>
+              <option value="40">Capítulo / conteúdo dominado · +40</option>
+              <option value="50">Redação feita e revisada · +50</option>
+              <option value="70">Simulado analisado · +70</option>
+            </select>
+          </div>
+          <div class="wide">
+            <button class="btn primary" type="submit" style="width:100%">Salvar sessão</button>
+          </div>
+        </form>
+      </article>
+
+      <div class="grid" style="gap:16px">
+        <article class="card">
+          <div class="section-head">
+            <div>
+              <h3>Tempo por matéria</h3>
+              <p>Distribuição do mês atual com base nos registros.</p>
+            </div>
+          </div>
+          <div class="split-list" id="subjectBreakdown"></div>
+        </article>
+
+        <article class="card">
+          <div class="section-head">
+            <div>
+              <h3>Histórico de sessões</h3>
+              <p id="historyCount">0 registros</p>
+            </div>
+          </div>
+          <div class="filters">
+            <select id="filterSubject" class="field" aria-label="Filtrar por matéria">
+              <option value="">Todas as matérias</option>
+            </select>
+            <input id="filterSearch" class="field" type="search" placeholder="Buscar no histórico" aria-label="Buscar sessões">
+          </div>
+          <div class="divider"></div>
+          <div class="history" id="historyList"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:16px">
+      <div class="row" style="align-items:flex-start; flex-wrap:wrap">
+        <div>
+          <h3 style="margin:0; font-size:16px">Dados e backup</h3>
+          <p class="sub" style="margin-top:4px">Seus registros ficam neste navegador. Exporte um arquivo para guardar uma cópia.</p>
+        </div>
+        <div class="actions">
+          <label class="btn" for="importInput" style="margin:0">
+            Importar backup
+            <input class="hidden" id="importInput" type="file" accept="application/json,.json">
+          </label>
+          <button class="btn danger" type="button" id="resetBtn">Resetar dados</button>
+        </div>
+      </div>
+      <p class="foot" style="text-align:left">O total acumulado considera 21h22 de sessões anteriores já existentes no painel original.</p>
+    </section>
+
+    <p class="foot">Feito para apoiar constância e revisão. Descanse quando precisar: XP e níveis não diminuem.</p>
+  </main>
+
+  <div class="modal" id="erasModal" role="dialog" aria-modal="true" aria-labelledby="erasTitle">
+    <div class="modal-box">
+      <div class="row">
+        <div>
+          <h3 id="erasTitle">Progressão das eras</h3>
+          <p class="sub">Marcos de XP da sua jornada.</p>
+        </div>
+        <button class="small-btn" type="button" data-close="erasModal">Fechar</button>
+      </div>
+      <div class="divider"></div>
+      <div class="eras" id="erasList"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="pointsModal" role="dialog" aria-modal="true" aria-labelledby="pointsTitle">
+    <div class="modal-box" style="max-width:390px">
+      <div class="row">
+        <h3 id="pointsTitle">Editar Brini Points</h3>
+        <button class="small-btn" type="button" data-close="pointsModal">Fechar</button>
+      </div>
+      <div class="divider"></div>
+      <label for="pointsInput">Saldo atual</label>
+      <input class="field" type="number" id="pointsInput">
+      <div class="actions" style="justify-content:flex-end; margin-top:12px">
+        <button class="btn primary" type="button" id="savePoints">Salvar saldo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="removeModal" role="dialog" aria-modal="true" aria-labelledby="removeTitle">
+    <div class="modal-box" style="max-width:390px">
+      <div class="row">
+        <h3 id="removeTitle">Remover registro</h3>
+        <button class="small-btn" type="button" data-close="removeModal">Fechar</button>
+      </div>
+      <div class="divider"></div>
+      <p class="sub">Remover este registro do histórico? O XP já conquistado será mantido intacto.</p>
+      <div class="actions" style="justify-content:flex-end; margin-top:14px">
+        <button class="small-btn" type="button" data-close="removeModal">Cancelar</button>
+        <button class="btn danger" type="button" id="confirmRemoveBtn">Remover e manter XP</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    const KEY = 'projeto_enem_2027_eras_v1';
+    const OLD_MINUTES = 602 + 492 + 188; // 21h22 (1282 min)
+
+    const ERAS = [
+      { level: 0, name: 'Dragon Egg', xp: 0, icon: '🥚', desc: 'Início da jornada — construa o ritmo no seu tempo.' },
+      { level: 1, name: 'Baby Dragon', xp: 100, icon: '🐣', desc: 'Primeiros passos consolidados sem cobrança.' },
+      { level: 2, name: 'Ascension of the Dragon', xp: 250, icon: '🐉', desc: 'Hábito ganhando corpo e consistência.' },
+      { level: 3, name: 'The Era of Dragons', xp: 450, icon: '⚔️', desc: 'Base sólida em construção entre matérias.' },
+      { level: 4, name: 'The Age of Ashes', xp: 700, icon: '🔥', desc: 'Superando desafios e consolidando conteúdos.' },
+      { level: 5, name: 'The Blue Age', xp: 1200, icon: '💎', desc: 'Marco especial de 500 XP — maturidade na preparação!', isBlueAge: true },
+      { level: 6, name: 'The Age of Flames', xp: 1650, icon: '☄️', desc: 'Autonomia, revisão estratégica e firmeza.' },
+      { level: 7, name: 'The Age of Shadows', xp: 2150, icon: '👑', desc: 'Ápice da jornada rumo ao ENEM 2027!' }
+    ];
+
+    const BASE_GOALS = [
+      { label: 'Sessão de estudo concluída', xp: 20, icon: '⏱️' },
+      { label: 'Anotações organizadas', xp: 10, icon: '📝' },
+      { label: 'Exercícios resolvidos', xp: 15, icon: '✏️' },
+      { label: 'Correção comentada', xp: 10, icon: '🔍' },
+      { label: 'Revisão de conteúdo', xp: 15, icon: '🔁' },
+      { label: 'Aprendizado de assunto novo', xp: 15, icon: '💡' }
+    ];
+
+    const SPECIAL_GOALS = [
+      { label: 'Concluir capítulo de Matemática', xp: 40, icon: '📐' },
+      { label: 'Dominar conteúdo difícil', xp: 40, icon: '🧠' },
+      { label: 'Completar sequência de Física', xp: 40, icon: '⚡' },
+      { label: 'Fazer redação e revisar erros', xp: 50, icon: '📄' },
+      { label: 'Realizar simulado e analisar resultado', xp: 70, icon: '🏆' }
+    ];
+
+    const $ = (id) => document.getElementById(id);
+
+    const todayISO = () => {
+      const d = new Date();
+      d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+      return d.toISOString().slice(0, 10);
+    };
+
+    const fresh = () => ({ xp: 0, briniPoints: -30, sessions: [], dailyGoal: 120 });
+
+    function load() {
+      try {
+        const x = JSON.parse(localStorage.getItem(KEY));
+        if (!x) return fresh();
+        return {
+          xp: Number.isFinite(x.xp) ? Math.max(0, x.xp) : 0,
+          briniPoints: Number.isFinite(x.briniPoints) ? x.briniPoints : -30,
+          sessions: Array.isArray(x.sessions)
+            ? x.sessions.filter((s) => s && typeof s === 'object').map((s) => ({
+                ...s,
+                subject: s.subject || 'Interdisciplinar',
+                type: s.type || 'Estudo'
+              }))
+            : [],
+          dailyGoal: Number.isFinite(x.dailyGoal) ? Math.min(720, Math.max(15, x.dailyGoal)) : 120
+        };
+      } catch (err) {
+        return fresh();
+      }
+    }
+
+    let state = load();
+    let toastTimer = null;
+    let resetArmed = false;
+    let pendingRemoveId = null;
+
+    const save = () => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(state));
+      } catch (err) {
+        toast('Não foi possível salvar neste navegador.');
+      }
+    };
+
+    const safe = (s) =>
+      String(s ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[c]));
+
+    const dateObj = (s) => {
+      const [y, m, d] = String(s || '').split('-').map(Number);
+      return new Date(y || 2000, (m || 1) - 1, d || 1);
+    };
+
+    const fmtDate = (s) => dateObj(s).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+    const minsFmt = (n) => `${Math.floor(n / 60)}h${String(n % 60).padStart(2, '0')}`;
+
+    const weekStart = (d) => {
+      const x = new Date(d);
+      x.setHours(0, 0, 0, 0);
+      x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+      return x;
+    };
+
+    const sameDay = (a, b) => a === b;
+    const sessions = () => state.sessions;
+    const idxFor = (xp) => ERAS.reduce((n, e, i) => (xp >= e.xp ? i : n), 0);
+
+    function toast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function addXP(amount, reason) {
+      if (!(amount > 0)) return;
+      const before = idxFor(state.xp);
+      state.xp += amount;
+      save();
+      render();
+      const after = idxFor(state.xp);
+      toast(after > before ? `✨ Nova era: ${ERAS[after].name}!` : `+${amount} XP · ${reason}`);
+    }
+
+    function renderQuickGoals() {
+      const makeBtn = (g, special) =>
+        `<button type="button" class="quick-xp-btn${special ? ' special' : ''}" data-xp="${g.xp}" data-label="${safe(g.label)}">` +
+        `<span>${g.icon} ${safe(g.label)}</span>` +
+        `<span class="badge">+${g.xp}</span>` +
+        `</button>`;
+      $('baseGoalsGrid').innerHTML = BASE_GOALS.map((g) => makeBtn(g, false)).join('');
+      $('specialGoalsGrid').innerHTML = SPECIAL_GOALS.map((g) => makeBtn(g, true)).join('');
+      document.querySelectorAll('.quick-xp-btn').forEach((b) => {
+        b.addEventListener('click', () => addXP(Number(b.dataset.xp), b.dataset.label));
+      });
+    }
+
+    function totalsFor(predicate) {
+      return sessions().filter(predicate).reduce((a, s) => a + (Number(s.minutes) || 0), 0);
+    }
+
+    function renderEras() {
+      const cur = idxFor(state.xp);
+      $('erasList').innerHTML = ERAS.map((e, i) =>
+        `<div class="era-row ${i === cur ? 'current' : ''}${e.isBlueAge ? ' blue-age' : ''}">` +
+          `<div class="icon">${e.icon}</div>` +
+          `<div>` +
+            `<div class="name">Nível ${e.level} · ${e.name}${e.isBlueAge ? '<span class="blue-tag">Marco Especial</span>' : ''}${i === cur ? ' · atual' : ''}</div>` +
+            `<div class="desc">${safe(e.desc)}</div>` +
+          `</div>` +
+          `<div class="xp">${e.xp.toLocaleString('pt-BR')} XP</div>` +
+        `</div>`
+      ).join('');
+    }
+
+    function render() {
+      const eraIdx = idxFor(state.xp);
+      const era = ERAS[eraIdx];
+      const next = ERAS[eraIdx + 1];
+      const today = todayISO();
+      const now = new Date();
+      const start = weekStart(now);
+      const month = now.getMonth();
+      const year = now.getFullYear();
+
+      $('brandIcon').textContent = era.icon;
+      $('eraIcon').textContent = era.icon;
+      $('eraName').textContent = era.name;
+      $('eraDesc').textContent = era.desc;
+      $('levelTag').textContent = `Nível ${era.level}`;
+      $('xpNow').textContent = state.xp.toLocaleString('pt-BR');
+      $('eraCard').classList.toggle('blue-age-glow', Boolean(era.isBlueAge));
+
+      const pct = next ? Math.min(100, Math.max(0, ((state.xp - era.xp) / (next.xp - era.xp)) * 100)) : 100;
+      $('nextName').textContent = next ? next.name : 'Era máxima';
+      $('xpTarget').textContent = next ? next.xp.toLocaleString('pt-BR') : era.xp.toLocaleString('pt-BR');
+      $('stageRange').textContent = next
+        ? `Etapa: ${era.xp.toLocaleString('pt-BR')} → ${next.xp.toLocaleString('pt-BR')} XP`
+        : 'Jornada completa';
+      $('xpLeft').textContent = next
+        ? `Faltam ${(next.xp - state.xp).toLocaleString('pt-BR')} XP`
+        : 'Nível máximo alcançado';
+      $('xpBar').style.width = `${pct}%`;
+      $('xpBar').parentElement.setAttribute('aria-valuenow', String(Math.round(pct)));
+
+      const p = $('pointsNum');
+      p.textContent = state.briniPoints > 0 ? `+${state.briniPoints}` : state.briniPoints;
+      p.style.color = state.briniPoints < 0 ? 'var(--rose)' : state.briniPoints === 0 ? 'var(--cyan)' : 'var(--green)';
+      $('pointsStatus').textContent =
+        state.briniPoints < 0
+          ? 'Saldo separado das Eras — zere no seu ritmo.'
+          : state.briniPoints === 0
+            ? 'Saldo zerado!'
+            : 'Saldo positivo disponível.';
+
+      const todaySessions = sessions().filter((s) => sameDay(s.date, today));
+      const weekSessions = sessions().filter((s) => dateObj(s.date) >= start && dateObj(s.date) < new Date(start.getTime() + 7 * 86400000));
+      const monthSessions = sessions().filter((s) => {
+        const d = dateObj(s.date);
+        return d.getMonth() === month && d.getFullYear() === year;
+      });
+
+      const tm = todaySessions.reduce((n, s) => n + (+s.minutes || 0), 0);
+      const wm = weekSessions.reduce((n, s) => n + (+s.minutes || 0), 0);
+      const mm = monthSessions.reduce((n, s) => n + (+s.minutes || 0), 0);
+      const all = sessions().reduce((n, s) => n + (+s.minutes || 0), 0);
+
+      $('todayTime').textContent = minsFmt(tm);
+      $('todayHint').textContent = `${todaySessions.length} ${todaySessions.length === 1 ? 'sessão' : 'sessões'} registradas`;
+      $('weekTime').textContent = minsFmt(wm);
+      $('weekHint').textContent = `${weekSessions.length} sessões · segunda a domingo`;
+      $('monthTime').textContent = minsFmt(mm);
+      $('monthHint').textContent = `${monthSessions.length} sessões registradas`;
+      $('totalTime').textContent = minsFmt(OLD_MINUTES + all);
+      $('totalHint').textContent = `${minsFmt(all)} registrados neste painel + 21h22 anteriores`;
+
+      $('goalInput').value = state.dailyGoal;
+      $('goalTargetText').textContent = state.dailyGoal;
+      $('goalProgress').textContent = tm;
+      $('goalPercent').textContent = `${Math.min(100, Math.round((tm / state.dailyGoal) * 100))}%`;
+      $('goalBar').style.width = `${Math.min(100, (tm / state.dailyGoal) * 100)}%`;
+
+      renderChart(now);
+      renderBreakdown(monthSessions);
+      renderHistory();
+      renderEras();
+    }
+
+    function renderChart(now) {
+      const start = weekStart(now);
+      const days = [];
+      const vals = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(start);
+        d.setDate(start.getDate() + i);
+        const iso = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        const v = totalsFor((s) => s.date === iso);
+        days.push(d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''));
+        vals.push(v);
+      }
+      const max = Math.max(60, ...vals);
+      $('weekChart').innerHTML = vals
+        .map(
+          (v, i) =>
+            `<div class="bar-col"><div class="bar"><i style="height:${Math.max(v ? 5 : 2, Math.round((v / max) * 100))}%"><em>${v ? minsFmt(v) : ''}</em></i></div><div class="bar-label">${days[i]}</div></div>`
+        )
+        .join('');
+      $('chartTotal').textContent = minsFmt(vals.reduce((a, b) => a + b, 0));
+    }
+
+    function renderBreakdown(list) {
+      const totals = {};
+      list.forEach((s) => {
+        const key = s.subject || 'Interdisciplinar';
+        totals[key] = (totals[key] || 0) + (Number(s.minutes) || 0);
+      });
+      const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]).slice(0, 7);
+      const max = Math.max(1, ...entries.map((e) => e[1]));
+      $('subjectBreakdown').innerHTML = entries.length
+        ? entries
+            .map(
+              ([n, v]) =>
+                `<div class="split-row"><span class="name" title="${safe(n)}">${safe(n)}</span><span class="track"><i style="width:${(v / max) * 100}%"></i></span><span class="mins">${minsFmt(v)}</span></div>`
+            )
+            .join('')
+        : '<div class="empty">Registre uma sessão para ver a distribuição por matéria.</div>';
+    }
+
+    function renderHistory() {
+      const query = $('filterSearch').value.trim().toLocaleLowerCase('pt-BR');
+      const sorted = [...sessions()].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      const options = [...new Set(sessions().map((s) => s.subject || 'Interdisciplinar'))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      const old = $('filterSubject').value;
+      $('filterSubject').innerHTML =
+        '<option value="">Todas as matérias</option>' +
+        options.map((x) => `<option value="${safe(x)}">${safe(x)}</option>`).join('');
+      $('filterSubject').value = options.includes(old) ? old : '';
+      const activeSubj = $('filterSubject').value;
+      const shown = sorted.filter(
+        (s) =>
+          (!activeSubj || (s.subject || 'Interdisciplinar') === activeSubj) &&
+          (!query || `${s.desc || ''} ${s.subject || ''} ${s.type || ''}`.toLocaleLowerCase('pt-BR').includes(query))
+      );
+      $('historyCount').textContent = `${shown.length} de ${sessions().length} registros`;
+      $('historyList').innerHTML = shown.length
+        ? shown
+            .map(
+              (s) =>
+                `<article class="session">` +
+                  `<div>` +
+                    `<div class="session-title">${safe(s.desc || 'Sessão de estudo')}</div>` +
+                    `<div class="session-meta">` +
+                      `<span class="pill">${fmtDate(s.date)}</span>` +
+                      `<span class="pill">${safe(s.subject || 'Interdisciplinar')}</span>` +
+                      `<span class="pill">${safe(s.type || 'Estudo')}</span>` +
+                      `${Number(s.xpAdded) > 0 ? `<span class="pill" style="color:var(--green)">+${Number(s.xpAdded)} XP</span>` : ''}` +
+                    `</div>` +
+                  `</div>` +
+                  `<div class="session-side">` +
+                    `<strong>${minsFmt(Number(s.minutes) || 0)}</strong>` +
+                    `<button class="small-btn" type="button" data-remove="${safe(s.id)}" aria-label="Remover sessão">Remover</button>` +
+                  `</div>` +
+                `</article>`
+            )
+            .join('')
+        : '<div class="empty">Nenhuma sessão encontrada.</div>';
+
+      document.querySelectorAll('[data-remove]').forEach((b) => {
+        b.addEventListener('click', () => {
+          pendingRemoveId = b.dataset.remove;
+          $('removeModal').classList.add('open');
+        });
+      });
+    }
+
+    $('confirmRemoveBtn').addEventListener('click', () => {
+      if (pendingRemoveId !== null) {
+        state.sessions = state.sessions.filter((s) => String(s.id) !== String(pendingRemoveId));
+        pendingRemoveId = null;
+        save();
+        render();
+        toast('Registro removido; XP mantido.');
+      }
+      $('removeModal').classList.remove('open');
+    });
+
+    $('dateInput').value = todayISO();
+
+    $('sessionForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const minutes = Number($('minutesInput').value);
+      const desc = $('descInput').value.trim();
+      const xp = Number($('xpInput').value);
+      if (!minutes || minutes < 1 || !desc) return;
+      const session = {
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        date: $('dateInput').value,
+        minutes,
+        desc,
+        subject: $('subjectInput').value,
+        type: $('typeInput').value,
+        xpAdded: xp
+      };
+      state.sessions.unshift(session);
+      $('minutesInput').value = '';
+      $('descInput').value = '';
+      save();
+      if (xp) addXP(xp, desc);
+      else {
+        render();
+        toast('Sessão registrada. Bom trabalho!');
+      }
+    });
+
+    document.querySelectorAll('[data-points]').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.briniPoints += Number(b.dataset.points);
+        save();
+        render();
+      });
+    });
+
+    $('editPoints').addEventListener('click', () => {
+      $('pointsInput').value = state.briniPoints;
+      $('pointsModal').classList.add('open');
+    });
+
+    $('savePoints').addEventListener('click', () => {
+      const n = Number($('pointsInput').value);
+      if (Number.isFinite(n)) {
+        state.briniPoints = n;
+        save();
+        render();
+        $('pointsModal').classList.remove('open');
+        toast('Saldo atualizado.');
+      }
+    });
+
+    $('saveGoal').addEventListener('click', () => {
+      const n = Number($('goalInput').value);
+      if (n >= 15 && n <= 720) {
+        state.dailyGoal = n;
+        save();
+        render();
+        toast('Meta diária atualizada.');
+      } else {
+        toast('Escolha uma meta entre 15 e 720 minutos.');
+      }
+    });
+
+    $('openEras').addEventListener('click', () => $('erasModal').classList.add('open'));
+
+    document.querySelectorAll('[data-close]').forEach((b) => {
+      b.addEventListener('click', () => $(b.dataset.close).classList.remove('open'));
+    });
+
+    document.querySelectorAll('.modal').forEach((m) => {
+      m.addEventListener('click', (e) => {
+        if (e.target === m) m.classList.remove('open');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal.open').forEach((m) => m.classList.remove('open'));
+      }
+    });
+
+    $('filterSubject').addEventListener('change', renderHistory);
+    $('filterSearch').addEventListener('input', renderHistory);
+
+    $('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `enem2027_backup_${todayISO()}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+      toast('Backup exportado.');
+    });
+
+    $('importInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const x = JSON.parse(reader.result);
+          if (!Number.isFinite(x.xp) || !Number.isFinite(x.briniPoints) || !Array.isArray(x.sessions)) {
+            throw Error('Formato inválido');
+          }
+          state = {
+            ...fresh(),
+            ...x,
+            dailyGoal: Number.isFinite(x.dailyGoal) ? x.dailyGoal : 120,
+            sessions: x.sessions.map((s) => ({
+              ...s,
+              subject: s.subject || 'Interdisciplinar',
+              type: s.type || 'Estudo'
+            }))
+          };
+          save();
+          render();
+          toast('Backup importado.');
+        } catch (err) {
+          toast('Arquivo de backup inválido.');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    $('resetBtn').addEventListener('click', () => {
+      if (!resetArmed) {
+        resetArmed = true;
+        $('resetBtn').textContent = 'Clique novamente para confirmar';
+        setTimeout(() => {
+          resetArmed = false;
+          $('resetBtn').textContent = 'Resetar dados';
+        }, 4000);
+        return;
+      }
+      resetArmed = false;
+      state = fresh();
+      save();
+      render();
+      $('resetBtn').textContent = 'Resetar dados';
+      toast('Dados reiniciados.');
+    });
+
+    renderQuickGoals();
+    render();
+  })();
+  </script>
+<script>
+(()=>{
+const K='projeto_enem_2027_eras_v1', C='enem2027_cloud_config', S='enem2027_cloud_status';
+const cfg=()=>{try{return JSON.parse(localStorage.getItem(C)||'{}')}catch{return{}}};
+const status=t=>{let e=document.getElementById('cloud-status');if(e)e.textContent=t};
+const getState=()=>JSON.parse(localStorage.getItem(K)||'{"xp":0,"briniPoints":-30,"sessions":[]}');
+async function rpc(name,body){const c=cfg();if(!c.url||!c.key||!c.code)throw Error('Configure URL, anon key e sync_code.');const r=await fetch(c.url.replace(/\/$/,'')+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:c.key,Authorization:'Bearer '+c.key,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error('Supabase respondeu '+r.status);return r.status===204?null:r.json()}
+async function pushToCloud(){if(!navigator.onLine){status('Offline');return}status('Sincronizando…');const s=getState();s.updatedAt=new Date().toISOString();localStorage.setItem(K,JSON.stringify(s));try{await rpc('enem_sync_write',{p_sync_code:cfg().code,p_payload:s});status('Sincronizado')}catch(e){status('Local · '+e.message)}}
+async function pullFromCloud(){if(!navigator.onLine){status('Offline');return}status('Sincronizando…');try{const cloud=await rpc('enem_sync_read',{p_sync_code:cfg().code});if(cloud&&cloud.payload){const local=getState();if(Date.parse(cloud.updated_at||cloud.payload.updatedAt||0)>Date.parse(local.updatedAt||0)){localStorage.setItem(K,JSON.stringify(cloud.payload));status('Sincronizado · recarregando');location.reload();return}}status('Sincronizado')}catch(e){status('Local · '+e.message)}}
+window.pushToCloud=pushToCloud;window.pullFromCloud=pullFromCloud;
+const bar=document.createElement('section');bar.style='position:fixed;right:12px;bottom:12px;z-index:20;background:#121a2c;border:1px solid #293650;border-radius:14px;padding:10px;color:#eef3ff;font:12px system-ui;box-shadow:0 8px 30px #0008';bar.innerHTML='<span id="cloud-status">Offline</span> <button id="cloud-config">Nuvem</button> <button id="cloud-sync">Sincronizar agora</button>';document.body.appendChild(bar);
+document.getElementById('cloud-config').onclick=()=>{const c=cfg();const url=prompt('SUPABASE_URL',c.url||'');if(url===null)return;const key=prompt('SUPABASE_ANON_KEY',c.key||'');if(key===null)return;const code=prompt('sync_code (segredo pessoal)',c.code||'');if(code===null)return;localStorage.setItem(C,JSON.stringify({url,key,code}));status('Pronto para sincronizar');};
+document.getElementById('cloud-sync').onclick=async()=>{await pullFromCloud();await pushToCloud()};
+let sig='';setInterval(()=>{const c=cfg();if(!c.url||!c.key||!c.code)return;const v=localStorage.getItem(K)||'';if(v!==sig){sig=v;clearTimeout(window._cloudDebounce);window._cloudDebounce=setTimeout(pushToCloud,1200)}},1800);
+window.addEventListener('online',()=>{status('Sincronizando…');pullFromCloud()});window.addEventListener('offline',()=>status('Offline'));if(navigator.onLine)status(cfg().url?'Sincronizado':'Local · nuvem opcional');
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+})();
+</script>
+</body>
+</html>
+
