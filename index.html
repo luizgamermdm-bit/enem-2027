@@ -711,9 +711,13 @@
       opacity: 0;
       pointer-events: none;
       transition: 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    .toast.show { opacity: 1; }
+    .toast.show { opacity: 1; pointer-events: auto; }
+    .toast-action { border: 0; border-radius: 99px; padding: 5px 10px; color: #07111b; background: #b3e9f4; font: inherit; font-weight: 900; cursor: pointer; }
     .hidden { display: none !important; }
 
     @media (max-width: 760px) {
@@ -794,6 +798,7 @@
           </div>
           <div class="points-num" id="pointsNum">-30</div>
           <p class="sub" id="pointsStatus">Saldo separado das Eras.</p>
+          <p class="sub" id="briniPenaltyHint" aria-live="polite">Próximo dia sem estudo: −2 pontos. Estudar não zera a sequência.</p>
         </div>
         <div class="point-controls">
           <button class="small-btn" type="button" data-points="-5">−5</button>
@@ -1223,12 +1228,23 @@
     const sessions = () => state.sessions;
     const idxFor = (xp) => ERAS.reduce((n, e, i) => (xp >= e.xp ? i : n), 0);
 
-    function toast(msg) {
+    function toast(msg, action = null) {
       const el = $('toast');
-      el.textContent = msg;
+      el.replaceChildren(document.createTextNode(msg));
+      if (typeof action === 'function') {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'toast-action';
+        button.textContent = 'Desfazer';
+        button.addEventListener('click', () => {
+          action();
+          el.classList.remove('show');
+        }, { once: true });
+        el.appendChild(button);
+      }
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+      toastTimer = setTimeout(() => el.classList.remove('show'), typeof action === 'function' ? 6500 : 2300);
     }
 
     function addXP(amount, reason) {
@@ -1311,6 +1327,7 @@
           : state.briniPoints === 0
             ? 'Saldo zerado!'
             : 'Saldo positivo disponível.';
+      $('briniPenaltyHint').textContent = `Próximo dia sem estudo: −${2 * ((Number(state.briniPenaltyStep) || 0) + 1)} pontos. Estudar não zera a sequência.`;
 
       const todaySessions = sessions().filter((s) => sameDay(s.date, today));
       const weekSessions = sessions().filter((s) => dateObj(s.date) >= start && dateObj(s.date) < new Date(start.getTime() + 7 * 86400000));
@@ -1463,6 +1480,7 @@
 
     $('confirmRemoveBtn').addEventListener('click', () => {
       if (pendingRemoveId !== null) {
+        const previousState = JSON.parse(JSON.stringify(state));
         const removed = state.sessions.find((s) => String(s.id) === String(pendingRemoveId));
         state.xp = Math.max(0, Number(state.xp) - (Number(removed?.xpAdded) || 0));
         if (removed && Object.prototype.hasOwnProperty.call(removed, 'briniTrackedMinutes')) {
@@ -1473,7 +1491,7 @@
         pendingRemoveId = null;
         save();
         render();
-        toast('Sessão removida e XP associado corrigido.');
+        toast('Sessão removida e XP corrigido.', () => { state = previousState; save(); render(); });
       }
       $('removeModal').classList.remove('open');
     });
@@ -1491,6 +1509,7 @@
         toast('Confira a duração, o XP e a descrição.');
         return;
       }
+      const previousState = JSON.parse(JSON.stringify(state));
       state.xp = Math.max(0, Number(state.xp) + xp - (Number(session.xpAdded) || 0));
       if (Object.prototype.hasOwnProperty.call(session, 'briniTrackedMinutes')) {
         const trackedAfter = $('editType').value === 'Não feito' ? 0 : minutes;
@@ -1510,7 +1529,7 @@
       save();
       render();
       $('editSessionModal').classList.remove('open');
-      toast('Sessão corrigida e XP atualizado.');
+      toast('Sessão corrigida e XP atualizado.', () => { state = previousState; save(); render(); });
     });
 
     $('dateInput').value = todayISO();
