@@ -1079,7 +1079,7 @@
     const OLD_MINUTES = 602 + 492 + 188; // 21h22 (1282 min)
     const OLD_MONTH_KEY = '2026-12';
     const OLD_MONTH_MINUTES = 11 * 60 + 20;
-    const BRINI_PENALTY_START_DATE = '2026-12-20';
+    const BRINI_PENALTY_START_DATE = '2026-12-19';
 
     const ERAS = [
       { level: 0, name: 'Dragon Egg', xp: 0, icon: '🥚', desc: 'Início da jornada — construa o ritmo no seu tempo.' },
@@ -1127,7 +1127,7 @@
           xp: Number.isFinite(x.xp) ? Math.max(0, x.xp) : 0,
           briniPoints: Number.isFinite(x.briniPoints) ? x.briniPoints : -30,
           briniAutoMinutes: Number.isFinite(x.briniAutoMinutes) ? Math.max(0, x.briniAutoMinutes) : 0,
-          briniPenaltyStartDate: typeof x.briniPenaltyStartDate === 'string' && x.briniPenaltyStartDate ? x.briniPenaltyStartDate : BRINI_PENALTY_START_DATE,
+          briniPenaltyStartDate: typeof x.briniPenaltyStartDate === 'string' && x.briniPenaltyStartDate ? (x.briniPenaltyStartDate === '2026-12-20' ? BRINI_PENALTY_START_DATE : x.briniPenaltyStartDate) : BRINI_PENALTY_START_DATE,
           briniPenaltyTotal: Number.isFinite(x.briniPenaltyTotal) ? x.briniPenaltyTotal : 0,
           briniPenaltyStep: Number.isInteger(x.briniPenaltyStep) ? ((x.briniPenaltyStep % 4) + 4) % 4 : 0,
           briniPenaltyThrough: typeof x.briniPenaltyThrough === 'string' ? x.briniPenaltyThrough : '',
@@ -1714,7 +1714,7 @@ const getState=()=>JSON.parse(localStorage.getItem(K)||'{"xp":0,"briniPoints":-3
 async function rpc(name,body){const c=cleanCfg();if(!c.url||!c.key||!c.code)throw Error('Configure URL, chave pública e sync_code.');const headers={apikey:c.key,'Content-Type':'application/json'};if(!c.key.startsWith('sb_publishable_'))headers.Authorization='Bearer '+c.key;const r=await fetch(c.url+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body)});if(!r.ok)throw Error('Supabase respondeu '+r.status);return r.status===204?null:r.json()}
 const hasData=s=>Number(s?.xp||0)!==0||Number(s?.briniPoints??-30)!==-30||Number(s?.dailyGoal??120)!==120||(Array.isArray(s?.sessions)&&s.sessions.length>0);
 const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.keys(v).sort().reduce((o,k)=>(o[k]=stable(v[k]),o),{}):v;
-const signature=s=>JSON.stringify(stable({xp:s?.xp??0,briniPoints:s?.briniPoints??-30,briniAutoMinutes:s?.briniAutoMinutes??0,briniPenaltyStartDate:s?.briniPenaltyStartDate??'2026-12-20',briniPenaltyTotal:s?.briniPenaltyTotal??0,briniPenaltyStep:s?.briniPenaltyStep??0,dailyGoal:s?.dailyGoal??120,sessions:Array.isArray(s?.sessions)?s.sessions:[]}));
+const signature=s=>JSON.stringify(stable({xp:s?.xp??0,briniPoints:s?.briniPoints??-30,briniAutoMinutes:s?.briniAutoMinutes??0,briniPenaltyStartDate:!s?.briniPenaltyStartDate||s.briniPenaltyStartDate==='2026-12-20'?'2026-12-19':s.briniPenaltyStartDate,briniPenaltyTotal:s?.briniPenaltyTotal??0,briniPenaltyStep:s?.briniPenaltyStep??0,dailyGoal:s?.dailyGoal??120,sessions:Array.isArray(s?.sessions)?s.sessions:[]}));
 const timeOf=v=>{const n=Date.parse(v||'');return Number.isFinite(n)?n:0};
 let syncing=false;
 async function pushToCloud(forceFresh=false){if(!navigator.onLine){status('Offline');return}status('Sincronizando…');const s=getState();if(forceFresh||!s.updatedAt)s.updatedAt=new Date().toISOString();localStorage.setItem(K,JSON.stringify(s));sig=localStorage.getItem(K)||'';try{await rpc('enem_sync_write',{p_sync_code:cleanCfg().code,p_payload:s});status('Sincronizado')}catch(e){status('Local · '+e.message)}}
