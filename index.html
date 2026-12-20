@@ -470,6 +470,11 @@
     .week-history-item span { display:block; color:var(--muted); font-size:10px; font-weight:850; letter-spacing:.08em; text-transform:uppercase; }
     .week-history-item strong { display:block; margin-top:3px; font-size:20px; }
     .week-history-item small { color:var(--muted); font-size:10px; }
+    .week-history-roll { display:grid; gap:6px; margin-top:10px; }
+    .week-now, .week-archived { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 11px; border-radius:12px; }
+    .week-now { background:#62d9ed12; border:1px solid #62d9ed66; }
+    .week-archived { background:#0b102055; border:1px solid #ffffff0d; color:var(--muted); font-size:12px; }
+    .week-now strong, .week-archived strong { color:var(--text); }
     .week-ref-button { width:46px; height:46px; padding:0; overflow:hidden; border:1px solid #62d9ed66; border-radius:12px; background:#0b1020; cursor:pointer; }
     .week-ref-button img { width:100%; height:100%; object-fit:cover; }
     .week-ref-image { display:block; width:min(100%,440px); max-height:72vh; margin:14px auto 0; object-fit:contain; border-radius:14px; }
@@ -827,7 +832,7 @@
       <div class="weeks-history-head">
         <div>
           <h3 id="weeksHistoryTitle">Semanas Anteriores</h3>
-          <p class="sub" style="margin:3px 0 0">Histórico fechado até 20/12/2026 · ciclo normal volta na Semana 4</p>
+          <p class="sub" style="margin:3px 0 0">Semanas 1–3 preservadas · a semana atual fica em destaque e as concluídas seguem no histórico</p>
         </div>
         <button class="week-ref-button" type="button" id="weekRefOpen" aria-label="Abrir imagem de referência">
           <img src="./icon-192.png" alt="Miniatura da arte do dragão">
@@ -838,6 +843,7 @@
         <div class="week-history-item"><span>Semana 2</span><strong>8h12</strong><small>fechada</small></div>
         <div class="week-history-item"><span>Semana 3</span><strong id="week3Time">3h12</strong><small>+ sessões de hoje</small></div>
       </div>
+      <div class="week-history-roll" id="weekHistoryRolling"></div>
     </section>
 
     <div class="modal" id="weekRefModal" role="dialog" aria-modal="true" aria-labelledby="weekRefTitle">
@@ -1375,7 +1381,7 @@
       });
 
       const tm = todaySessions.reduce((n, s) => n + (+s.minutes || 0), 0);
-      $('week3Time').textContent = minsFmt(3 * 60 + 12 + (today === '2026-12-20' ? tm : 0));
+      $('week3Time').textContent = minsFmt(3 * 60 + 12 + totalsFor((s) => s.date === '2026-12-20'));
       const wm = weekSessions.reduce((n, s) => n + (+s.minutes || 0), 0);
       const mm = monthSessions.reduce((n, s) => n + (+s.minutes || 0), 0);
       const monthKey = `${year}-${String(month + 1).padStart(2, '0')}`;
@@ -1400,6 +1406,7 @@
       $('goalBar').style.width = `${Math.min(100, (tm / state.dailyGoal) * 100)}%`;
 
       renderChart(now);
+      renderWeekHistory(now);
       renderBreakdown(monthSessions);
       renderHistory();
       renderEras();
@@ -1414,8 +1421,9 @@
         d.setDate(start.getDate() + i);
         const iso = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
         const recorded = totalsFor((s) => s.date === iso);
-        const historicalWeek3 = todayISO() === '2026-12-20' && ['2026-12-14', '2026-12-15', '2026-12-16'].includes(iso) ? 60 : 0;
-        const v = historicalWeek3 ? Math.max(recorded, historicalWeek3) : recorded;
+        const week3Bars = { '2026-12-14': 60, '2026-12-15': 60, '2026-12-17': 72 };
+        const inLegacyWeek3 = iso >= '2026-12-14' && iso <= '2026-12-19';
+        const v = Object.prototype.hasOwnProperty.call(week3Bars, iso) ? Math.max(recorded, week3Bars[iso]) : inLegacyWeek3 ? 0 : recorded;
         days.push(d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''));
         vals.push(v);
       }
@@ -1427,6 +1435,30 @@
         )
         .join('');
       $('chartTotal').textContent = minsFmt(vals.reduce((a, b) => a + b, 0));
+    }
+
+    function renderWeekHistory(now) {
+      const box = $('weekHistoryRolling');
+      const shortDate = (d) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+      const base = new Date(2026, 11, 21);
+      const start = weekStart(now);
+      if (start < base) {
+        box.innerHTML = '<div class="week-now"><span><strong>Semana 4</strong> · começa em 21/12</span><strong>0h00</strong></div>';
+        return;
+      }
+      const currentIndex = Math.floor((start - base) / (7 * 86400000));
+      const currentNumber = currentIndex + 4;
+      const end = new Date(start); end.setDate(end.getDate() + 7);
+      const currentTotal = totalsFor((s) => { const d = dateObj(s.date); return d >= start && d < end; });
+      const rangeText = `${shortDate(start)}–${shortDate(new Date(end.getTime() - 86400000))}`;
+      let html = `<div class="week-now"><span><strong>Semana ${currentNumber} · atual</strong> · ${rangeText}</span><strong>${minsFmt(currentTotal)}</strong></div>`;
+      for (let i = currentIndex - 1; i >= 0; i--) {
+        const oldStart = new Date(base); oldStart.setDate(oldStart.getDate() + i * 7);
+        const oldEnd = new Date(oldStart); oldEnd.setDate(oldEnd.getDate() + 7);
+        const total = totalsFor((s) => { const d = dateObj(s.date); return d >= oldStart && d < oldEnd; });
+        html += `<div class="week-archived"><span>Semana ${i + 4} · ${shortDate(oldStart)}–${shortDate(new Date(oldEnd.getTime() - 86400000))}</span><strong>${minsFmt(total)}</strong></div>`;
+      }
+      box.innerHTML = html;
     }
 
     function renderBreakdown(list) {
