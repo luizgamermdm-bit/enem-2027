@@ -462,6 +462,18 @@
       gap: 10px;
       padding: 10px 0 0;
     }
+    .weeks-history { margin: 14px 0 16px; padding: 15px; background: linear-gradient(135deg, #121a2c, #172238); border: 1px solid #35425e; border-radius: 20px; box-shadow: var(--shadow); }
+    .weeks-history-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .weeks-history-head h3 { margin:0; font-size:16px; }
+    .weeks-history-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-top:12px; }
+    .week-history-item { padding:10px 12px; border:1px solid #ffffff12; border-radius:14px; background:#0b102055; }
+    .week-history-item span { display:block; color:var(--muted); font-size:10px; font-weight:850; letter-spacing:.08em; text-transform:uppercase; }
+    .week-history-item strong { display:block; margin-top:3px; font-size:20px; }
+    .week-history-item small { color:var(--muted); font-size:10px; }
+    .week-ref-button { width:46px; height:46px; padding:0; overflow:hidden; border:1px solid #62d9ed66; border-radius:12px; background:#0b1020; cursor:pointer; }
+    .week-ref-button img { width:100%; height:100%; object-fit:cover; }
+    .week-ref-image { display:block; width:min(100%,440px); max-height:72vh; margin:14px auto 0; object-fit:contain; border-radius:14px; }
+    @media(max-width:560px) { .weeks-history-grid { gap:6px; } .week-history-item { padding:9px 7px; } .week-history-item strong { font-size:17px; } }
 
     .bar-col {
       flex: 1;
@@ -810,6 +822,30 @@
         </div>
       </article>
     </section>
+
+    <section class="weeks-history" aria-labelledby="weeksHistoryTitle">
+      <div class="weeks-history-head">
+        <div>
+          <h3 id="weeksHistoryTitle">Semanas Anteriores</h3>
+          <p class="sub" style="margin:3px 0 0">Histórico fechado até 20/12/2026 · ciclo normal volta na Semana 4</p>
+        </div>
+        <button class="week-ref-button" type="button" id="weekRefOpen" aria-label="Abrir imagem de referência">
+          <img src="./icon-192.png" alt="Miniatura da arte do dragão">
+        </button>
+      </div>
+      <div class="weeks-history-grid">
+        <div class="week-history-item"><span>Semana 1</span><strong>10h02</strong><small>fechada</small></div>
+        <div class="week-history-item"><span>Semana 2</span><strong>8h12</strong><small>fechada</small></div>
+        <div class="week-history-item"><span>Semana 3</span><strong id="week3Time">3h12</strong><small>+ sessões de hoje</small></div>
+      </div>
+    </section>
+
+    <div class="modal" id="weekRefModal" role="dialog" aria-modal="true" aria-labelledby="weekRefTitle">
+      <div class="modal-box">
+        <div class="row"><h3 id="weekRefTitle">Imagem de referência</h3><button class="small-btn" type="button" data-close="weekRefModal">Fechar</button></div>
+        <img class="week-ref-image" src="./icon-512.png" alt="Arte vermelha de dragão usada como imagem de referência">
+      </div>
+    </div>
 
     <section class="grid metrics" aria-label="Resumo de estudos">
       <article class="card metric">
@@ -1339,6 +1375,7 @@
       });
 
       const tm = todaySessions.reduce((n, s) => n + (+s.minutes || 0), 0);
+      $('week3Time').textContent = minsFmt(3 * 60 + 12 + (today === '2026-12-20' ? tm : 0));
       const wm = weekSessions.reduce((n, s) => n + (+s.minutes || 0), 0);
       const mm = monthSessions.reduce((n, s) => n + (+s.minutes || 0), 0);
       const monthKey = `${year}-${String(month + 1).padStart(2, '0')}`;
@@ -1376,7 +1413,9 @@
         const d = new Date(start);
         d.setDate(start.getDate() + i);
         const iso = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-        const v = totalsFor((s) => s.date === iso);
+        const recorded = totalsFor((s) => s.date === iso);
+        const historicalWeek3 = todayISO() === '2026-12-20' && ['2026-12-14', '2026-12-15', '2026-12-16'].includes(iso) ? 60 : 0;
+        const v = historicalWeek3 ? Math.max(recorded, historicalWeek3) : recorded;
         days.push(d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''));
         vals.push(v);
       }
@@ -1535,6 +1574,7 @@
     });
 
     $('dateInput').value = todayISO();
+    $('weekRefOpen').addEventListener('click', () => $('weekRefModal').classList.add('open'));
 
     $('sessionForm').addEventListener('submit', (e) => {
       e.preventDefault();
