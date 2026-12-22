@@ -766,7 +766,6 @@
     }
   </style>
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#0b1020">
 </head>
 <body>
   <header class="topbar">
@@ -1523,16 +1522,18 @@
             .join('')
         : '<div class="empty">Nenhuma sessão encontrada.</div>';
 
-      document.querySelectorAll('[data-remove]').forEach((b) => {
-        b.addEventListener('click', () => {
-          pendingRemoveId = b.dataset.remove;
-          $('removeModal').classList.add('open');
-        });
-      });
+    }
 
-      document.querySelectorAll('[data-edit]').forEach((b) => {
-        b.addEventListener('click', () => {
-          const session = state.sessions.find((s) => String(s.id) === String(b.dataset.edit));
+    $('historyList').addEventListener('click', (e) => {
+      const removeButton = e.target.closest('[data-remove]');
+      if (removeButton) {
+          pendingRemoveId = removeButton.dataset.remove;
+          $('removeModal').classList.add('open');
+          return;
+      }
+      const editButton = e.target.closest('[data-edit]');
+      if (editButton) {
+          const session = state.sessions.find((s) => String(s.id) === String(editButton.dataset.edit));
           if (!session) return;
           pendingEditId = session.id;
           $('editDate').value = session.date || todayISO();
@@ -1549,9 +1550,8 @@
           $('editSubject').value = session.subject || 'Interdisciplinar';
           $('editType').value = session.type || 'Estudo';
           $('editSessionModal').classList.add('open');
-        });
-      });
-    }
+      }
+    });
 
     $('confirmRemoveBtn').addEventListener('click', () => {
       if (pendingRemoveId !== null) {
@@ -1615,6 +1615,12 @@
 
     $('sessionForm').addEventListener('submit', (e) => {
       e.preventDefault();
+      const submitButton = $('sessionForm').querySelector('[type="submit"]');
+      if (submitButton?.disabled) return;
+      if (submitButton) {
+        submitButton.disabled = true;
+        setTimeout(() => { submitButton.disabled = false; }, 300);
+      }
       const minutes = Number($('minutesInput').value);
       const desc = $('descInput').value.trim();
       const xp = Number($('xpInput').value);
@@ -1724,6 +1730,7 @@
           state = {
             ...fresh(),
             ...x,
+            deletedSessions: x.deletedSessions && typeof x.deletedSessions === 'object' && !Array.isArray(x.deletedSessions) ? x.deletedSessions : {},
             dailyGoal: Number.isFinite(x.dailyGoal) ? x.dailyGoal : 120,
             sessions: x.sessions.map((s) => ({
               ...s,
@@ -1878,9 +1885,9 @@ const cloudToggle=document.getElementById('cloud-toggle');bar.addEventListener('
 document.addEventListener('click',e=>{if(!bar.contains(e.target))bar.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')bar.open=false});
 document.getElementById('cloud-config').onclick=()=>{const c=cfg();const url=prompt('SUPABASE_URL',c.url||'');if(url===null)return;const key=prompt('SUPABASE_ANON_KEY',c.key||'');if(key===null)return;const code=prompt('sync_code (segredo pessoal)',c.code||'');if(code===null)return;localStorage.setItem(C,JSON.stringify({url,key,code}));status('Configuração salva · sincronizando');syncNow(false)};
-document.getElementById('cloud-sync').onclick=()=>syncNow(true);
-document.getElementById('cloud-pull').onclick=()=>pullFromCloud();
-document.getElementById('cloud-restore').onclick=()=>restoreLocalBackup();
+document.getElementById('cloud-sync').onclick=()=>{bar.open=false;return syncNow(true)};
+document.getElementById('cloud-pull').onclick=()=>{bar.open=false;return pullFromCloud()};
+document.getElementById('cloud-restore').onclick=()=>{bar.open=false;return restoreLocalBackup()};
 const restoreBtn=document.getElementById('restoreBackupBtn');if(restoreBtn)restoreBtn.onclick=()=>restoreLocalBackup();
 let sig=localStorage.getItem(K)||'';setInterval(()=>{const c=cfg();if(!c.url||!c.key||!c.code)return;const v=localStorage.getItem(K)||'';if(v!==sig){sig=v;clearTimeout(window._cloudDebounce);window._cloudDebounce=setTimeout(()=>syncNow(false),1200)}},1800);
 window.enemRunCloudSync=()=>syncNow(false);
