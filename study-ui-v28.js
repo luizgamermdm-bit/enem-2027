@@ -4,13 +4,24 @@
   function picker(container,minutesInput,onChange,allowNotDone=false) {
     let names=[V.subjects[0]], types=[Object.keys(V.weights)[0]], custom={};
     const el=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
-    function checks(title,options,selected,change) {
+    function checks(title,options,selected,change,subject=false) {
       const box=el('fieldset');box.className='study-choices';
       box.append(el('legend',title));
       for(const name of options) {
         const label=el('label'), input=el('input');input.type='checkbox';input.checked=selected.includes(name);
-        input.addEventListener('change',()=>change(name,input.checked));
-        label.append(input,document.createTextNode(' '+name));box.append(label);
+        input.dataset.choice=name;
+        input.dataset.choiceGroup=title;
+        input.addEventListener('change',()=>{
+          change(name,input.checked);
+          [...container.querySelectorAll('input[data-choice]')].find(x=>x.dataset.choice===name && x.dataset.choiceGroup===title)?.focus();
+        });
+        if(subject && root.DesignV31) {
+          const area=root.DesignV31.areas[root.DesignV31.subjectArea(name)];
+          label.style.setProperty('--area-color',area.color);
+          const icon=el('span',area.icon);icon.setAttribute('aria-hidden','true');icon.className='area-icon';
+          label.append(input,icon,document.createTextNode(' '+name));
+        } else label.append(input,document.createTextNode(' '+name));
+        box.append(label);
       }
       return box;
     }
@@ -20,14 +31,19 @@
       custom=Object.fromEntries(names.map((n,i)=>[n,values[i]]));
     }
     function draw() {
+      const subjectOpen=container.querySelector('.subject-picker')?.open || false;
       container.replaceChildren();
       const subjectOptions=[...new Set([...V.subjects,...names])];
       const typeOptions=[...Object.keys(V.weights),...(allowNotDone?['Não feito']:[])];
-      container.append(checks('Matérias',subjectOptions,names,(name,on)=>{
+      const subjectPicker=el('details');subjectPicker.className='subject-picker';subjectPicker.open=subjectOpen;
+      subjectPicker.append(el('summary','Matérias · '+(names.join(', ')||'Selecionar')));
+      subjectPicker.append(checks('Selecionar matérias',subjectOptions,names,(name,on)=>{
         names=toggle(names,name,on);equal();draw();onChange();
-      }));
+      },true));
+      container.append(subjectPicker);
       if(names.length) {
         const box=el('fieldset');box.className='study-choices';box.append(el('legend','Minutos por matéria'));
+        if(names.length===1) box.classList.add('single-allocation');
         for(const name of names) {
           const label=el('label',name+' '), input=el('input');input.type='number';input.min='0';input.max='720';input.step='1';
           input.value=custom[name]??0;input.className='field';input.style.width='80px';
