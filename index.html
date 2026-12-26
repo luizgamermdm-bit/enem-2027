@@ -928,6 +928,8 @@
           <div class="points-num" id="pointsNum">-30</div>
           <p class="sub" id="pointsStatus">Saldo separado das Eras.</p>
           <p class="sub" id="briniPenaltyHint" aria-live="polite">Ganhos e descontos seguem o saldo de abertura do dia.</p>
+          <p class="sub" id="raidDayHint" aria-live="polite"></p>
+          <button class="small-btn" type="button" id="raidRedraw" hidden>Sortear novamente</button>
         </div>
         <div class="point-controls">
           <button class="small-btn" type="button" data-points="-5">−5</button>
@@ -1324,6 +1326,9 @@
           briniPenaltyTotal: Number.isFinite(x.briniPenaltyTotal) ? x.briniPenaltyTotal : 0,
           briniPenaltyStep: Number.isInteger(x.briniPenaltyStep) ? Math.max(0, x.briniPenaltyStep) : 0,
           briniPenaltyThrough: typeof x.briniPenaltyThrough === 'string' ? x.briniPenaltyThrough : '',
+          briniRaids: x.briniRaids && typeof x.briniRaids === 'object' && !Array.isArray(x.briniRaids) ? x.briniRaids : {},
+          briniRaidActiveFrom: typeof x.briniRaidActiveFrom === 'string' ? x.briniRaidActiveFrom : '',
+          briniRaidBaseline: Number(x.briniRaidBaseline) || 0,
           briniDays: x.briniDays && typeof x.briniDays === 'object' && !Array.isArray(x.briniDays) ? x.briniDays : {},
           sessions: Array.isArray(x.sessions)
             ? x.sessions.filter((s) => s && typeof s === 'object').map((s) => ({
@@ -1365,9 +1370,15 @@
       const hours = Math.min(4, Math.floor(studyMinutesOn(sessions, day) / 60));
       return hours * (hours + 1) / 2;
     }
-    function dayAward(record, sessions, day) {
+    function dayAward(record, sessions, day, target = {}) {
       const delta = Math.max(0, rawDayPoints(sessions, day) - (Number(record.baseline) || 0));
-      return delta * (record.opening <= -30 ? 2 : 1);
+      const raid = target.briniRaids?.[raidWeekStart(day)]?.day === day && day >= (target.briniRaidActiveFrom || RAID_RELEASE);
+      if (record.opening <= -30) return delta * 2;
+      if (!raid) return delta;
+      const eligible = day === target.briniRaidActiveFrom
+        ? Math.max(0, rawDayPoints(sessions, day) - Math.max(Number(record.baseline)||0, Number(target.briniRaidBaseline)||0))
+        : delta;
+      return delta + eligible;
     }
     function adjustBriniStudyMinutes(delta) {
       state.briniAutoMinutes = Math.max(0, (Number(state.briniAutoMinutes) || 0) + delta);
@@ -1382,8 +1393,65 @@
       return d.toISOString().slice(0, 10);
     };
 
-    function updatePenaltySnapshot(target, today = todayISO()) {
+    const RAID_RELEASE = '2026-12-26';
+    const RAID_FIRST_WEEK = '2026-12-28';
+    const RAID_FIRST_DAY = '2027-01-01';
+    function raidWeekStart(day) {
+      const dow = new Date(day + 'T00:00:00Z').getUTCDay();
+      return shiftDay(day, -((dow + 6) % 7));
+    }
+    function raidWeekFor(today) {
+      if (today < RAID_RELEASE) return null;
+      return today < RAID_FIRST_WEEK ? RAID_FIRST_WEEK : raidWeekStart(today);
+    }
+    function ensureRaid(target, today = todayISO(), random = Math.random) {
+      if (today < RAID_RELEASE) return false;
       let changed = false;
+      if (!target.briniRaids || typeof target.briniRaids !== 'object' || Array.isArray(target.briniRaids)) {
+        target.briniRaids = {}; changed = true;
+      }
+      if (!target.briniRaidActiveFrom) {
+        target.briniRaidActiveFrom = today;
+        target.briniRaidBaseline = rawDayPoints(target.sessions, today);
+        changed = true;
+      }
+      const week = raidWeekFor(today);
+      if (!target.briniRaids[RAID_FIRST_WEEK]) {
+        target.briniRaids[RAID_FIRST_WEEK] = { day: RAID_FIRST_DAY, rerolls: 0, createdAt: '2026-12-26T00:00:00.000Z' };
+        changed = true;
+      }
+      if (week && !target.briniRaids[week]) {
+        const candidates = Array.from({length: 7}, (_,i) => shiftDay(week,i)).filter(d => d >= today);
+        target.briniRaids[week] = {day: candidates[Math.min(candidates.length-1, Math.floor(random()*candidates.length))], rerolls: 0, createdAt: new Date().toISOString()};
+        changed = true;
+      }
+      return changed;
+    }
+    function raidRedrawCandidates(target, today) {
+      const week = raidWeekFor(today);
+      const raid = week && target.briniRaids?.[week];
+      if (!raid || raid.rerolls || today >= raid.day) return [];
+      return Array.from({length: 7}, (_,i) => shiftDay(week,i)).filter(d => d >= today && d !== raid.day);
+    }
+    function redrawRaid(target, today = todayISO(), random = Math.random) {
+      const candidates = raidRedrawCandidates(target,today);
+      if (!candidates.length) return false;
+      const week = raidWeekFor(today), old = target.briniRaids[week];
+      target.briniRaids[week] = {...old, day: candidates[Math.min(candidates.length-1,Math.floor(random()*candidates.length))], rerolls: 1, rejected: old.day};
+      return true;
+    }
+    function mergeRaidMaps(local = {}, cloud = {}) {
+      const merged = {...local};
+      for (const [week, incoming] of Object.entries(cloud)) {
+        const current = merged[week];
+        if (!current || (Number(incoming.rerolls)||0) > (Number(current.rerolls)||0) ||
+          ((Number(incoming.rerolls)||0) === (Number(current.rerolls)||0) &&
+           (String(incoming.createdAt||'') + String(incoming.day||'')) < (String(current.createdAt||'') + String(current.day||'')))) merged[week] = incoming;
+      }
+      return merged;
+    }
+    function updatePenaltySnapshot(target, today = todayISO()) {
+      let changed = ensureRaid(target, today);
       if (!target.briniDays || typeof target.briniDays !== 'object' || Array.isArray(target.briniDays)) {
         target.briniDays = {};
         changed = true;
@@ -1427,7 +1495,7 @@
         }
         const oldAward = Number(record.award) || 0;
         const oldPenalty = Number(record.penalty) || 0;
-        const award = dayAward(record, target.sessions, day);
+        const award = dayAward(record, target.sessions, day, target);
         const minutes = studyMinutesOn(target.sessions, day);
         let step = Math.max(0, Number(record.step) || 0);
         let base = Number(record.base) === 4 ? 4 : 2;
@@ -1473,7 +1541,9 @@
         day = shiftDay(day, 1);
       }
       return changed;
-    }    window.enemUpdatePenaltySnapshot = updatePenaltySnapshot;
+    }
+    window.enemUpdatePenaltySnapshot = updatePenaltySnapshot;
+    window.enemMergeRaidMaps = mergeRaidMaps;
     function recalculateNoStudyPenalties() {
       const changed = updatePenaltySnapshot(state);
       if (changed) {
@@ -1624,7 +1694,12 @@
       const resetToday = studyMinutesOn(state.sessions, todayISO()) >= 120;
       const step = resetToday ? 0 : (Number(ruleToday?.step) || 0);
       const base = step ? (Number(ruleToday?.base) || 2) : ((ruleToday?.opening ?? state.briniPoints) >= 30 ? 4 : 2);
-      $('briniPenaltyHint').textContent = `Saldo de abertura: ${ruleToday?.opening ?? state.briniPoints} · ${(ruleToday?.opening ?? state.briniPoints) <= -30 ? 'ganhos ×2' : 'ganhos ×1'} · Próximo desconto em dia sem estudo: −${base + step * 2}. Estudar 2h reinicia a sequência.`;
+      $('briniPenaltyHint').textContent = `Saldo de abertura: ${ruleToday?.opening ?? state.briniPoints} · ${(ruleToday?.opening ?? state.briniPoints) <= -30 || (state.briniRaids?.[raidWeekFor(today)]?.day === today && today >= (state.briniRaidActiveFrom || RAID_RELEASE)) ? 'ganhos ×2' : 'ganhos ×1'} · Próximo desconto em dia sem estudo: −${base + step * 2}. Estudar 2h reinicia a sequência.`;
+
+      const raid = state.briniRaids?.[raidWeekFor(today)];
+      const raidDate = raid ? new Date(raid.day + 'T12:00:00').toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'2-digit', year:'numeric'}) : '';
+      $('raidDayHint').textContent = raid ? `Raid Day: ${raidDate} · ganhos até ×2, sem desconto extra.` : 'O primeiro Raid Day será em 01/01/2027.';
+      $('raidRedraw').hidden = !raidRedrawCandidates(state, today).length;
 
       const todaySessions = sessions().filter((s) => sameDay(s.date, today));
       const weekSessions = sessions().filter((s) => dateObj(s.date) >= start && dateObj(s.date) < new Date(start.getTime() + 7 * 86400000));
@@ -1906,6 +1981,9 @@
       toast('Sessão corrigida e XP atualizado.', () => { state = previousState; save(); render(); });
     });
 
+    $('raidRedraw').addEventListener('click', () => {
+      if (redrawRaid(state)) { save(); render(); toast('Novo Raid Day sorteado.'); }
+    });
     $('dateInput').value = todayISO();
     $('subjectGoalsList').innerHTML = AREAS.map((a,i) => `<label>${a}<input class="field" type="number" min="0" max="10080" step="1" id="subjectGoal${i}" value="${cleanSubjectGoals(state.subjectGoals)[a]}"></label>`).join('');
     $('saveSubjectGoals').addEventListener('click', () => {
@@ -2119,9 +2197,9 @@ const status=t=>{let e=document.getElementById('cloud-status');if(e)e.textConten
 function showLastSync(){const el=document.getElementById('last-cloud-sync');if(!el)return;const d=new Date(localStorage.getItem(S)||'');el.textContent=Number.isFinite(d.getTime())?'Última sincronização · '+d.toLocaleString('pt-BR'):'Nenhuma sincronização confirmada neste aparelho.'}
 const getState=()=>JSON.parse(localStorage.getItem(K)||'{"xp":0,"briniPoints":-30,"sessions":[]}');
 async function rpc(name,body){const c=cleanCfg();if(!c.url||!c.key||!c.code)throw Error('Configure URL, chave pública e sync_code.');const headers={apikey:c.key,'Content-Type':'application/json'};if(!c.key.startsWith('sb_publishable_'))headers.Authorization='Bearer '+c.key;const r=await fetch(c.url+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body)});if(!r.ok)throw Error('Supabase respondeu '+r.status);return r.status===204?null:r.json()}
-const hasData=s=>Number(s?.xp||0)!==0||Number(s?.briniPoints??-30)!==-30||Number(s?.dailyGoal??120)!==120||Object.values(s?.subjectGoals||{}).some(v=>Number(v)>0)||(Array.isArray(s?.sessions)&&s.sessions.length>0)||(s?.deletedSessions&&Object.keys(s.deletedSessions).length>0);
+const hasData=s=>Object.values(s?.briniRaids||{}).some(r=>r.rerolls>0)||Number(s?.xp||0)!==0||Number(s?.briniPoints??-30)!==-30||Number(s?.dailyGoal??120)!==120||Object.values(s?.subjectGoals||{}).some(v=>Number(v)>0)||(Array.isArray(s?.sessions)&&s.sessions.length>0)||(s?.deletedSessions&&Object.keys(s.deletedSessions).length>0);
 const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.keys(v).sort().reduce((o,k)=>(o[k]=stable(v[k]),o),{}):v;
-const signature=s=>JSON.stringify(stable({xp:s?.xp??0,briniPoints:s?.briniPoints??-30,briniAutoMinutes:s?.briniAutoMinutes??0,briniPenaltyStartDate:!s?.briniPenaltyStartDate||s.briniPenaltyStartDate==='2026-12-20'?'2026-12-19':s.briniPenaltyStartDate,briniPenaltyTotal:s?.briniPenaltyTotal??0,briniPenaltyStep:s?.briniPenaltyStep??0,briniDays:s?.briniDays||{},dailyGoal:s?.dailyGoal??120,subjectGoals:s?.subjectGoals||{},sessions:Array.isArray(s?.sessions)?s.sessions:[],deletedSessions:s?.deletedSessions&&typeof s.deletedSessions==='object'?s.deletedSessions:{}}));
+const signature=s=>JSON.stringify(stable({xp:s?.xp??0,briniPoints:s?.briniPoints??-30,briniAutoMinutes:s?.briniAutoMinutes??0,briniPenaltyStartDate:!s?.briniPenaltyStartDate||s.briniPenaltyStartDate==='2026-12-20'?'2026-12-19':s.briniPenaltyStartDate,briniPenaltyTotal:s?.briniPenaltyTotal??0,briniPenaltyStep:s?.briniPenaltyStep??0,briniDays:s?.briniDays||{},briniRaids:s?.briniRaids||{},briniRaidActiveFrom:s?.briniRaidActiveFrom||'',briniRaidBaseline:s?.briniRaidBaseline||0,dailyGoal:s?.dailyGoal??120,subjectGoals:s?.subjectGoals||{},sessions:Array.isArray(s?.sessions)?s.sessions:[],deletedSessions:s?.deletedSessions&&typeof s.deletedSessions==='object'?s.deletedSessions:{}}));
 const timeOf=v=>{const n=Date.parse(v||'');return Number.isFinite(n)?n:0};
 let syncing=false;
 async function pushToCloud(forceFresh=false){if(!navigator.onLine){status('Offline');return}status('Sincronizando…');const s=getState();if(forceFresh||!s.updatedAt)s.updatedAt=new Date().toISOString();localStorage.setItem(K,JSON.stringify(s));sig=localStorage.getItem(K)||'';try{await rpc('enem_sync_write',{p_sync_code:cleanCfg().code,p_payload:s});status('Sincronizado')}catch(e){status('Local · '+e.message)}}
@@ -2181,6 +2259,11 @@ function mergeStates(local,cloud,remoteUpdatedAt){
     briniAutoMinutes:newMin,
     briniPoints:(Number(local.briniPoints??-30))+briniDelta,
     briniDays:mergedDays,
+    briniRaids:window.enemMergeRaidMaps?.(local.briniRaids,cloud.briniRaids) || local.briniRaids || cloud.briniRaids || {},
+    briniRaidActiveFrom:[local.briniRaidActiveFrom,cloud.briniRaidActiveFrom].filter(Boolean).sort()[0] || '',
+    briniRaidBaseline:local.briniRaidActiveFrom && (!cloud.briniRaidActiveFrom || local.briniRaidActiveFrom < cloud.briniRaidActiveFrom)
+      ? Number(local.briniRaidBaseline)||0 : cloud.briniRaidActiveFrom && (!local.briniRaidActiveFrom || cloud.briniRaidActiveFrom < local.briniRaidActiveFrom)
+      ? Number(cloud.briniRaidBaseline)||0 : Math.max(Number(local.briniRaidBaseline)||0,Number(cloud.briniRaidBaseline)||0),
     briniPenaltyStartDate:local.briniPenaltyStartDate||'2026-12-19',
     briniPenaltyTotal:(Number(local.briniPenaltyTotal)||0)+totalPenalties(mergedDays)-totalPenalties(localDays),
     briniPenaltyStep:Number(local.briniPenaltyStep)||0,
