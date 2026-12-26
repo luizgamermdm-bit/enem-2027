@@ -1217,26 +1217,31 @@
       return d.toISOString().slice(0, 10);
     };
 
-    function recalculateNoStudyPenalties() {
+    function updatePenaltySnapshot(target) {
       const today = todayISO();
       const through = shiftDay(today, -1);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(state.briniPenaltyStartDate)) state.briniPenaltyStartDate = BRINI_PENALTY_START_DATE;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(target.briniPenaltyStartDate)) target.briniPenaltyStartDate = BRINI_PENALTY_START_DATE;
       let total = 0;
       let step = 0;
-      const studiedDates = new Set(state.sessions
+      const studiedDates = new Set((target.sessions || [])
         .filter((s) => Number(s.minutes) > 0 && s.type !== 'Não feito' && /^\d{4}-\d{2}-\d{2}$/.test(s.date || ''))
         .map((s) => s.date));
-      for (let day = state.briniPenaltyStartDate; day <= through; day = shiftDay(day, 1)) {
+      for (let day = target.briniPenaltyStartDate; day <= through; day = shiftDay(day, 1)) {
         if (studiedDates.has(day)) continue;
         total -= 2 * (step + 1);
         step = (step + 1) % 4;
       }
-      const oldTotal = Number(state.briniPenaltyTotal) || 0;
-      const changed = state.briniPenaltyTotal !== total || state.briniPenaltyStep !== step || state.briniPenaltyThrough !== through;
-      if (total !== oldTotal) state.briniPoints += total - oldTotal;
-      state.briniPenaltyTotal = total;
-      state.briniPenaltyStep = step;
-      state.briniPenaltyThrough = through;
+      const oldTotal = Number(target.briniPenaltyTotal) || 0;
+      const changed = target.briniPenaltyTotal !== total || target.briniPenaltyStep !== step || target.briniPenaltyThrough !== through;
+      if (total !== oldTotal) target.briniPoints = (Number(target.briniPoints) || 0) + total - oldTotal;
+      target.briniPenaltyTotal = total;
+      target.briniPenaltyStep = step;
+      target.briniPenaltyThrough = through;
+      return changed;
+    }
+    window.enemUpdatePenaltySnapshot = updatePenaltySnapshot;
+    function recalculateNoStudyPenalties() {
+      const changed = updatePenaltySnapshot(state);
       if (changed) {
         try { localStorage.setItem(KEY, JSON.stringify(state)); }
         catch (err) { toast('Não foi possível salvar a atualização automática dos pontos.'); }
@@ -1848,6 +1853,10 @@ function mergeStates(local,cloud,remoteUpdatedAt){
     xp:Math.max(0,(Number(local.xp)||0)+xpDelta),
     briniAutoMinutes:newMin,
     briniPoints:(Number(local.briniPoints??-30))+briniDelta,
+    briniPenaltyStartDate:local.briniPenaltyStartDate||'2026-12-19',
+    briniPenaltyTotal:Number(local.briniPenaltyTotal)||0,
+    briniPenaltyStep:Number(local.briniPenaltyStep)||0,
+    briniPenaltyThrough:local.briniPenaltyThrough||'',
     sessions:mergedSessions,
     deletedSessions:mergedDeleted,
     updatedAt:new Date().toISOString()
@@ -1870,6 +1879,7 @@ async function syncNow(interactive=false){
     if(localHas&&!cloudHas){await pushLocal();return}
     if(signature(local)===signature(cloud)){if(applyPenalties())await pushToCloud(true);else status('Sincronizado');return}
     const merged=mergeStates(local,cloud,remote.updated_at);
+    window.enemUpdatePenaltySnapshot?.(merged);
     const localChanged=signature(local)!==signature(merged);
     if(localChanged)backupBeforeReplace();
     localStorage.setItem(K,JSON.stringify(merged));
@@ -1891,6 +1901,10 @@ document.getElementById('cloud-restore').onclick=()=>{bar.open=false;return rest
 const restoreBtn=document.getElementById('restoreBackupBtn');if(restoreBtn)restoreBtn.onclick=()=>restoreLocalBackup();
 let sig=localStorage.getItem(K)||'';setInterval(()=>{const c=cfg();if(!c.url||!c.key||!c.code)return;const v=localStorage.getItem(K)||'';if(v!==sig){sig=v;clearTimeout(window._cloudDebounce);window._cloudDebounce=setTimeout(()=>syncNow(false),1200)}},1800);
 window.enemRunCloudSync=()=>syncNow(false);
+// Check again when returning to the app or when an open tab reaches a new day.
+setInterval(()=>{if(navigator.onLine&&!document.hidden)syncNow(false)},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(navigator.onLine)syncNow(false);else window.enemApplyNoStudyPenalties?.()}});
+window.addEventListener('focus',()=>{if(navigator.onLine)syncNow(false)});
 window.addEventListener('online',()=>syncNow(false));window.addEventListener('offline',()=>status('Offline'));if(cfg().url&&cfg().key&&cfg().code){status('Conectando à nuvem…');if(navigator.onLine)setTimeout(()=>syncNow(false),500);else window.enemApplyNoStudyPenalties?.()}else{window.enemApplyNoStudyPenalties?.();status('Local · nuvem opcional')}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 })();
