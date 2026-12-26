@@ -487,6 +487,11 @@
     .week-now { background:#62d9ed12; border:1px solid #62d9ed66; }
     .week-archived { background:#0b102055; border:1px solid #ffffff0d; color:var(--muted); font-size:12px; }
     .week-now strong, .week-archived strong { color:var(--text); }
+    .month-history { display:grid; gap:8px; }
+    .month-history details { border:1px solid #ffffff22; border-radius:14px; padding:10px 12px; }
+    .month-history summary { cursor:pointer; font-weight:800; }
+    .month-history summary strong { float:right; }
+    .month-history .week-archived { margin-top:5px; }
     .week-ref-button { width:46px; height:46px; padding:0; overflow:hidden; border:1px solid #62d9ed66; border-radius:12px; background:#0b1020; cursor:pointer; }
     .week-ref-button img { width:100%; height:100%; object-fit:cover; }
     .week-ref-image { display:block; width:min(100%,440px); max-height:72vh; margin:14px auto 0; object-fit:contain; border-radius:14px; }
@@ -878,6 +883,24 @@
     .milestone-row {display:grid;gap:5px;margin:12px 0}
     .milestone-row progress {width:100%;height:12px;accent-color:var(--cyan)}
     [hidden] {display:none!important}
+    .topbar { position:relative; }
+    .quick-nav { position:sticky; top:0; z-index:6; background:#0b1020; border-bottom:1px solid var(--line); }
+    .quick-nav .wrap { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; }
+    .quick-links { display:flex; flex-wrap:wrap; gap:4px; }
+    .quick-links a { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 12px; border-radius:10px; text-decoration:none; color:var(--muted); font-weight:700; }
+    .quick-links a:hover, .quick-links a[aria-current] { background:var(--panel2); color:var(--text); }
+    .quick-links a:focus-visible, .quick-nav .btn:focus-visible { outline:2px solid var(--cyan); outline-offset:2px; }
+    #painel, #registrar, #historico, #marcos { scroll-margin-top:76px; }
+    .month-sessions { margin-top:10px; }
+    .month-sessions .session { margin-top:6px; }
+    @media(max-width:600px) {
+      .quick-nav .wrap { display:grid; gap:5px; padding:6px 0; }
+      .quick-links { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px; }
+      .quick-links a { padding:5px 2px; min-height:36px; font-size:12px; }
+      .quick-nav .btn { width:100%; min-height:40px; padding:6px 10px; text-align:center; }
+      #painel, #registrar, #historico, #marcos { scroll-margin-top:110px; }
+      main { padding-bottom:58px; }
+    }
   </style>
   <link rel="manifest" href="./manifest.json">
 </head>
@@ -898,7 +921,19 @@
     </div>
   </header>
 
-  <main class="wrap main">
+  <nav class="quick-nav" aria-label="Menu rápido">
+    <div class="wrap">
+      <div class="quick-links">
+        <a href="#painel">Painel</a>
+        <a href="#registrar">Registrar</a>
+        <a href="#historico">Histórico</a>
+        <a href="#marcos">Marcos</a>
+      </div>
+      <a class="btn primary" href="#registrar">+ Registrar sessão</a>
+    </div>
+  </nav>
+
+  <main class="wrap main" id="painel">
     <section class="grid hero-grid">
       <article class="card hero" id="eraCard">
         <span class="era-art" id="eraArt" aria-hidden="true"></span>
@@ -945,11 +980,11 @@
       </article>
     </section>
 
-    <section class="weeks-history" aria-labelledby="weeksHistoryTitle">
+    <section class="weeks-history" id="historico" aria-labelledby="weeksHistoryTitle">
       <div class="weeks-history-head">
         <div>
-          <h3 id="weeksHistoryTitle">Semanas Anteriores</h3>
-          <p class="sub" style="margin:3px 0 0">Semanas 1–3 preservadas · a semana atual fica em destaque e as concluídas seguem no histórico</p>
+          <h3 id="weeksHistoryTitle">Histórico de estudos</h3>
+          <p class="sub" style="margin:3px 0 0">Acompanhe as semanas por mês. Os meses anteriores ficam salvos aqui.</p>
         </div>
         <button class="week-ref-button" type="button" id="weekRefOpen" aria-label="Abrir imagem de referência">
           <img src="./icon-192.png" alt="Miniatura da arte do dragão">
@@ -960,7 +995,9 @@
         <div class="week-history-item"><span>Semana 2</span><strong>8h12</strong><small>fechada</small></div>
         <div class="week-history-item"><span>Semana 3</span><strong id="week3Time">3h12</strong><small>+ sessões de hoje</small></div>
       </div>
+      <p class="sub">Semanas históricas de referência</p>
       <div class="week-history-roll" id="weekHistoryRolling"></div>
+      <div class="month-history" id="monthHistory"></div>
     </section>
 
     <div class="modal" id="weekRefModal" role="dialog" aria-modal="true" aria-labelledby="weekRefTitle">
@@ -1006,7 +1043,7 @@
       </article>
     </section>
 
-    <section class="card" style="margin-bottom:16px" aria-label="Marcos">
+    <section class="card" id="marcos" style="margin-bottom:16px" aria-label="Marcos">
       <div class="section-head"><div><h3>Marcos</h3><p>XP automático pelo tempo de estudo.</p></div></div>
       <div role="tablist" aria-label="Tipos de marco">
         <button class="small-btn" type="button" role="tab" id="weeklyTab" aria-selected="true" aria-controls="weeklyMilestones">Semanais</button>
@@ -1047,12 +1084,12 @@
           </div>
           <span class="tag" id="chartTotal">0h00</span>
         </div>
-        <div class="chart" id="weekChart" aria-label="Gráfico de estudo dos últimos sete dias"></div>
+        <div class="chart" id="weekChart" role="img" aria-label="Gráfico de estudo dos últimos sete dias"></div>
       </article>
     </section>
 
     <section class="grid two-col" style="margin-top:16px">
-      <article class="card">
+      <article class="card" id="registrar">
         <div class="section-head">
           <div>
             <h3>Registrar sessão</h3>
@@ -1209,6 +1246,7 @@
 
   <script src="./study-v28.js"></script>
   <script src="./study-ui-v28.js"></script>
+  <script src="./month-history-v30.js"></script>
   <script>
   (() => {
     const KEY = 'projeto_enem_2027_eras_v1';
@@ -1703,25 +1741,26 @@
     }
 
     function renderChart(now) {
-      const start = weekStart(now);
+      const today = todayISO();
+      const start = StudyV28.shift(today, -6);
       const days = [];
       const vals = [];
       for (let i = 0; i < 7; i++) {
-        const d = new Date(start);
-        d.setDate(start.getDate() + i);
-        const iso = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        const iso = StudyV28.shift(start, i);
+        const d = dateObj(iso);
         const recorded = totalsFor((s) => s.date === iso);
         const week3Bars = { '2026-12-14': 60, '2026-12-15': 60, '2026-12-17': 72 };
         const inLegacyWeek3 = iso >= '2026-12-14' && iso <= '2026-12-19';
         const v = Object.prototype.hasOwnProperty.call(week3Bars, iso) ? Math.max(recorded, week3Bars[iso]) : inLegacyWeek3 ? 0 : recorded;
-        days.push(d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''));
+        days.push({label:d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', ''), date:fmtDate(iso)});
         vals.push(v);
       }
       const max = Math.max(60, ...vals);
+      $('weekChart').setAttribute('aria-label', 'Últimos 7 dias: ' + days.map((d,i) => d.date + ' ' + minsFmt(vals[i])).join(', '));
       $('weekChart').innerHTML = vals
         .map(
           (v, i) =>
-            `<div class="bar-col"><div class="bar"><i style="height:${Math.max(v ? 5 : 2, Math.round((v / max) * 100))}%"><em>${v ? minsFmt(v) : ''}</em></i></div><div class="bar-label">${days[i]}</div></div>`
+          `<div class="bar-col" title="${days[i].date} · ${minsFmt(v)}"><div class="bar"><i style="height:${Math.max(v ? 5 : 2, Math.round((v / max) * 100))}%"><em>${v ? minsFmt(v) : ''}</em></i></div><div class="bar-label">${days[i].label}</div></div>`
         )
         .join('');
       $('chartTotal').textContent = minsFmt(vals.reduce((a, b) => a + b, 0));
@@ -1729,26 +1768,26 @@
 
     function renderWeekHistory(now) {
       const box = $('weekHistoryRolling');
-      const shortDate = (d) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
-      const base = new Date(2026, 11, 21);
-      const start = weekStart(now);
-      if (start < base) {
-        box.innerHTML = '<div class="week-now"><span><strong>Semana 4</strong> · começa em 21/12</span><strong>0h00</strong></div>';
-        return;
-      }
-      const currentIndex = Math.floor((start - base) / (7 * 86400000));
-      const currentNumber = currentIndex + 4;
-      const end = new Date(start); end.setDate(end.getDate() + 7);
-      const currentTotal = totalsFor((s) => { const d = dateObj(s.date); return d >= start && d < end; });
-      const rangeText = `${shortDate(start)}–${shortDate(new Date(end.getTime() - 86400000))}`;
-      let html = `<div class="week-now"><span><strong>Semana ${currentNumber} · atual</strong> · ${rangeText}</span><strong>${minsFmt(currentTotal)}</strong></div>`;
-      for (let i = currentIndex - 1; i >= 0; i--) {
-        const oldStart = new Date(base); oldStart.setDate(oldStart.getDate() + i * 7);
-        const oldEnd = new Date(oldStart); oldEnd.setDate(oldEnd.getDate() + 7);
-        const total = totalsFor((s) => { const d = dateObj(s.date); return d >= oldStart && d < oldEnd; });
-        html += `<div class="week-archived"><span>Semana ${i + 4} · ${shortDate(oldStart)}–${shortDate(new Date(oldEnd.getTime() - 86400000))}</span><strong>${minsFmt(total)}</strong></div>`;
-      }
-      box.innerHTML = html;
+      const today = todayISO();
+      const months = MonthHistoryV30.months(sessions(), today, OLD_MONTH_KEY, OLD_MONTH_MINUTES);
+      const current = months.find(m => m.current);
+      const week = current?.weeks.find(w => w.from <= today && w.to >= today);
+      box.innerHTML = week ? `<div class="week-now"><span><strong>Semana ${week.number} do mês · atual</strong> · ${fmtDate(week.from)}–${fmtDate(week.to)}</span><strong>${minsFmt(week.minutes)}</strong></div>` : '';
+      const monthName = key => {
+        const label = dateObj(key + '-01').toLocaleDateString('pt-BR', {month:'long', year:'numeric'});
+        return label.charAt(0).toUpperCase() + label.slice(1);
+      };
+      const openMonths = new Set([...$('monthHistory').querySelectorAll('details[data-month][open]')].map(d => d.dataset.month));
+      $('monthHistory').innerHTML = months.map(m => {
+        const entries = sessions().filter(s => String(s.date).startsWith(m.key)).sort((a,b) => String(b.date).localeCompare(String(a.date)));
+        return `<details data-month="${m.key}" ${m.current || openMonths.has(m.key) ? 'open' : ''}>
+        <summary>${monthName(m.key)} · ${m.current ? 'atual' : 'encerrado'} <strong>${minsFmt(m.total)}</strong></summary>
+        ${m.weeks.map(w => `<div class="week-archived"><span>${w.number}ª semana · ${fmtDate(w.from)}–${fmtDate(w.to)}</span><strong>${minsFmt(w.minutes)}</strong></div>`).join('')}
+        ${m.legacy ? `<p class="sub">Total anterior sem divisão por data · ${minsFmt(m.legacy)}</p>` : ''}
+        <div class="month-sessions"><b>Sessões do mês · ${entries.length}</b>
+          ${entries.length ? entries.map(sessionCard).join('') : '<p class="sub">Nenhuma sessão com data neste mês.</p>'}
+        </div></details>`;
+      }).join('');
     }
 
     function renderBreakdown(list) {
@@ -1797,6 +1836,20 @@
       $('subjectSuggestion').textContent = remaining.length ? `Próxima área sugerida: ${remaining[0]} · faltam ${state.subjectGoals[remaining[0]]-totals[remaining[0]]} min para a meta.` : 'Defina metas para receber sugestões de área.';
     }
 
+    function sessionCard(s) {
+      return `<article class="session"><div>
+        <div class="session-title">${safe(s.desc || 'Sessão de estudo')}</div>
+        <div class="session-meta">
+          <span class="pill">${fmtDate(s.date)}</span>
+          <span class="pill">${safe(Object.keys(StudyV28.allocations(s)).join(' · '))}</span>
+          <span class="pill">${safe((s.types||[s.type||'Estudo']).join(' · '))}</span>
+          ${Number(s.xpAdded) > 0 ? `<span class="pill" style="color:var(--green)">+${Number(s.xpAdded)} XP</span>` : ''}
+        </div></div><div class="session-side">
+        <strong>${minsFmt(Number(s.minutes) || 0)}</strong><div class="session-actions">
+          <button class="small-btn" type="button" data-edit="${safe(s.id)}" aria-label="Editar sessão">Editar</button>
+          <button class="small-btn" type="button" data-remove="${safe(s.id)}" aria-label="Excluir sessão">Excluir</button>
+        </div></div></article>`;
+    }
     function renderHistory() {
       const query = $('filterSearch').value.trim().toLocaleLowerCase('pt-BR');
       const sorted = [...sessions()].sort((a, b) => String(b.date).localeCompare(String(a.date)));
@@ -1841,7 +1894,7 @@
 
     }
 
-    $('historyList').addEventListener('click', (e) => {
+    function handleSessionAction(e) {
       const removeButton = e.target.closest('[data-remove]');
       if (removeButton) {
           pendingRemoveId = removeButton.dataset.remove;
@@ -1862,7 +1915,9 @@
           editPicker.set(session);
           $('editSessionModal').classList.add('open');
       }
-    });
+    }
+    $('historyList').addEventListener('click', handleSessionAction);
+    $('monthHistory').addEventListener('click', handleSessionAction);
 
     $('confirmRemoveBtn').addEventListener('click', () => {
       if (pendingRemoveId !== null) {
@@ -1950,6 +2005,15 @@
     });
     showXPSuggestion();
     $('weekRefOpen').addEventListener('click', () => $('weekRefModal').classList.add('open'));
+    function updateQuickNavigation() {
+      const target = ['#painel','#registrar','#historico','#marcos'].includes(location.hash) ? location.hash : '#painel';
+      document.querySelectorAll('.quick-links a').forEach(link => {
+        if (link.getAttribute('href') === target) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('hashchange', updateQuickNavigation);
+    updateQuickNavigation();
 
     $('sessionForm').addEventListener('submit', (e) => {
       e.preventDefault();
