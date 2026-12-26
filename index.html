@@ -873,6 +873,11 @@
       .filters select, .filters input { max-width: none; flex: 1; }
       .progress-foot { font-size: 10px; }
     }
+    .study-choices {border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:10px;display:flex;flex-wrap:wrap;gap:10px}
+    .study-choices label {display:flex;align-items:center;gap:5px;margin:0}
+    .milestone-row {display:grid;gap:5px;margin:12px 0}
+    .milestone-row progress {width:100%;height:12px;accent-color:var(--cyan)}
+    [hidden] {display:none!important}
   </style>
   <link rel="manifest" href="./manifest.json">
 </head>
@@ -1001,21 +1006,14 @@
       </article>
     </section>
 
-    <section class="card" style="margin-bottom:16px" aria-label="Conquistar XP Rápido">
-      <div class="section-head" style="margin-bottom:8px">
-        <div>
-          <h3>Conquistar XP Rápido</h3>
-          <p>Toque em um objetivo concluído para somar XP direto, sem preencher o formulário.</p>
-        </div>
+    <section class="card" style="margin-bottom:16px" aria-label="Marcos">
+      <div class="section-head"><div><h3>Marcos</h3><p>XP automático pelo tempo de estudo.</p></div></div>
+      <div role="tablist" aria-label="Tipos de marco">
+        <button class="small-btn" type="button" role="tab" id="weeklyTab" aria-selected="true" aria-controls="weeklyMilestones">Semanais</button>
+        <button class="small-btn" type="button" role="tab" id="totalTab" aria-selected="false" aria-controls="totalMilestones">Totais</button>
       </div>
-      <div class="quick-xp-group">
-        <p class="quick-xp-label">Objetivos Base</p>
-        <div class="quick-xp-grid" id="baseGoalsGrid"></div>
-      </div>
-      <div class="quick-xp-group">
-        <p class="quick-xp-label gold">Objetivos Especiais (Marcos)</p>
-        <div class="quick-xp-grid" id="specialGoalsGrid"></div>
-      </div>
+      <div id="weeklyMilestones" role="tabpanel" aria-labelledby="weeklyTab"></div>
+      <div id="totalMilestones" role="tabpanel" aria-labelledby="totalTab" hidden></div>
     </section>
 
     <section class="grid two-col">
@@ -1070,53 +1068,20 @@
             <label for="minutesInput">Duração (minutos)</label>
             <input class="field" id="minutesInput" type="number" min="1" max="720" placeholder="Ex.: 50" required>
           </div>
-          <div>
-            <label for="subjectInput">Matéria</label>
-            <select class="field" id="subjectInput">
-              <option>Matemática</option>
-              <option>Redação</option>
-              <option>Linguagens</option>
-              <option>Física</option>
-              <option>Química</option>
-              <option>Biologia</option>
-              <option>História</option>
-              <option>Geografia</option>
-              <option>Filosofia</option>
-              <option>Sociologia</option>
-              <option>Inglês/Espanhol</option>
-              <option>Interdisciplinar</option>
-              <option>Outra</option>
-            </select>
-          </div>
-          <div>
-            <label for="typeInput">Tipo de estudo</label>
-            <select class="field" id="typeInput">
-              <option>Aula / conteúdo novo</option>
-              <option>Exercícios</option>
-              <option>Revisão</option>
-              <option>Redação</option>
-              <option>Simulado</option>
-              <option>Correção de erros</option>
-              <option>Leitura / resumo</option>
-            </select>
-          </div>
+          <div class="wide" id="sessionChoices"></div>
           <div class="wide">
             <label for="descInput">O que você estudou?</label>
             <input class="field" id="descInput" maxlength="120" placeholder="Ex.: funções do 1º grau e lista 3" required>
           </div>
-          <div>
-            <label for="xpInput">Conquista de XP</label>
-            <select class="field" id="xpInput">
-              <option value="auto" selected>Automático sugerido</option>
-              <option value="0">Sem XP adicional</option>
-              <option value="10">Anotações organizadas · +10</option>
-              <option value="15">Exercícios ou revisão · +15</option>
-              <option value="20">Sessão concluída · +20</option>
-              <option value="40">Capítulo / conteúdo dominado · +40</option>
-              <option value="50">Redação feita e revisada · +50</option>
-              <option value="70">Simulado analisado · +70</option>
-            </select>
+          <div class="wide">
+            <label for="xpInput">XP da sessão</label>
+            <select class="field" id="xpInput"><option value="auto">Automático</option><option value="manual">Manual</option></select>
+            <input class="field" id="manualXp" type="number" min="0" step="1" value="0" aria-label="XP manual" hidden>
             <p class="sub" id="xpSuggestion" aria-live="polite"></p>
+            <details><summary>Como o XP é calculado?</summary>
+              <p class="sub">Antes: máximo entre 5, mínimo de 20 e piso(minutos ÷ 30) × 10, e o peso da atividade. Somavam-se 10 XP por bônus semanal de 3 dias ou 3 áreas. Isso podia igualar 20 minutos e 2 horas.</p>
+              <p class="sub">Agora: arredondar (minutos ÷ 60 × média dos pesos). Pesos por hora: aula 15, exercícios 20, revisão 15, redação 40, simulado 60, correção e leitura 10.</p>
+            </details>
           </div>
           <div class="wide">
             <button class="btn primary" type="submit" style="width:100%">Salvar sessão</button>
@@ -1172,7 +1137,7 @@
       <p class="foot" style="text-align:left">O total acumulado considera 21h22 de sessões anteriores já existentes no painel original.</p>
     </section>
 
-    <p class="foot">Feito para apoiar constância e revisão. Descanse quando precisar: XP e níveis não diminuem.</p>
+    <p class="foot">Feito para apoiar constância e revisão. Descanse quando precisar. Marcos podem ser recalculados ao corrigir sessões.</p>
   </main>
 
   <div class="modal" id="erasModal" role="dialog" aria-modal="true" aria-labelledby="erasTitle">
@@ -1229,10 +1194,9 @@
       <form id="editSessionForm" class="form-grid">
         <div><label for="editDate">Data</label><input class="field" id="editDate" type="date" required></div>
         <div><label for="editMinutes">Duração (minutos)</label><input class="field" id="editMinutes" type="number" min="0" max="720" required></div>
-        <div><label for="editSubject">Matéria</label><select class="field" id="editSubject"></select></div>
-        <div><label for="editType">Tipo de estudo</label><select class="field" id="editType"></select></div>
+        <div class="wide" id="editChoices"></div>
         <div class="wide"><label for="editDesc">O que você estudou?</label><input class="field" id="editDesc" maxlength="120" required></div>
-        <div><label for="editXp">XP desta sessão</label><input class="field" id="editXp" type="number" min="0" step="1" required></div>
+        <div><label for="editXp">XP desta sessão</label><input class="field" id="editXp" type="number" min="0" step="1" required><label><input type="checkbox" id="editAutoXp"> Recalcular automaticamente</label></div>
         <div class="wide actions" style="justify-content:flex-end">
           <button class="small-btn" type="button" data-close="editSessionModal">Cancelar</button>
           <button class="btn primary" type="submit">Salvar correção</button>
@@ -1243,6 +1207,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="./study-v28.js"></script>
+  <script src="./study-ui-v28.js"></script>
   <script>
   (() => {
     const KEY = 'projeto_enem_2027_eras_v1';
@@ -1326,6 +1292,7 @@
           briniPenaltyTotal: Number.isFinite(x.briniPenaltyTotal) ? x.briniPenaltyTotal : 0,
           briniPenaltyStep: Number.isInteger(x.briniPenaltyStep) ? Math.max(0, x.briniPenaltyStep) : 0,
           briniPenaltyThrough: typeof x.briniPenaltyThrough === 'string' ? x.briniPenaltyThrough : '',
+          milestones: x.milestones || null,
           briniRaids: x.briniRaids && typeof x.briniRaids === 'object' && !Array.isArray(x.briniRaids) ? x.briniRaids : {},
           briniRaidActiveFrom: typeof x.briniRaidActiveFrom === 'string' ? x.briniRaidActiveFrom : '',
           briniRaidBaseline: Number(x.briniRaidBaseline) || 0,
@@ -1354,6 +1321,7 @@
     let pendingEditId = null;
 
     const save = () => {
+      StudyV28.reconcile(state,todayISO(),OLD_MINUTES);
       try {
         state.updatedAt = new Date().toISOString();
         localStorage.setItem(KEY, JSON.stringify(state));
@@ -1612,17 +1580,8 @@
       toast(beforeXP < FINAL_XP && state.xp >= FINAL_XP ? '👑 Jornada completa · 3.500 XP!' : after > before ? `✨ Nova era: ${ERAS[after].name}!` : sublevelIndex(after,state.xp) > sublevelIndex(before,beforeXP) ? `${ERAS[after].name} ${ROMAN[sublevelIndex(after,state.xp)]} desbloqueado!` : `+${amount} XP · ${reason}`);
     }
 
-    function renderQuickGoals() {
-      const makeBtn = (g, special) =>
-        `<button type="button" class="quick-xp-btn${special ? ' special' : ''}" data-xp="${g.xp}" data-label="${safe(g.label)}">` +
-        `<span>${g.icon} ${safe(g.label)}</span>` +
-        `<span class="badge">+${g.xp}</span>` +
-        `</button>`;
-      $('baseGoalsGrid').innerHTML = BASE_GOALS.map((g) => makeBtn(g, false)).join('');
-      $('specialGoalsGrid').innerHTML = SPECIAL_GOALS.map((g) => makeBtn(g, true)).join('');
-      document.querySelectorAll('.quick-xp-btn').forEach((b) => {
-        b.addEventListener('click', () => addXP(Number(b.dataset.xp), b.dataset.label));
-      });
+    function renderMilestones() {
+      StudyUIV28.renderMilestones(state,todayISO(),OLD_MINUTES,$('weeklyMilestones'),$('totalMilestones'));
     }
 
     function totalsFor(predicate) {
@@ -1739,6 +1698,7 @@
       renderBreakdown(monthSessions);
       renderHistory();
       renderEras();
+      renderMilestones();
     }
 
     function renderChart(now) {
@@ -1793,8 +1753,7 @@
     function renderBreakdown(list) {
       const totals = {};
       list.forEach((s) => {
-        const key = s.subject || 'Interdisciplinar';
-        totals[key] = (totals[key] || 0) + (Number(s.minutes) || 0);
+        for(const [key,minutes] of Object.entries(StudyV28.allocations(s))) totals[key]=(totals[key]||0)+minutes;
       });
       const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]).slice(0, 7);
       const max = Math.max(1, ...entries.map((e) => e[1]));
@@ -1814,25 +1773,13 @@
       return sessions().filter(s => s.type !== 'Não feito' && Number(s.minutes) > 0 && dateObj(s.date) >= start && dateObj(s.date) < end);
     }
 
+    let sessionPicker, editPicker;
     function suggestedXP() {
-      const minutes = Number($('minutesInput').value) || 0;
-      const type = $('typeInput').value;
-      const date = $('dateInput').value || todayISO();
-      const activity = { 'Exercícios':20, 'Revisão':15, 'Redação':40, 'Simulado':60, 'Correção de erros':10, 'Leitura / resumo':10 }[type] || 0;
-      const base = minutes > 0 ? Math.max(5, Math.min(20, Math.floor(minutes / 30) * 10), activity) : 0;
-      const prior = weekSessionsFor(date);
-      const days = new Set(prior.map(s => s.date));
-      const areas = new Set(prior.map(s => areaOf(s.subject)).filter(Boolean));
-      const bonuses = [];
-      if (minutes > 0 && days.size < 3 && new Set([...days, date]).size >= 3) bonuses.push('3 dias na semana');
-      const area = areaOf($('subjectInput').value);
-      if (minutes > 0 && area && areas.size < 3 && new Set([...areas, area]).size >= 3) bonuses.push('3 áreas na semana');
-      return { xp: base + bonuses.length * 10, bonuses };
+      return {xp:StudyV28.xp(Number($('minutesInput').value)||0,sessionPicker?.types()||[])};
     }
-
     function showXPSuggestion() {
-      const s = suggestedXP();
-      $('xpSuggestion').textContent = `Sugestão +${s.xp} XP${s.bonuses.length ? ' · bônus: ' + s.bonuses.join(', ') : ''}. Você pode escolher outro valor.`;
+      const xp=suggestedXP().xp;
+      $('xpSuggestion').textContent='Sugestão +'+xp+' XP · minutos ÷ 60 × média dos pesos, arredondada.';
     }
 
     function renderWeeklySummary(now) {
@@ -1842,7 +1789,7 @@
       const sum = list => list.reduce((n,s) => n + (Number(s.minutes)||0),0);
       const diff = sum(current) - sum(before);
       const xp = current.reduce((n,s) => n + (Number(s.xpAdded)||0),0);
-      const totals = Object.fromEntries(AREAS.map(a => [a, current.filter(s=>areaOf(s.subject)===a).reduce((n,s)=>n+(Number(s.minutes)||0),0)]));
+      const totals = Object.fromEntries(AREAS.map(a => [a, current.reduce((n,s)=>n+Object.entries(StudyV28.allocations(s)).filter(([name])=>areaOf(name)===a).reduce((v,[,m])=>v+m,0),0)]));
       const top = [...AREAS].sort((a,b)=>totals[b]-totals[a])[0];
       $('weeklySummary').innerHTML = `<div class="sub">Tempo · <b>${minsFmt(sum(current))}</b></div><div class="sub">Comparação · <b>${diff >= 0 ? '+' : '−'}${minsFmt(Math.abs(diff))}</b> frente à semana anterior</div><div class="sub">XP de sessões · <b>+${xp}</b></div><div class="sub">Área mais estudada · <b>${sum(current) && totals[top] ? top : 'Sem registros'}</b></div>`;
       const remaining = AREAS.filter(a=>state.subjectGoals?.[a]>0 && totals[a]<state.subjectGoals[a]).sort((a,b)=>totals[a]/state.subjectGoals[a]-totals[b]/state.subjectGoals[b]);
@@ -1852,7 +1799,7 @@
     function renderHistory() {
       const query = $('filterSearch').value.trim().toLocaleLowerCase('pt-BR');
       const sorted = [...sessions()].sort((a, b) => String(b.date).localeCompare(String(a.date)));
-      const options = [...new Set(sessions().map((s) => s.subject || 'Interdisciplinar'))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      const options = [...new Set(sessions().flatMap(s=>Object.keys(StudyV28.allocations(s))))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
       const old = $('filterSubject').value;
       $('filterSubject').innerHTML =
         '<option value="">Todas as matérias</option>' +
@@ -1861,7 +1808,7 @@
       const activeSubj = $('filterSubject').value;
       const shown = sorted.filter(
         (s) =>
-          (!activeSubj || (s.subject || 'Interdisciplinar') === activeSubj) &&
+          (!activeSubj || Object.hasOwn(StudyV28.allocations(s),activeSubj)) &&
           (!query || `${s.desc || ''} ${s.subject || ''} ${s.type || ''}`.toLocaleLowerCase('pt-BR').includes(query))
       );
       $('historyCount').textContent = `${shown.length} de ${sessions().length} registros`;
@@ -1874,8 +1821,8 @@
                     `<div class="session-title">${safe(s.desc || 'Sessão de estudo')}</div>` +
                     `<div class="session-meta">` +
                       `<span class="pill">${fmtDate(s.date)}</span>` +
-                      `<span class="pill">${safe(s.subject || 'Interdisciplinar')}</span>` +
-                      `<span class="pill">${safe(s.type || 'Estudo')}</span>` +
+                      `<span class="pill">${safe(Object.keys(StudyV28.allocations(s)).join(' · '))}</span>` +
+                      `<span class="pill">${safe((s.types||[s.type||'Estudo']).join(' · '))}</span>` +
                       `${Number(s.xpAdded) > 0 ? `<span class="pill" style="color:var(--green)">+${Number(s.xpAdded)} XP</span>` : ''}` +
                     `</div>` +
                   `</div>` +
@@ -1910,14 +1857,8 @@
           $('editMinutes').value = Number.isFinite(storedMinutes) ? storedMinutes : 0;
           $('editDesc').value = session.desc || '';
           $('editXp').value = Number(session.xpAdded) || 0;
-          if (![...$('editSubject').options].some((o) => o.value === (session.subject || 'Interdisciplinar'))) {
-            $('editSubject').add(new Option(session.subject || 'Interdisciplinar', session.subject || 'Interdisciplinar'));
-          }
-          if (![...$('editType').options].some((o) => o.value === (session.type || 'Estudo'))) {
-            $('editType').add(new Option(session.type || 'Estudo', session.type || 'Estudo'));
-          }
-          $('editSubject').value = session.subject || 'Interdisciplinar';
-          $('editType').value = session.type || 'Estudo';
+          $('editAutoXp').checked = session.xpMode === 'auto';
+          editPicker.set(session);
           $('editSessionModal').classList.add('open');
       }
     });
@@ -1943,8 +1884,7 @@
       $('removeModal').classList.remove('open');
     });
 
-    $('editSubject').innerHTML = '<option value="Nenhuma">Nenhuma</option>' + $('subjectInput').innerHTML;
-    $('editType').innerHTML = $('typeInput').innerHTML + '<option value="Não feito">Não feito</option>';
+
     $('editSessionForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const session = state.sessions.find((s) => String(s.id) === String(pendingEditId));
@@ -1956,10 +1896,12 @@
         toast('Confira a duração, o XP e a descrição.');
         return;
       }
+      const choice=editPicker.read();
+      if(!choice){toast('Confira matérias, atividades e a soma dos minutos.');return;}
       const previousState = JSON.parse(JSON.stringify(state));
       state.xp = Math.max(0, Number(state.xp) + xp - (Number(session.xpAdded) || 0));
       if (Object.prototype.hasOwnProperty.call(session, 'briniTrackedMinutes')) {
-        const trackedAfter = $('editType').value === 'Não feito' ? 0 : minutes;
+        const trackedAfter = choice.type === 'Não feito' ? 0 : minutes;
         adjustBriniStudyMinutes(trackedAfter - (Number(session.briniTrackedMinutes) || 0));
         session.briniTrackedMinutes = trackedAfter;
       }
@@ -1967,9 +1909,9 @@
         date: $('editDate').value,
         minutes,
         desc,
-        subject: $('editSubject').value,
-        type: $('editType').value,
+        ...choice,
         xpAdded: xp,
+        xpMode: $('editAutoXp').checked ? 'auto' : 'manual',
         updatedAt: new Date().toISOString()
       });
       applyDailyStudyDelta();
@@ -1992,7 +1934,19 @@
       AREAS.forEach((a,i) => { $('subjectGoal'+i).value = state.subjectGoals[a]; });
       save(); render(); toast('Metas por área salvas.');
     });
-    ['dateInput','minutesInput','typeInput','subjectInput'].forEach(id => $(id).addEventListener('input', showXPSuggestion));
+    sessionPicker=StudyUIV28.picker($('sessionChoices'),$('minutesInput'),showXPSuggestion);
+    function refreshEditXp(){if($('editAutoXp').checked) $('editXp').value=StudyV28.xp(Number($('editMinutes').value)||0,editPicker?.types()||[]);}
+    editPicker=StudyUIV28.picker($('editChoices'),$('editMinutes'),refreshEditXp,true);
+    $('editAutoXp').addEventListener('change',refreshEditXp);
+    $('editXp').addEventListener('input',()=>{$('editAutoXp').checked=false;});
+    $('dateInput').addEventListener('input',showXPSuggestion);
+    $('xpInput').addEventListener('change',()=>{$('manualXp').hidden=$('xpInput').value!=='manual';});
+    for(const name of ['weekly','total']) $(name+'Tab').addEventListener('click',()=>{
+      for(const tab of ['weekly','total']){
+        $(tab+'Tab').setAttribute('aria-selected',String(tab===name));
+        $(tab+'Milestones').hidden=tab!==name;
+      }
+    });
     showXPSuggestion();
     $('weekRefOpen').addEventListener('click', () => $('weekRefModal').classList.add('open'));
 
@@ -2008,17 +1962,18 @@
       const desc = $('descInput').value.trim();
       const suggestion = suggestedXP();
       const automatic = $('xpInput').value === 'auto';
-      const xp = automatic ? suggestion.xp : Number($('xpInput').value);
+      const xp = automatic ? suggestion.xp : Number($('manualXp').value);
+      const choice=sessionPicker.read();
+      if(!choice || !Number.isInteger(xp) || xp<0){toast('Confira matérias, atividades, minutos e XP.');return;}
       if (!minutes || minutes < 1 || !desc) return;
       const session = {
         id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
         date: $('dateInput').value,
         minutes,
         desc,
-        subject: $('subjectInput').value,
-        type: $('typeInput').value,
+        ...choice,
         xpAdded: xp,
-        weeklyBonuses: automatic ? suggestion.bonuses : [],
+        xpMode: automatic ? 'auto' : 'manual',
         briniTrackedMinutes: minutes,
         updatedAt: new Date().toISOString()
       };
@@ -2028,6 +1983,7 @@
       recalculateNoStudyPenalties();
       $('minutesInput').value = '';
       $('descInput').value = '';
+      sessionPicker.reset();
       showXPSuggestion();
       save();
       if (xp) addXP(xp, desc);
@@ -2184,7 +2140,8 @@
       else window.enemApplyNoStudyPenalties();
     }, 60000);
 
-    renderQuickGoals();
+    window.enemApplyMilestones = target=>StudyV28.reconcile(target,todayISO(),OLD_MINUTES);
+    if(StudyV28.reconcile(state,todayISO(),OLD_MINUTES)) save();
     render();
   })();
   </script>
@@ -2199,7 +2156,7 @@ const getState=()=>JSON.parse(localStorage.getItem(K)||'{"xp":0,"briniPoints":-3
 async function rpc(name,body){const c=cleanCfg();if(!c.url||!c.key||!c.code)throw Error('Configure URL, chave pública e sync_code.');const headers={apikey:c.key,'Content-Type':'application/json'};if(!c.key.startsWith('sb_publishable_'))headers.Authorization='Bearer '+c.key;const r=await fetch(c.url+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body)});if(!r.ok)throw Error('Supabase respondeu '+r.status);return r.status===204?null:r.json()}
 const hasData=s=>Object.values(s?.briniRaids||{}).some(r=>r.rerolls>0)||Number(s?.xp||0)!==0||Number(s?.briniPoints??-30)!==-30||Number(s?.dailyGoal??120)!==120||Object.values(s?.subjectGoals||{}).some(v=>Number(v)>0)||(Array.isArray(s?.sessions)&&s.sessions.length>0)||(s?.deletedSessions&&Object.keys(s.deletedSessions).length>0);
 const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.keys(v).sort().reduce((o,k)=>(o[k]=stable(v[k]),o),{}):v;
-const signature=s=>JSON.stringify(stable({xp:s?.xp??0,briniPoints:s?.briniPoints??-30,briniAutoMinutes:s?.briniAutoMinutes??0,briniPenaltyStartDate:!s?.briniPenaltyStartDate||s.briniPenaltyStartDate==='2026-12-20'?'2026-12-19':s.briniPenaltyStartDate,briniPenaltyTotal:s?.briniPenaltyTotal??0,briniPenaltyStep:s?.briniPenaltyStep??0,briniDays:s?.briniDays||{},briniRaids:s?.briniRaids||{},briniRaidActiveFrom:s?.briniRaidActiveFrom||'',briniRaidBaseline:s?.briniRaidBaseline||0,dailyGoal:s?.dailyGoal??120,subjectGoals:s?.subjectGoals||{},sessions:Array.isArray(s?.sessions)?s.sessions:[],deletedSessions:s?.deletedSessions&&typeof s.deletedSessions==='object'?s.deletedSessions:{}}));
+const signature=s=>JSON.stringify(stable({xp:s?.xp??0,briniPoints:s?.briniPoints??-30,briniAutoMinutes:s?.briniAutoMinutes??0,briniPenaltyStartDate:!s?.briniPenaltyStartDate||s.briniPenaltyStartDate==='2026-12-20'?'2026-12-19':s.briniPenaltyStartDate,briniPenaltyTotal:s?.briniPenaltyTotal??0,briniPenaltyStep:s?.briniPenaltyStep??0,milestones:s?.milestones||null,briniDays:s?.briniDays||{},briniRaids:s?.briniRaids||{},briniRaidActiveFrom:s?.briniRaidActiveFrom||'',briniRaidBaseline:s?.briniRaidBaseline||0,dailyGoal:s?.dailyGoal??120,subjectGoals:s?.subjectGoals||{},sessions:Array.isArray(s?.sessions)?s.sessions:[],deletedSessions:s?.deletedSessions&&typeof s.deletedSessions==='object'?s.deletedSessions:{}}));
 const timeOf=v=>{const n=Date.parse(v||'');return Number.isFinite(n)?n:0};
 let syncing=false;
 async function pushToCloud(forceFresh=false){if(!navigator.onLine){status('Offline');return}status('Sincronizando…');const s=getState();if(forceFresh||!s.updatedAt)s.updatedAt=new Date().toISOString();localStorage.setItem(K,JSON.stringify(s));sig=localStorage.getItem(K)||'';try{await rpc('enem_sync_write',{p_sync_code:cleanCfg().code,p_payload:s});status('Sincronizado')}catch(e){status('Local · '+e.message)}}
@@ -2258,6 +2215,7 @@ function mergeStates(local,cloud,remoteUpdatedAt){
     xp:Math.max(0,(Number(local.xp)||0)+xpDelta),
     briniAutoMinutes:newMin,
     briniPoints:(Number(local.briniPoints??-30))+briniDelta,
+    milestones:StudyV28.mergeLedger(local.milestones,cloud.milestones),
     briniDays:mergedDays,
     briniRaids:window.enemMergeRaidMaps?.(local.briniRaids,cloud.briniRaids) || local.briniRaids || cloud.briniRaids || {},
     briniRaidActiveFrom:[local.briniRaidActiveFrom,cloud.briniRaidActiveFrom].filter(Boolean).sort()[0] || '',
@@ -2291,6 +2249,7 @@ async function syncNow(interactive=false){
     if(signature(local)===signature(cloud)){if(applyPenalties())await pushToCloud(true);else status('Sincronizado');return}
     const merged=mergeStates(local,cloud,remote.updated_at);
     window.enemUpdatePenaltySnapshot?.(merged);
+    window.enemApplyMilestones?.(merged);
     const localChanged=signature(local)!==signature(merged);
     if(localChanged)backupBeforeReplace();
     localStorage.setItem(K,JSON.stringify(merged));
