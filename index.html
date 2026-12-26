@@ -927,7 +927,7 @@
           </div>
           <div class="points-num" id="pointsNum">-30</div>
           <p class="sub" id="pointsStatus">Saldo separado das Eras.</p>
-          <p class="sub" id="briniPenaltyHint" aria-live="polite">Próximo dia sem estudo: −2 pontos. Estudar não zera a sequência.</p>
+          <p class="sub" id="briniPenaltyHint" aria-live="polite">Ganhos e descontos seguem o saldo de abertura do dia.</p>
         </div>
         <div class="point-controls">
           <button class="small-btn" type="button" data-points="-5">−5</button>
@@ -1322,8 +1322,9 @@
           briniAutoMinutes: Number.isFinite(x.briniAutoMinutes) ? Math.max(0, x.briniAutoMinutes) : 0,
           briniPenaltyStartDate: typeof x.briniPenaltyStartDate === 'string' && x.briniPenaltyStartDate ? (x.briniPenaltyStartDate === '2026-12-20' ? BRINI_PENALTY_START_DATE : x.briniPenaltyStartDate) : BRINI_PENALTY_START_DATE,
           briniPenaltyTotal: Number.isFinite(x.briniPenaltyTotal) ? x.briniPenaltyTotal : 0,
-          briniPenaltyStep: Number.isInteger(x.briniPenaltyStep) ? ((x.briniPenaltyStep % 4) + 4) % 4 : 0,
+          briniPenaltyStep: Number.isInteger(x.briniPenaltyStep) ? Math.max(0, x.briniPenaltyStep) : 0,
           briniPenaltyThrough: typeof x.briniPenaltyThrough === 'string' ? x.briniPenaltyThrough : '',
+          briniDays: x.briniDays && typeof x.briniDays === 'object' && !Array.isArray(x.briniDays) ? x.briniDays : {},
           sessions: Array.isArray(x.sessions)
             ? x.sessions.filter((s) => s && typeof s === 'object').map((s) => ({
                 ...s,
@@ -1356,11 +1357,23 @@
       }
     };
 
+    function studyMinutesOn(sessions, day) {
+      return (sessions || []).filter(s => s.date === day && s.type !== 'Não feito')
+        .reduce((n,s) => n + Math.max(0, Number(s.minutes) || 0), 0);
+    }
+    function rawDayPoints(sessions, day) {
+      const hours = Math.min(4, Math.floor(studyMinutesOn(sessions, day) / 60));
+      return hours * (hours + 1) / 2;
+    }
+    function dayAward(record, sessions, day) {
+      const delta = Math.max(0, rawDayPoints(sessions, day) - (Number(record.baseline) || 0));
+      return delta * (record.opening <= -30 ? 2 : 1);
+    }
     function adjustBriniStudyMinutes(delta) {
-      const before = Math.max(0, Number(state.briniAutoMinutes) || 0);
-      const after = Math.max(0, before + delta);
-      state.briniPoints += Math.floor(after / 60) - Math.floor(before / 60);
-      state.briniAutoMinutes = after;
+      state.briniAutoMinutes = Math.max(0, (Number(state.briniAutoMinutes) || 0) + delta);
+    }
+    function applyDailyStudyDelta() {
+      updatePenaltySnapshot(state);
     }
 
     const shiftDay = (day, amount) => {
@@ -1369,29 +1382,98 @@
       return d.toISOString().slice(0, 10);
     };
 
-    function updatePenaltySnapshot(target) {
-      const today = todayISO();
-      const through = shiftDay(today, -1);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(target.briniPenaltyStartDate)) target.briniPenaltyStartDate = BRINI_PENALTY_START_DATE;
-      let total = 0;
-      let step = 0;
-      const studiedDates = new Set((target.sessions || [])
-        .filter((s) => Number(s.minutes) > 0 && s.type !== 'Não feito' && /^\d{4}-\d{2}-\d{2}$/.test(s.date || ''))
-        .map((s) => s.date));
-      for (let day = target.briniPenaltyStartDate; day <= through; day = shiftDay(day, 1)) {
-        if (studiedDates.has(day)) continue;
-        total -= 2 * (step + 1);
-        step = (step + 1) % 4;
+    function updatePenaltySnapshot(target, today = todayISO()) {
+      let changed = false;
+      if (!target.briniDays || typeof target.briniDays !== 'object' || Array.isArray(target.briniDays)) {
+        target.briniDays = {};
+        changed = true;
       }
-      const oldTotal = Number(target.briniPenaltyTotal) || 0;
-      const changed = target.briniPenaltyTotal !== total || target.briniPenaltyStep !== step || target.briniPenaltyThrough !== through;
-      if (total !== oldTotal) target.briniPoints = (Number(target.briniPoints) || 0) + total - oldTotal;
-      target.briniPenaltyTotal = total;
-      target.briniPenaltyStep = step;
-      target.briniPenaltyThrough = through;
+      const days = target.briniDays;
+      const validDay = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') &&
+        Number.isFinite(Date.parse(d + 'T00:00:00Z'));
+      const dates = Object.keys(days).filter(validDay).sort();
+      if (!dates.length) {
+        // Preserve the pre-v26 balance and existing study credit at rollout.
+        days[today] = {
+          opening: (Number(target.briniPoints) || 0) - rawDayPoints((target.sessions || []).filter(s => Object.prototype.hasOwnProperty.call(s, 'briniTrackedMinutes')).map(s => ({ ...s, minutes: s.briniTrackedMinutes })), today),
+          step: Math.max(0, Number(target.briniPenaltyStep) || 0),
+          base: 2, baseline: rawDayPoints(target.sessions, today),
+          award: 0, penalty: 0, closed: false, openedAt: new Date().toISOString()
+        };
+        changed = true;
+      }
+      let day = dates[0] || today;
+      if (day > today) return changed;
+      let correction = 0;
+      let nextStep = 0;
+      let nextBase = 0;
+      let first = true;
+      while (day <= today) {
+        let record = days[day];
+        if (!record || typeof record !== 'object') {
+          record = days[day] = {
+            opening: Number(target.briniPoints) || 0,
+            step: nextStep, base: nextBase, baseline: 0, award: 0, penalty: 0,
+            closed: false, openedAt: new Date().toISOString()
+          };
+          changed = true;
+        } else if (!first) {
+          // Prior-day corrections change the opening balance of subsequent days.
+          // Manual point adjustments remain in the stored opening balance.
+          if (correction) { record.opening += correction; changed = true; }
+          if (record.step !== nextStep || record.base !== nextBase) {
+            record.step = nextStep; record.base = nextBase; changed = true;
+          }
+        }
+        const oldAward = Number(record.award) || 0;
+        const oldPenalty = Number(record.penalty) || 0;
+        const award = dayAward(record, target.sessions, day);
+        const minutes = studyMinutesOn(target.sessions, day);
+        let step = Math.max(0, Number(record.step) || 0);
+        let base = Number(record.base) === 4 ? 4 : 2;
+        let penalty = 0;
+        if (day < today) {
+          if (minutes >= 120) { step = 0; base = 0; }
+          else if (minutes === 0) {
+            if (step === 0) base = record.opening >= 30 ? 4 : 2;
+            penalty = -(base + step * 2);
+            step += 1;
+          }
+        }
+        const delta = award + penalty - oldAward - oldPenalty;
+        if (delta) {
+          target.briniPoints = (Number(target.briniPoints) || 0) + delta;
+          changed = true;
+        }
+        if (oldPenalty !== penalty) {
+          target.briniPenaltyTotal = (Number(target.briniPenaltyTotal) || 0) + penalty - oldPenalty;
+          changed = true;
+        }
+        if (record.award !== award || record.penalty !== penalty) {
+          record.award = award; record.penalty = penalty; changed = true;
+        }
+        if (day < today) {
+          if (!record.closed || record.nextStep !== step || record.nextBase !== base) {
+            record.closed = true; record.nextStep = step; record.nextBase = base; changed = true;
+          }
+          if (!target.briniPenaltyThrough || target.briniPenaltyThrough < day) {
+            target.briniPenaltyThrough = day; changed = true;
+          }
+        } else if (record.closed) { record.closed = false; changed = true; }
+        correction += delta;
+        if (day === today) {
+          const currentStep = minutes >= 120 ? 0 : (Number(record.step) || 0);
+          if (target.briniPenaltyStep !== currentStep) {
+            target.briniPenaltyStep = currentStep; changed = true;
+          }
+          return changed;
+        }
+        nextStep = step; nextBase = base;
+        first = false;
+        day = shiftDay(day, 1);
+      }
       return changed;
-    }
-    window.enemUpdatePenaltySnapshot = updatePenaltySnapshot;
+    }    window.enemUpdatePenaltySnapshot = updatePenaltySnapshot;
     function recalculateNoStudyPenalties() {
       const changed = updatePenaltySnapshot(state);
       if (changed) {
@@ -1538,7 +1620,11 @@
           : state.briniPoints === 0
             ? 'Saldo zerado!'
             : 'Saldo positivo disponível.';
-      $('briniPenaltyHint').textContent = `Próximo dia sem estudo: −${2 * ((Number(state.briniPenaltyStep) || 0) + 1)} pontos. Estudar não zera a sequência.`;
+      const ruleToday = state.briniDays?.[todayISO()];
+      const resetToday = studyMinutesOn(state.sessions, todayISO()) >= 120;
+      const step = resetToday ? 0 : (Number(ruleToday?.step) || 0);
+      const base = step ? (Number(ruleToday?.base) || 2) : ((ruleToday?.opening ?? state.briniPoints) >= 30 ? 4 : 2);
+      $('briniPenaltyHint').textContent = `Saldo de abertura: ${ruleToday?.opening ?? state.briniPoints} · ${(ruleToday?.opening ?? state.briniPoints) <= -30 ? 'ganhos ×2' : 'ganhos ×1'} · Próximo desconto em dia sem estudo: −${base + step * 2}. Estudar 2h reinicia a sequência.`;
 
       const todaySessions = sessions().filter((s) => sameDay(s.date, today));
       const weekSessions = sessions().filter((s) => dateObj(s.date) >= start && dateObj(s.date) < new Date(start.getTime() + 7 * 86400000));
@@ -1772,6 +1858,7 @@
         state.sessions = state.sessions.filter((s) => String(s.id) !== String(pendingRemoveId));
         if (!state.deletedSessions || typeof state.deletedSessions !== 'object') state.deletedSessions = {};
         state.deletedSessions[String(pendingRemoveId)] = new Date().toISOString();
+        applyDailyStudyDelta();
         recalculateNoStudyPenalties();
         pendingRemoveId = null;
         save();
@@ -1810,6 +1897,7 @@
         xpAdded: xp,
         updatedAt: new Date().toISOString()
       });
+      applyDailyStudyDelta();
       recalculateNoStudyPenalties();
       pendingEditId = null;
       save();
@@ -1858,6 +1946,7 @@
       };
       state.sessions.unshift(session);
       adjustBriniStudyMinutes(minutes);
+      applyDailyStudyDelta();
       recalculateNoStudyPenalties();
       $('minutesInput').value = '';
       $('descInput').value = '';
@@ -1959,6 +2048,7 @@
               type: s.type || 'Estudo'
             }))
           };
+          updatePenaltySnapshot(state);
           save();
           render();
           toast('Backup importado.');
@@ -1982,6 +2072,7 @@
       }
       resetArmed = false;
       state = fresh();
+      updatePenaltySnapshot(state);
       save();
       render();
       $('resetBtn').textContent = 'Resetar dados';
@@ -1996,12 +2087,21 @@
       }
       return changed;
     };
-    if (!navigator.onLine || !localStorage.getItem('enem2027_cloud_config')) window.enemApplyNoStudyPenalties();
+    window.enemApplyNoStudyPenalties();
+    // Close yesterday before any action can change today's opening balance.
+    const ensureRuleDay = () => { if (updatePenaltySnapshot(state)) save(); };
+    document.addEventListener('click', ensureRuleDay, true);
+    document.addEventListener('submit', ensureRuleDay, true);
+    window.addEventListener('focus', () => window.enemApplyNoStudyPenalties());
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) window.enemApplyNoStudyPenalties();
+    });
     let penaltyDay = todayISO();
     setInterval(() => {
       const today = todayISO();
       if (today === penaltyDay) return;
       penaltyDay = today;
+      window.enemApplyNoStudyPenalties();
       if (navigator.onLine && localStorage.getItem('enem2027_cloud_config')) window.enemRunCloudSync?.();
       else window.enemApplyNoStudyPenalties();
     }, 60000);
@@ -2021,7 +2121,7 @@ const getState=()=>JSON.parse(localStorage.getItem(K)||'{"xp":0,"briniPoints":-3
 async function rpc(name,body){const c=cleanCfg();if(!c.url||!c.key||!c.code)throw Error('Configure URL, chave pública e sync_code.');const headers={apikey:c.key,'Content-Type':'application/json'};if(!c.key.startsWith('sb_publishable_'))headers.Authorization='Bearer '+c.key;const r=await fetch(c.url+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body)});if(!r.ok)throw Error('Supabase respondeu '+r.status);return r.status===204?null:r.json()}
 const hasData=s=>Number(s?.xp||0)!==0||Number(s?.briniPoints??-30)!==-30||Number(s?.dailyGoal??120)!==120||Object.values(s?.subjectGoals||{}).some(v=>Number(v)>0)||(Array.isArray(s?.sessions)&&s.sessions.length>0)||(s?.deletedSessions&&Object.keys(s.deletedSessions).length>0);
 const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.keys(v).sort().reduce((o,k)=>(o[k]=stable(v[k]),o),{}):v;
-const signature=s=>JSON.stringify(stable({xp:s?.xp??0,briniPoints:s?.briniPoints??-30,briniAutoMinutes:s?.briniAutoMinutes??0,briniPenaltyStartDate:!s?.briniPenaltyStartDate||s.briniPenaltyStartDate==='2026-12-20'?'2026-12-19':s.briniPenaltyStartDate,briniPenaltyTotal:s?.briniPenaltyTotal??0,briniPenaltyStep:s?.briniPenaltyStep??0,dailyGoal:s?.dailyGoal??120,subjectGoals:s?.subjectGoals||{},sessions:Array.isArray(s?.sessions)?s.sessions:[],deletedSessions:s?.deletedSessions&&typeof s.deletedSessions==='object'?s.deletedSessions:{}}));
+const signature=s=>JSON.stringify(stable({xp:s?.xp??0,briniPoints:s?.briniPoints??-30,briniAutoMinutes:s?.briniAutoMinutes??0,briniPenaltyStartDate:!s?.briniPenaltyStartDate||s.briniPenaltyStartDate==='2026-12-20'?'2026-12-19':s.briniPenaltyStartDate,briniPenaltyTotal:s?.briniPenaltyTotal??0,briniPenaltyStep:s?.briniPenaltyStep??0,briniDays:s?.briniDays||{},dailyGoal:s?.dailyGoal??120,subjectGoals:s?.subjectGoals||{},sessions:Array.isArray(s?.sessions)?s.sessions:[],deletedSessions:s?.deletedSessions&&typeof s.deletedSessions==='object'?s.deletedSessions:{}}));
 const timeOf=v=>{const n=Date.parse(v||'');return Number.isFinite(n)?n:0};
 let syncing=false;
 async function pushToCloud(forceFresh=false){if(!navigator.onLine){status('Offline');return}status('Sincronizando…');const s=getState();if(forceFresh||!s.updatedAt)s.updatedAt=new Date().toISOString();localStorage.setItem(K,JSON.stringify(s));sig=localStorage.getItem(K)||'';try{await rpc('enem_sync_write',{p_sync_code:cleanCfg().code,p_payload:s});status('Sincronizado')}catch(e){status('Local · '+e.message)}}
@@ -2063,15 +2163,26 @@ function mergeStates(local,cloud,remoteUpdatedAt){
   }
   const oldMin=Math.max(0,Number(local.briniAutoMinutes)||0);
   const newMin=Math.max(0,oldMin+minDelta);
-  const briniDelta=Math.floor(newMin/60)-Math.floor(oldMin/60);
+  const localDays=local.briniDays||{}, cloudDays=cloud.briniDays||{};
+  const mergedDays={...localDays};
+  for(const [day, incoming] of Object.entries(cloudDays)){
+    const existing=mergedDays[day];
+    if(!existing || (incoming.closed && !existing.closed) ||
+       (Boolean(incoming.closed)===Boolean(existing.closed) && String(incoming.openedAt||'')<String(existing.openedAt||''))) mergedDays[day]=incoming;
+  }
+  const dayValue=d=>(Number(d?.award)||0)+(Number(d?.penalty)||0);
+  const totalDays=days=>Object.values(days).reduce((n,d)=>n+dayValue(d),0);
+  const totalPenalties=days=>Object.values(days).reduce((n,d)=>n+(Number(d?.penalty)||0),0);
+  const briniDelta=totalDays(mergedDays)-totalDays(localDays);
   const newer=cloudNewer?cloud:local;
   return {
     ...newer,
     xp:Math.max(0,(Number(local.xp)||0)+xpDelta),
     briniAutoMinutes:newMin,
     briniPoints:(Number(local.briniPoints??-30))+briniDelta,
+    briniDays:mergedDays,
     briniPenaltyStartDate:local.briniPenaltyStartDate||'2026-12-19',
-    briniPenaltyTotal:Number(local.briniPenaltyTotal)||0,
+    briniPenaltyTotal:(Number(local.briniPenaltyTotal)||0)+totalPenalties(mergedDays)-totalPenalties(localDays),
     briniPenaltyStep:Number(local.briniPenaltyStep)||0,
     briniPenaltyThrough:local.briniPenaltyThrough||'',
     sessions:mergedSessions,
