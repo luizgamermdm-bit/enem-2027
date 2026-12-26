@@ -893,6 +893,10 @@
     #painel, #registrar, #historico, #marcos { scroll-margin-top:76px; }
     .month-sessions { margin-top:10px; }
     .month-sessions .session { margin-top:6px; }
+    .month-history .month-sessions > summary { display:inline-flex; align-items:center; cursor:pointer; border:1px solid var(--line); border-radius:10px; padding:8px 12px; background:var(--panel2); font-size:14px; }
+    .month-history .month-sessions > summary::before { content:none; }
+    .month-sessions .when-open, .month-sessions[open] .when-closed { display:none; }
+    .month-sessions[open] .when-open { display:inline; }
     .subject-picker { border:1px solid var(--line); border-radius:12px; padding:9px 12px; margin:8px 0; }
     .subject-picker summary { cursor:pointer; font-weight:750; overflow-wrap:anywhere; }
     .study-choices label { border:1px solid var(--line); border-radius:10px; padding:5px 8px; }
@@ -1830,15 +1834,18 @@
         return label.charAt(0).toUpperCase() + label.slice(1);
       };
       const openMonths = new Set([...$('monthHistory').querySelectorAll('details[data-month][open]')].map(d => d.dataset.month));
+      const openSessions = new Set([...$('monthHistory').querySelectorAll('details[data-sessions][open]')].map(d => d.dataset.sessions));
       $('monthHistory').innerHTML = months.map(m => {
         const entries = sessions().filter(s => String(s.date).startsWith(m.key)).sort((a,b) => String(b.date).localeCompare(String(a.date)));
         return `<details data-month="${m.key}" ${m.current || openMonths.has(m.key) ? 'open' : ''}>
         <summary>${monthName(m.key)} · ${m.current ? 'atual' : 'encerrado'} <strong>${minsFmt(m.total)}</strong></summary>
         ${m.weeks.map(w => `<div class="week-archived"><span>${w.number}ª semana · ${fmtDate(w.from)}–${fmtDate(w.to)}</span><strong>${minsFmt(w.minutes)}</strong></div>`).join('')}
         ${m.legacy ? `<p class="sub">Total anterior sem divisão por data · ${minsFmt(m.legacy)}</p>` : ''}
-        <div class="month-sessions"><b>Sessões do mês · ${entries.length}</b>
-          ${entries.length ? entries.map(sessionCard).join('') : '<p class="sub">Nenhuma sessão com data neste mês.</p>'}
-        </div></details>`;
+        ${entries.length ? `<details class="month-sessions" data-sessions="${m.key}" ${openSessions.has(m.key) ? 'open' : ''}>
+          <summary><span class="when-closed">Ver sessões · ${entries.length}</span><span class="when-open">Ocultar sessões</span></summary>
+          ${entries.map(sessionCard).join('')}
+        </details>` : '<p class="sub">Nenhuma sessão com data neste mês.</p>'}
+        </details>`;
       }).join('');
     }
 
