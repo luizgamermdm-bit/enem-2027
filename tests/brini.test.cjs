@@ -1,0 +1,83 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const html = fs.readFileSync('index.html', 'utf8');
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+for (const [, script] of scripts) new vm.Script(script);
+const start = html.indexOf('    function studyMinutesOn(');
+const end = html.indexOf('    window.enemUpdatePenaltySnapshot =', start);
+assert(start >= 0 && end > start);
+const ctx = vm.createContext({todayISO: () => '2026-12-26'});
+vm.runInContext(html.slice(start, end) + '\nthis.update = updatePenaltySnapshot; this.raw = rawDayPoints; this.award = dayAward;', ctx);
+const session = (date, minutes, type = 'Estudo') => ({date, minutes, type});
+const make = (balance, sessions = []) => ({briniPoints: balance, sessions, briniPenaltyStep: 0, briniPenaltyTotal: 0, xp: 123});
+const day = '2026-12-26';
+const s = make(-30);
+ctx.update(s, day);
+assert.equal(s.briniPoints, -30);
+s.sessions.push(session(day, 30), session(day, 30));
+ctx.update(s, day);
+assert.equal(s.briniPoints, -29);
+s.sessions.push(session(day, 60));
+ctx.update(s, day);
+assert.equal(s.briniPoints, -27);
+assert.equal(ctx.update(s, day), false);
+s.sessions.pop();
+ctx.update(s, day);
+assert.equal(s.briniPoints, -29);
+assert.equal(s.xp, 123);
+assert.deepEqual([60,120,180,240,300].map(m => ctx.raw([session(day,m)], day)), [1,3,6,10,15]);
+for (const [opening, hours, expected] of [[-52,4,10],[-20,5,15],[-15,6,21],[0,7,28]]) {
+  const minutes = hours * 60;
+  assert.equal(ctx.award({opening,baseline:0}, [session(day,minutes)], day), expected,
+    `saldo ${opening}, ${hours}h deve render ${expected}`);
+}
+const raidTarget = {briniRaidActiveFrom:day, briniRaidBaseline:0, briniRaids:{'2026-12-21':{day}}};
+assert.equal(ctx.award({opening:-50,baseline:0}, [session(day,240)], day, raidTarget), 20);
+assert.equal(ctx.award({opening:-15,baseline:0}, [session(day,240)], day, raidTarget), 20);
+for (const [balance, penalties] of [[30,[-4,-6,-8]], [29,[-2,-4,-6]],[-30,[-2,-4,-6]]]) {
+  const a = make(balance);
+  ctx.update(a, day);
+  ctx.update(a, '2026-12-29');
+  assert.deepEqual(['26','27','28'].map(n => a.briniDays['2026-12-'+n].penalty), penalties);
+}
+const b = make(40);
+ctx.update(b, day);
+b.sessions.push(session(day,60),session(day,60));
+ctx.update(b,'2026-12-29');
+assert.equal(b.briniDays['2026-12-26'].penalty,0);
+assert.equal(b.briniDays['2026-12-27'].penalty,-4);
+assert.equal(b.briniDays['2026-12-28'].penalty,-6);
+b.sessions = [];
+ctx.update(b,'2026-12-29');
+assert.equal(b.briniDays['2026-12-26'].penalty,-4);
+assert.equal(b.briniDays['2026-12-27'].penalty,-6);
+assert.equal(b.briniDays['2026-12-28'].penalty,-8);
+assert.equal(b.briniPoints,22);
+assert.equal(ctx.update(b,'2026-12-29'),false);
+const old = make(12,[session(day,120)]);
+ctx.update(old,day);
+assert.equal(old.briniPoints,12);
+assert.equal(ctx.update(old,day),false);
+const migrated = make(-29,[{date:day,minutes:60,briniTrackedMinutes:60}]);
+ctx.update(migrated,day);
+assert.equal(migrated.briniDays[day].opening,-30);
+assert.equal(migrated.briniPoints,-29);
+for (const [balance, expected] of [[0,[-2,-4,-6,-8,-10,-10,-10]], [100,[-4,-6,-8,-10,-10,-10,-10]]]) {
+  const capped = make(balance);
+  ctx.update(capped, day);
+  ctx.update(capped, '2027-01-02');
+  assert.deepEqual(['26','27','28','29','30','31'].map(n => capped.briniDays['2026-12-'+n].penalty).concat(capped.briniDays['2027-01-01'].penalty), expected);
+  capped.sessions.push(session('2027-01-02',120));
+  ctx.update(capped,'2027-01-04');
+  assert.equal(capped.briniDays['2027-01-02'].penalty,0);
+  assert.ok([-2,-4].includes(capped.briniDays['2027-01-03'].penalty));
+}
+const historical = make(0);
+ctx.update(historical,'2026-12-20');
+ctx.update(historical,day);
+assert.equal(historical.briniDays['2026-12-25'].penalty,-12);
+assert.equal(historical.briniDays[day].penalty,0);
+ctx.update(historical,'2026-12-27');
+assert.equal(historical.briniDays[day].penalty,-10);
+console.log('OK: scripts, migração, ganhos, sequência e recálculo');

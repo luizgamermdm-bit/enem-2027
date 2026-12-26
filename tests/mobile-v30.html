@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><title>Teste móvel v30</title>
+<body><pre id="result">Executando</pre><script>
+const result = document.getElementById('result');
+const checks = [];
+function check(ok, message) { if (!ok) throw new Error(message); checks.push(message); }
+async function test(width) {
+  const frame = document.createElement('iframe');
+  frame.style.cssText = 'width:' + width + 'px;height:844px;border:0;display:block';
+  const loaded = new Promise(resolve => frame.onload = resolve);
+  frame.src = '../index.html';
+  document.body.append(frame);
+  await loaded;
+  const w = frame.contentWindow, d = frame.contentDocument;
+  check(w.innerWidth === width, width + 'px: largura');
+  const nav = d.querySelector('.quick-nav'), cta = nav.querySelector('.btn');
+  check(w.getComputedStyle(nav).position === 'sticky', width + 'px: menu fixo');
+  w.scrollTo(0, 700);
+  check(Math.abs(nav.getBoundingClientRect().top) < 2, width + 'px: navegação acessível');
+  check(cta.getBoundingClientRect().bottom < w.innerHeight, width + 'px: botão visível');
+  d.querySelector('.quick-links a[href="#registrar"]').click();
+  check(d.getElementById('registrar').getBoundingClientRect().top >= nav.getBoundingClientRect().bottom - 2, width + 'px: seção sem cobertura');
+  const minutes = d.getElementById('minutesInput');
+  minutes.value = '30'; minutes.dispatchEvent(new w.Event('input', {bubbles:true}));
+  d.querySelector('#sessionChoices input[data-choice="Exercícios"]').click();
+  const activityInputs = [...d.querySelectorAll('#sessionChoices .activity-allocation input')];
+  check(activityInputs.length === 2, width + 'px: minutos por atividade');
+  for (const input of activityInputs) {
+    input.value = '15'; input.dispatchEvent(new w.Event('input', {bubbles:true}));
+  }
+  check(d.getElementById('xpSuggestion').textContent.includes('+9 XP'), width + 'px: XP por atividade');
+  const picker = d.querySelector('#sessionChoices .subject-picker');
+  check(!!picker && !picker.open, width + 'px: seleção compacta');
+  picker.open = true;
+  const physics = [...picker.querySelectorAll('input')].find(i => i.dataset.choice === 'Física');
+  physics.click();
+  const updated = d.querySelector('#sessionChoices .subject-picker');
+  check(updated.open && d.querySelectorAll('#sessionChoices input[type="number"]:not([data-activity])').length === 2, width + 'px: múltiplas matérias');
+  check(!!d.getElementById('monthlyChart').getAttribute('aria-label').includes('Evolução mensal'), width + 'px: gráfico mensal');
+  d.getElementById('descInput').value = 'Teste móvel ' + width;
+  d.getElementById('sessionForm').requestSubmit();
+  const month = d.querySelector('#monthHistory details[open]');
+  check(!!month, width + 'px: mês atual aberto');
+  const sessions = month.querySelector('details[data-sessions]');
+  check(!!sessions && !sessions.open, width + 'px: sessões recolhidas');
+  sessions.querySelector('summary').click();
+  check(sessions.open, width + 'px: sessões expandidas');
+  const edit = month.querySelector('[data-edit]');
+  check(!!edit, width + 'px: sessão no mês');
+  edit.click();
+  check(d.getElementById('editSessionModal').classList.contains('open'), width + 'px: edição acessível');
+  const editActivities = [...d.querySelectorAll('#editChoices .activity-allocation input')];
+  check(editActivities.length === 2, width + 'px: atividades salvas na edição');
+  editActivities[0].value = '5'; editActivities[0].dispatchEvent(new w.Event('input', {bubbles:true}));
+  editActivities[1].value = '25'; editActivities[1].dispatchEvent(new w.Event('input', {bubbles:true}));
+  check(d.getElementById('editXp').value === '10', width + 'px: XP recalculado na edição');
+  check(d.querySelectorAll('#weekChart .bar-col').length === 7 &&
+    d.getElementById('weekChart').getAttribute('aria-label').includes('Últimos 7 dias'), width + 'px: sete dias');
+  frame.remove();
+}
+(async () => {
+  try { await test(320); await test(390); result.textContent = 'PASSOU\n' + checks.join('\n'); }
+  catch (e) { result.textContent = 'FALHOU: ' + e.message + '\n' + checks.join('\n'); }
+})();
+</script></body></html>

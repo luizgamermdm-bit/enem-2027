@@ -1417,17 +1417,31 @@
       return (sessions || []).filter(s => s.date === day && s.type !== 'Não feito')
         .reduce((n,s) => n + Math.max(0, Number(s.minutes) || 0), 0);
     }
+    const BRINI_TIER_RELEASE = '2026-12-26';
     function rawDayPoints(sessions, day) {
-      const hours = Math.min(4, Math.floor(studyMinutesOn(sessions, day) / 60));
+      const hours = Math.floor(studyMinutesOn(sessions, day) / 60);
       return hours * (hours + 1) / 2;
     }
+    function raidDays(raid) {
+      const values = Array.isArray(raid?.days) ? raid.days : (raid?.day ? [raid.day] : []);
+      return [...new Set(values.filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort();
+    }
     function dayAward(record, sessions, day, target = {}) {
-      const delta = Math.max(0, rawDayPoints(sessions, day) - (Number(record.baseline) || 0));
-      const raid = target.briniRaids?.[raidWeekStart(day)]?.day === day && day >= (target.briniRaidActiveFrom || RAID_RELEASE);
-      if (record.opening <= -30) return delta * 2;
+      const raw = rawDayPoints(sessions, day);
+      const baseline = Number(record.baseline) || 0;
+      const delta = Math.max(0, raw - baseline);
+      const raid = raidDays(target.briniRaids?.[raidWeekStart(day)]).includes(day) && day >= (target.briniRaidActiveFrom || RAID_RELEASE);
+      if (day < BRINI_TIER_RELEASE) {
+        if (record.opening <= -30) return delta * 2;
+        if (!raid) return delta;
+        const eligible = day === target.briniRaidActiveFrom
+          ? Math.max(0, raw - Math.max(baseline, Number(target.briniRaidBaseline) || 0))
+          : delta;
+        return delta + eligible;
+      }
       if (!raid) return delta;
       const eligible = day === target.briniRaidActiveFrom
-        ? Math.max(0, rawDayPoints(sessions, day) - Math.max(Number(record.baseline)||0, Number(target.briniRaidBaseline)||0))
+        ? Math.max(0, raw - Math.max(baseline, Number(target.briniRaidBaseline) || 0))
         : delta;
       return delta + eligible;
     }
@@ -1455,6 +1469,21 @@
       if (today < RAID_RELEASE) return null;
       return today < RAID_FIRST_WEEK ? RAID_FIRST_WEEK : raidWeekStart(today);
     }
+    function desiredRaidCount(target, week) {
+      const opening = Number(target.briniDays?.[week]?.opening);
+      const balance = Number.isFinite(opening) ? opening : (Number(target.briniPoints) || 0);
+      return balance <= -16 ? 2 : 1;
+    }
+    function drawRaidDates(week, today, count, excluded = [], random = Math.random) {
+      const blocked = new Set(excluded);
+      const candidates = Array.from({length:7}, (_,i) => shiftDay(week, i)).filter(d => d >= today && !blocked.has(d));
+      const drawn = [];
+      while (candidates.length && drawn.length < count) {
+        const index = Math.min(candidates.length - 1, Math.floor(random() * candidates.length));
+        drawn.push(candidates.splice(index, 1)[0]);
+      }
+      return drawn.sort();
+    }
     function ensureRaid(target, today = todayISO(), random = Math.random) {
       if (today < RAID_RELEASE) return false;
       let changed = false;
@@ -1468,27 +1497,53 @@
       }
       const week = raidWeekFor(today);
       if (!target.briniRaids[RAID_FIRST_WEEK]) {
-        target.briniRaids[RAID_FIRST_WEEK] = { day: RAID_FIRST_DAY, rerolls: 0, createdAt: '2026-12-26T00:00:00.000Z' };
+        target.briniRaids[RAID_FIRST_WEEK] = { day: RAID_FIRST_DAY, days: [RAID_FIRST_DAY], rerolls: 0, createdAt: '2026-12-26T00:00:00.000Z' };
         changed = true;
       }
-      if (week && !target.briniRaids[week]) {
-        const candidates = Array.from({length: 7}, (_,i) => shiftDay(week,i)).filter(d => d >= today);
-        target.briniRaids[week] = {day: candidates[Math.min(candidates.length-1, Math.floor(random()*candidates.length))], rerolls: 0, createdAt: new Date().toISOString()};
-        changed = true;
+      if (week) {
+        if (!target.briniRaids[week]) {
+          const required = desiredRaidCount(target, week);
+          const days = drawRaidDates(week, today, required, [], random);
+          target.briniRaids[week] = {day: days[0] || '', days, count: required, rerolls: 0, createdAt: new Date().toISOString()};
+          changed = true;
+        }
+        const raid = target.briniRaids[week];
+        const days = raidDays(raid);
+        const required = desiredRaidCount(target, week);
+        if (days.length < required) {
+          const added = drawRaidDates(week, today, required - days.length, days, random);
+          const updated = [...days, ...added].sort();
+          if (updated.length !== days.length) {
+            raid.days = updated;
+            raid.day = updated[0];
+            raid.count = Math.max(Number(raid.count) || 1, required);
+            changed = true;
+          }
+        } else if (!Array.isArray(raid.days) || raid.day !== days[0]) {
+          raid.days = days;
+          raid.day = days[0];
+          changed = true;
+        }
       }
       return changed;
     }
     function raidRedrawCandidates(target, today) {
       const week = raidWeekFor(today);
       const raid = week && target.briniRaids?.[week];
-      if (!raid || raid.rerolls || today >= raid.day) return [];
-      return Array.from({length: 7}, (_,i) => shiftDay(week,i)).filter(d => d >= today && d !== raid.day);
+      const days = raidDays(raid);
+      if (!raid || raid.rerolls || !days.length || today >= days[0]) return [];
+      const rejected = Array.isArray(raid.rejected) ? raid.rejected : (raid.rejected ? [raid.rejected] : []);
+      return Array.from({length:7}, (_,i) => shiftDay(week,i)).filter(d => d >= today && !days.includes(d) && !rejected.includes(d));
     }
     function redrawRaid(target, today = todayISO(), random = Math.random) {
       const candidates = raidRedrawCandidates(target,today);
       if (!candidates.length) return false;
       const week = raidWeekFor(today), old = target.briniRaids[week];
-      target.briniRaids[week] = {...old, day: candidates[Math.min(candidates.length-1,Math.floor(random()*candidates.length))], rerolls: 1, rejected: old.day};
+      const days = raidDays(old);
+      const rejectedDay = days[0];
+      const replacement = candidates[Math.min(candidates.length-1,Math.floor(random()*candidates.length))];
+      const updated = [...days.slice(1), replacement].sort();
+      target.briniRaids[week] = {...old, day: updated[0], days: updated, rerolls: 1, rejected: [...(Array.isArray(old.rejected) ? old.rejected : (old.rejected ? [old.rejected] : [])), rejectedDay]};
       return true;
     }
     function mergeRaidMaps(local = {}, cloud = {}) {
@@ -1497,7 +1552,7 @@
         const current = merged[week];
         if (!current || (Number(incoming.rerolls)||0) > (Number(current.rerolls)||0) ||
           ((Number(incoming.rerolls)||0) === (Number(current.rerolls)||0) &&
-           (String(incoming.createdAt||'') + String(incoming.day||'')) < (String(current.createdAt||'') + String(current.day||'')))) merged[week] = incoming;
+           (String(incoming.createdAt||'') + raidDays(incoming).join(',')) < (String(current.createdAt||'') + raidDays(current).join(',')))) merged[week] = incoming;
       }
       return merged;
     }
@@ -1737,11 +1792,12 @@
       const resetToday = studyMinutesOn(state.sessions, todayISO()) >= 120;
       const step = resetToday ? 0 : (Number(ruleToday?.step) || 0);
       const base = step ? (Number(ruleToday?.base) || 2) : ((ruleToday?.opening ?? state.briniPoints) >= 30 ? 4 : 2);
-      $('briniPenaltyHint').textContent = `Saldo de abertura: ${ruleToday?.opening ?? state.briniPoints} · ${(ruleToday?.opening ?? state.briniPoints) <= -30 || (state.briniRaids?.[raidWeekFor(today)]?.day === today && today >= (state.briniRaidActiveFrom || RAID_RELEASE)) ? 'ganhos ×2' : 'ganhos ×1'} · Próximo desconto em dia sem estudo: −${Math.min(10, base + step * 2)} (limite −10). Estudar 2h reinicia a sequência.`;
+      const todayIsRaid = raidDays(state.briniRaids?.[raidWeekFor(today)]).includes(today) && today >= (state.briniRaidActiveFrom || RAID_RELEASE);
+      $('briniPenaltyHint').textContent = `Saldo de abertura: ${ruleToday?.opening ?? state.briniPoints} · ${todayIsRaid ? 'ganhos ×2 (Raid Day)' : 'ganhos normais'} · Próximo desconto em dia sem estudo: −${Math.min(10, base + step * 2)} (limite −10). Estudar 2h reinicia a sequência.`;
 
       const raid = state.briniRaids?.[raidWeekFor(today)];
-      const raidDate = raid ? new Date(raid.day + 'T12:00:00').toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'2-digit', year:'numeric'}) : '';
-      $('raidDayHint').textContent = raid ? `Raid Day: ${raidDate} · ganhos até ×2, sem desconto extra.` : 'O primeiro Raid Day será em 01/01/2027.';
+      const raidDate = raidDays(raid).map(d => new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'2-digit', year:'numeric'}));
+      $('raidDayHint').textContent = raidDate.length ? `Raid Day${raidDate.length > 1 ? 's' : ''}: ${raidDate.join(' e ')} · ganhos até ×2, sem desconto extra.` : 'O primeiro Raid Day será em 01/01/2027.';
       $('raidRedraw').hidden = !raidRedrawCandidates(state, today).length;
 
       const todaySessions = sessions().filter((s) => sameDay(s.date, today));
