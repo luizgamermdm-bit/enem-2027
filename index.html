@@ -29,8 +29,8 @@
     body {
       margin: 0;
       background:
-        radial-gradient(ellipse at 80% -10%, #123249 0, transparent 38%),
-        radial-gradient(ellipse at 0 5%, #29213a 0, transparent 32%),
+        radial-gradient(ellipse at 80% -10%, color-mix(in srgb, var(--era-color, #62d9ed) 20%, #0b1020) 0, transparent 42%),
+        radial-gradient(ellipse at 0 5%, color-mix(in srgb, var(--era-color, #62d9ed) 9%, #0b1020) 0, transparent 34%),
         var(--bg);
       color: var(--text);
       font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -125,6 +125,18 @@
       transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
     }
 
+    body { --cyan: var(--era-color, #62d9ed); }
+    body .hero { border-color: color-mix(in srgb, var(--era-color, #62d9ed) 45%, transparent); }
+    body .hero h2 { color: var(--era-color, #eef3ff); }
+    body .tag { border-color:color-mix(in srgb, var(--era-color, #62d9ed) 45%, transparent); background:color-mix(in srgb, var(--era-color, #62d9ed) 10%, transparent); }
+    body .hero .era-icon { border-color: color-mix(in srgb, var(--era-color, #62d9ed) 55%, transparent); box-shadow: 0 0 20px color-mix(in srgb, var(--era-color, #62d9ed) 22%, transparent); }
+    body .progress i { background: linear-gradient(90deg, var(--era-color, #62d9ed), #f5c46a); }
+    .sublevel-pills { display:flex; gap:6px; margin-top:9px; flex-wrap:wrap; }
+    .sublevel-pill { padding:3px 8px; border-radius:99px; border:1px solid #ffffff20; color:var(--muted); font-size:11px; }
+    .sublevel-pill.active { color:var(--era-color); border-color:var(--era-color); background:color-mix(in srgb, var(--era-color) 14%, transparent); }
+    body .era-row { border-left:3px solid var(--era-color, #62d9ed); }
+    .era-row .xp { color:var(--era-color, #62d9ed); }
+
     .hero:after {
       content: "";
       position: absolute;
@@ -139,9 +151,9 @@
     }
 
     .blue-age-glow {
-      background: linear-gradient(135deg, rgba(14, 116, 144, 0.48), rgba(30, 58, 138, 0.48)) !important;
-      border-color: rgba(98, 217, 237, 0.8) !important;
-      box-shadow: 0 0 34px rgba(98, 217, 237, 0.32), inset 0 0 24px rgba(98, 217, 237, 0.14) !important;
+      background: linear-gradient(135deg, rgba(83, 164, 232, 0.35), rgba(30, 58, 138, 0.48)) !important;
+      border-color: rgba(137, 207, 255, 0.8) !important;
+      box-shadow: 0 0 34px rgba(137, 207, 255, 0.32), inset 0 0 24px rgba(137, 207, 255, 0.14) !important;
     }
 
     .blue-tag {
@@ -875,6 +887,19 @@
       </article>
     </section>
 
+    <section class="grid two-col" style="margin-bottom:16px">
+      <article class="card">
+        <div class="section-head"><div><h3>Resumo semanal</h3><p>Semana atual e comparação com a anterior.</p></div></div>
+        <div id="weeklySummary" class="split-list" aria-live="polite"></div>
+      </article>
+      <article class="card">
+        <div class="section-head"><div><h3>Metas por área</h3><p>Defina minutos por semana. Zero desativa a meta.</p></div></div>
+        <div id="subjectGoalsList" class="grid" style="gap:8px"></div>
+        <button class="small-btn" type="button" id="saveSubjectGoals" style="margin-top:10px">Salvar metas</button>
+        <p class="sub" id="subjectSuggestion"></p>
+      </article>
+    </section>
+
     <section class="card" style="margin-bottom:16px" aria-label="Conquistar XP Rápido">
       <div class="section-head" style="margin-bottom:8px">
         <div>
@@ -981,14 +1006,16 @@
           <div>
             <label for="xpInput">Conquista de XP</label>
             <select class="field" id="xpInput">
+              <option value="auto" selected>Automático sugerido</option>
               <option value="0">Sem XP adicional</option>
               <option value="10">Anotações organizadas · +10</option>
               <option value="15">Exercícios ou revisão · +15</option>
-              <option value="20" selected>Sessão concluída · +20</option>
+              <option value="20">Sessão concluída · +20</option>
               <option value="40">Capítulo / conteúdo dominado · +40</option>
               <option value="50">Redação feita e revisada · +50</option>
               <option value="70">Simulado analisado · +70</option>
             </select>
+            <p class="sub" id="xpSuggestion" aria-live="polite"></p>
           </div>
           <div class="wide">
             <button class="btn primary" type="submit" style="width:100%">Salvar sessão</button>
@@ -1124,15 +1151,28 @@
     const BRINI_PENALTY_START_DATE = '2026-12-19';
 
     const ERAS = [
-      { level: 0, name: 'Dragon Egg', xp: 0, icon: '🥚', desc: 'Início da jornada — construa o ritmo no seu tempo.' },
-      { level: 1, name: 'Baby Dragon', xp: 100, icon: '🐣', desc: 'Primeiros passos consolidados sem cobrança.' },
-      { level: 2, name: 'Ascension of the Dragon', xp: 250, icon: '🐉', desc: 'Hábito ganhando corpo e consistência.' },
-      { level: 3, name: 'The Era of Dragons', xp: 450, icon: '⚔️', desc: 'Base sólida em construção entre matérias.' },
-      { level: 4, name: 'The Age of Ashes', xp: 700, icon: '🔥', desc: 'Superando desafios e consolidando conteúdos.' },
-      { level: 5, name: 'The Blue Age', xp: 1200, icon: '💎', desc: 'Marco especial de 500 XP — maturidade na preparação!', isBlueAge: true },
-      { level: 6, name: 'The Age of Flames', xp: 1650, icon: '☄️', desc: 'Autonomia, revisão estratégica e firmeza.' },
-      { level: 7, name: 'The Age of Shadows', xp: 2150, icon: '👑', desc: 'Ápice da jornada rumo ao ENEM 2027!' }
+      { level: 1, name: 'Dragon Egg', xp: 0, color: '#e9b96e', icon: '🥚', desc: 'Início da jornada. Construa seu ritmo.' },
+      { level: 2, name: 'Baby Dragon', xp: 100, color: '#82dca3', icon: '🐣', desc: 'Os primeiros passos ganham consistência.' },
+      { level: 3, name: 'Ascension of the Dragon', xp: 250, color: '#51d6b0', icon: '🐉', desc: 'Seu hábito de estudo ganha força.' },
+      { level: 4, name: 'The Era of Dragons', xp: 450, color: '#bda0ff', icon: '⚔️', desc: 'Sua base cresce entre as matérias.' },
+      { level: 5, name: 'The Age of Ashes', xp: 750, color: '#ff9b75', icon: '🔥', desc: 'Desafios superados e conteúdos consolidados.' },
+      { level: 6, name: 'The Blue Age', xp: 1200, color: '#89cfff', icon: '💎', desc: 'Era especial de 500 XP, com três subníveis.', isBlueAge: true },
+      { level: 7, name: 'The Age of Flames', xp: 1700, color: '#ff7288', icon: '☄️', desc: 'Autonomia, revisão e firmeza.' },
+      { level: 8, name: 'The Age of Shadows', xp: 2150, color: '#897cff', icon: '🌙', desc: 'Estratégia e domínio dos conteúdos.' },
+      { level: 9, name: 'The Age of Storms', xp: 2750, color: '#79afff', icon: '⚡', desc: 'Preparação intensa e revisão final.' },
+      { level: 10, name: 'Blue, Lord of Dragons', xp: 3200, color: '#ffd76a', icon: '👑', desc: 'O Senhor dos Dragões. Conquiste 3.500 XP para completar a jornada.' }
     ];
+    const FINAL_XP = 3500;
+    function sublevelStarts(index) {
+      const era = ERAS[index];
+      const end = ERAS[index+1]?.xp ?? FINAL_XP;
+      if (era.isBlueAge) return [1200, 1350, 1500];
+      return [era.xp, Math.floor((era.xp + end) / 2 / 5) * 5];
+    }
+    function sublevelIndex(index, xp) {
+      return sublevelStarts(index).reduce((n, value, i) => xp >= value ? i : n, 0);
+    }
+    const ROMAN = ['I','II','III'];
 
     const BASE_GOALS = [
       { label: 'Sessão de estudo concluída', xp: 20, icon: '⏱️' },
@@ -1150,6 +1190,13 @@
       { label: 'Fazer redação e revisar erros', xp: 50, icon: '📄' },
       { label: 'Realizar simulado e analisar resultado', xp: 70, icon: '🏆' }
     ];
+
+    const AREAS = ['Matemática', 'Natureza', 'Linguagens', 'Humanas', 'Redação'];
+    const areaOf = (subject) => ['Física','Química','Biologia'].includes(subject) ? 'Natureza'
+      : ['História','Geografia','Filosofia','Sociologia'].includes(subject) ? 'Humanas'
+      : ['Linguagens','Inglês/Espanhol'].includes(subject) ? 'Linguagens'
+      : AREAS.includes(subject) ? subject : '';
+    const cleanSubjectGoals = (value) => Object.fromEntries(AREAS.map(a => [a, Math.min(10080, Math.max(0, Math.floor(Number(value?.[a]) || 0)))]));
 
     const $ = (id) => document.getElementById(id);
 
@@ -1182,6 +1229,7 @@
             : [],
           deletedSessions: x.deletedSessions && typeof x.deletedSessions === 'object' && !Array.isArray(x.deletedSessions) ? x.deletedSessions : {},
           dailyGoal: Number.isFinite(x.dailyGoal) ? Math.min(720, Math.max(15, x.dailyGoal)) : 120,
+          subjectGoals: cleanSubjectGoals(x.subjectGoals),
           updatedAt: typeof x.updatedAt === 'string' ? x.updatedAt : ''
         };
       } catch (err) {
@@ -1300,11 +1348,12 @@
     function addXP(amount, reason) {
       if (!(amount > 0)) return;
       const before = idxFor(state.xp);
+      const beforeXP = state.xp;
       state.xp += amount;
       save();
       render();
       const after = idxFor(state.xp);
-      toast(after > before ? `✨ Nova era: ${ERAS[after].name}!` : `+${amount} XP · ${reason}`);
+      toast(beforeXP < FINAL_XP && state.xp >= FINAL_XP ? '👑 Jornada completa · 3.500 XP!' : after > before ? `✨ Nova era: ${ERAS[after].name}!` : sublevelIndex(after,state.xp) > sublevelIndex(before,beforeXP) ? `${ERAS[after].name} ${ROMAN[sublevelIndex(after,state.xp)]} desbloqueado!` : `+${amount} XP · ${reason}`);
     }
 
     function renderQuickGoals() {
@@ -1327,11 +1376,12 @@
     function renderEras() {
       const cur = idxFor(state.xp);
       $('erasList').innerHTML = ERAS.map((e, i) =>
-        `<div class="era-row ${i === cur ? 'current' : ''}${e.isBlueAge ? ' blue-age' : ''}">` +
+        `<div class="era-row ${i === cur ? 'current' : ''}${e.isBlueAge ? ' blue-age' : ''}" style="--era-color:${e.color}">` +
           `<div class="icon">${e.icon}</div>` +
           `<div>` +
             `<div class="name">Nível ${e.level} · ${e.name}${e.isBlueAge ? '<span class="blue-tag">Marco Especial</span>' : ''}${i === cur ? ' · atual' : ''}</div>` +
             `<div class="desc">${safe(e.desc)}</div>` +
+            `<div class="sublevel-pills">${sublevelStarts(i).map((xp,j)=>`<span class="sublevel-pill ${i===cur && j===sublevelIndex(i,state.xp)?'active':''}">${ROMAN[j]} · ${xp.toLocaleString('pt-BR')} XP</span>`).join('')}</div>` +
           `</div>` +
           `<div class="xp">${e.xp.toLocaleString('pt-BR')} XP</div>` +
         `</div>`
@@ -1342,6 +1392,11 @@
       const eraIdx = idxFor(state.xp);
       const era = ERAS[eraIdx];
       const next = ERAS[eraIdx + 1];
+      const subs = sublevelStarts(eraIdx);
+      const sub = sublevelIndex(eraIdx, state.xp);
+      const stageStart = subs[sub];
+      const stageEnd = subs[sub + 1] ?? next?.xp ?? FINAL_XP;
+      const complete = state.xp >= FINAL_XP;
       const today = todayISO();
       const now = new Date();
       const start = weekStart(now);
@@ -1349,22 +1404,19 @@
       const year = now.getFullYear();
 
       $('brandIcon').textContent = era.icon;
+      document.body.style.setProperty('--era-color', era.color);
       $('eraIcon').textContent = era.icon;
       $('eraName').textContent = era.name;
       $('eraDesc').textContent = era.desc;
-      $('levelTag').textContent = `Nível ${era.level}`;
+      $('levelTag').textContent = `Nível ${era.level} · ${ROMAN[sub]}`;
       $('xpNow').textContent = state.xp.toLocaleString('pt-BR');
       $('eraCard').classList.toggle('blue-age-glow', Boolean(era.isBlueAge));
 
-      const pct = next ? Math.min(100, Math.max(0, ((state.xp - era.xp) / (next.xp - era.xp)) * 100)) : 100;
-      $('nextName').textContent = next ? next.name : 'Era máxima';
-      $('xpTarget').textContent = next ? next.xp.toLocaleString('pt-BR') : era.xp.toLocaleString('pt-BR');
-      $('stageRange').textContent = next
-        ? `Etapa: ${era.xp.toLocaleString('pt-BR')} → ${next.xp.toLocaleString('pt-BR')} XP`
-        : 'Jornada completa';
-      $('xpLeft').textContent = next
-        ? `Faltam ${(next.xp - state.xp).toLocaleString('pt-BR')} XP`
-        : 'Nível máximo alcançado';
+      const pct = complete ? 100 : Math.min(100, Math.max(0, ((state.xp - stageStart) / (stageEnd - stageStart)) * 100));
+      $('nextName').textContent = complete ? 'Jornada completa' : subs[sub+1] ? `${era.name} ${ROMAN[sub+1]}` : next ? next.name : 'Conquista final';
+      $('xpTarget').textContent = stageEnd.toLocaleString('pt-BR');
+      $('stageRange').textContent = complete ? 'Jornada completa' : `Etapa: ${stageStart.toLocaleString('pt-BR')} → ${stageEnd.toLocaleString('pt-BR')} XP`;
+      $('xpLeft').textContent = complete ? 'Conquista final alcançada' : `Faltam ${(stageEnd - state.xp).toLocaleString('pt-BR')} XP`;
       $('xpBar').style.width = `${pct}%`;
       $('xpBar').parentElement.setAttribute('aria-valuenow', String(Math.round(pct)));
 
@@ -1413,6 +1465,7 @@
 
       renderChart(now);
       renderWeekHistory(now);
+      renderWeeklySummary(now);
       renderBreakdown(monthSessions);
       renderHistory();
       renderEras();
@@ -1483,6 +1536,47 @@
             )
             .join('')
         : '<div class="empty">Registre uma sessão para ver a distribuição por matéria.</div>';
+    }
+
+    function weekSessionsFor(date) {
+      const start = weekStart(dateObj(date));
+      const end = new Date(start); end.setDate(end.getDate() + 7);
+      return sessions().filter(s => s.type !== 'Não feito' && Number(s.minutes) > 0 && dateObj(s.date) >= start && dateObj(s.date) < end);
+    }
+
+    function suggestedXP() {
+      const minutes = Number($('minutesInput').value) || 0;
+      const type = $('typeInput').value;
+      const date = $('dateInput').value || todayISO();
+      const activity = { 'Exercícios':20, 'Revisão':15, 'Redação':40, 'Simulado':60, 'Correção de erros':10, 'Leitura / resumo':10 }[type] || 0;
+      const base = minutes > 0 ? Math.max(5, Math.min(20, Math.floor(minutes / 30) * 10), activity) : 0;
+      const prior = weekSessionsFor(date);
+      const days = new Set(prior.map(s => s.date));
+      const areas = new Set(prior.map(s => areaOf(s.subject)).filter(Boolean));
+      const bonuses = [];
+      if (minutes > 0 && days.size < 3 && new Set([...days, date]).size >= 3) bonuses.push('3 dias na semana');
+      const area = areaOf($('subjectInput').value);
+      if (minutes > 0 && area && areas.size < 3 && new Set([...areas, area]).size >= 3) bonuses.push('3 áreas na semana');
+      return { xp: base + bonuses.length * 10, bonuses };
+    }
+
+    function showXPSuggestion() {
+      const s = suggestedXP();
+      $('xpSuggestion').textContent = `Sugestão +${s.xp} XP${s.bonuses.length ? ' · bônus: ' + s.bonuses.join(', ') : ''}. Você pode escolher outro valor.`;
+    }
+
+    function renderWeeklySummary(now) {
+      const current = weekSessionsFor(todayISO());
+      const previous = new Date(weekStart(now)); previous.setDate(previous.getDate() - 1);
+      const before = weekSessionsFor(`${previous.getFullYear()}-${String(previous.getMonth()+1).padStart(2,'0')}-${String(previous.getDate()).padStart(2,'0')}`);
+      const sum = list => list.reduce((n,s) => n + (Number(s.minutes)||0),0);
+      const diff = sum(current) - sum(before);
+      const xp = current.reduce((n,s) => n + (Number(s.xpAdded)||0),0);
+      const totals = Object.fromEntries(AREAS.map(a => [a, current.filter(s=>areaOf(s.subject)===a).reduce((n,s)=>n+(Number(s.minutes)||0),0)]));
+      const top = [...AREAS].sort((a,b)=>totals[b]-totals[a])[0];
+      $('weeklySummary').innerHTML = `<div class="sub">Tempo · <b>${minsFmt(sum(current))}</b></div><div class="sub">Comparação · <b>${diff >= 0 ? '+' : '−'}${minsFmt(Math.abs(diff))}</b> frente à semana anterior</div><div class="sub">XP de sessões · <b>+${xp}</b></div><div class="sub">Área mais estudada · <b>${sum(current) && totals[top] ? top : 'Sem registros'}</b></div>`;
+      const remaining = AREAS.filter(a=>state.subjectGoals?.[a]>0 && totals[a]<state.subjectGoals[a]).sort((a,b)=>totals[a]/state.subjectGoals[a]-totals[b]/state.subjectGoals[b]);
+      $('subjectSuggestion').textContent = remaining.length ? `Próxima área sugerida: ${remaining[0]} · faltam ${state.subjectGoals[remaining[0]]-totals[remaining[0]]} min para a meta.` : 'Defina metas para receber sugestões de área.';
     }
 
     function renderHistory() {
@@ -1616,6 +1710,15 @@
     });
 
     $('dateInput').value = todayISO();
+    $('subjectGoalsList').innerHTML = AREAS.map((a,i) => `<label>${a}<input class="field" type="number" min="0" max="10080" step="1" id="subjectGoal${i}" value="${cleanSubjectGoals(state.subjectGoals)[a]}"></label>`).join('');
+    $('saveSubjectGoals').addEventListener('click', () => {
+      const values = Object.fromEntries(AREAS.map((a,i) => [a, Number($('subjectGoal'+i).value)]));
+      state.subjectGoals = cleanSubjectGoals(values);
+      AREAS.forEach((a,i) => { $('subjectGoal'+i).value = state.subjectGoals[a]; });
+      save(); render(); toast('Metas por área salvas.');
+    });
+    ['dateInput','minutesInput','typeInput','subjectInput'].forEach(id => $(id).addEventListener('input', showXPSuggestion));
+    showXPSuggestion();
     $('weekRefOpen').addEventListener('click', () => $('weekRefModal').classList.add('open'));
 
     $('sessionForm').addEventListener('submit', (e) => {
@@ -1628,7 +1731,9 @@
       }
       const minutes = Number($('minutesInput').value);
       const desc = $('descInput').value.trim();
-      const xp = Number($('xpInput').value);
+      const suggestion = suggestedXP();
+      const automatic = $('xpInput').value === 'auto';
+      const xp = automatic ? suggestion.xp : Number($('xpInput').value);
       if (!minutes || minutes < 1 || !desc) return;
       const session = {
         id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
@@ -1638,6 +1743,7 @@
         subject: $('subjectInput').value,
         type: $('typeInput').value,
         xpAdded: xp,
+        weeklyBonuses: automatic ? suggestion.bonuses : [],
         briniTrackedMinutes: minutes,
         updatedAt: new Date().toISOString()
       };
@@ -1646,6 +1752,7 @@
       recalculateNoStudyPenalties();
       $('minutesInput').value = '';
       $('descInput').value = '';
+      showXPSuggestion();
       save();
       if (xp) addXP(xp, desc);
       else {
@@ -1799,12 +1906,13 @@
 const K='projeto_enem_2027_eras_v1', C='enem2027_cloud_config', S='enem2027_cloud_status';
 const cfg=()=>{try{return JSON.parse(localStorage.getItem(C)||'{}')}catch{return{}}};
 const cleanCfg=()=>{const c=cfg();return{url:String(c.url||'').trim().replace(/\/+$/,''),key:String(c.key||'').trim(),code:String(c.code||'').trim()}};
-const status=t=>{let e=document.getElementById('cloud-status');if(e)e.textContent=t;let dot=document.getElementById('cloud-indicator');if(dot){dot.dataset.state=/Offline|Local ·/.test(t)?'offline':/Sincronizado|Dados baixados/.test(t)?'synced':'working'}};
+const status=t=>{let e=document.getElementById('cloud-status');if(e)e.textContent=t;let dot=document.getElementById('cloud-indicator');if(dot){dot.dataset.state=/Offline|Local ·/.test(t)?'offline':/Sincronizado|Dados baixados/.test(t)?'synced':'working'}if(t==='Sincronizado'){localStorage.setItem(S,new Date().toISOString());showLastSync()}};
+function showLastSync(){const el=document.getElementById('last-cloud-sync');if(!el)return;const d=new Date(localStorage.getItem(S)||'');el.textContent=Number.isFinite(d.getTime())?'Última sincronização · '+d.toLocaleString('pt-BR'):'Nenhuma sincronização confirmada neste aparelho.'}
 const getState=()=>JSON.parse(localStorage.getItem(K)||'{"xp":0,"briniPoints":-30,"sessions":[]}');
 async function rpc(name,body){const c=cleanCfg();if(!c.url||!c.key||!c.code)throw Error('Configure URL, chave pública e sync_code.');const headers={apikey:c.key,'Content-Type':'application/json'};if(!c.key.startsWith('sb_publishable_'))headers.Authorization='Bearer '+c.key;const r=await fetch(c.url+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body)});if(!r.ok)throw Error('Supabase respondeu '+r.status);return r.status===204?null:r.json()}
-const hasData=s=>Number(s?.xp||0)!==0||Number(s?.briniPoints??-30)!==-30||Number(s?.dailyGoal??120)!==120||(Array.isArray(s?.sessions)&&s.sessions.length>0)||(s?.deletedSessions&&Object.keys(s.deletedSessions).length>0);
+const hasData=s=>Number(s?.xp||0)!==0||Number(s?.briniPoints??-30)!==-30||Number(s?.dailyGoal??120)!==120||Object.values(s?.subjectGoals||{}).some(v=>Number(v)>0)||(Array.isArray(s?.sessions)&&s.sessions.length>0)||(s?.deletedSessions&&Object.keys(s.deletedSessions).length>0);
 const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.keys(v).sort().reduce((o,k)=>(o[k]=stable(v[k]),o),{}):v;
-const signature=s=>JSON.stringify(stable({xp:s?.xp??0,briniPoints:s?.briniPoints??-30,briniAutoMinutes:s?.briniAutoMinutes??0,briniPenaltyStartDate:!s?.briniPenaltyStartDate||s.briniPenaltyStartDate==='2026-12-20'?'2026-12-19':s.briniPenaltyStartDate,briniPenaltyTotal:s?.briniPenaltyTotal??0,briniPenaltyStep:s?.briniPenaltyStep??0,dailyGoal:s?.dailyGoal??120,sessions:Array.isArray(s?.sessions)?s.sessions:[],deletedSessions:s?.deletedSessions&&typeof s.deletedSessions==='object'?s.deletedSessions:{}}));
+const signature=s=>JSON.stringify(stable({xp:s?.xp??0,briniPoints:s?.briniPoints??-30,briniAutoMinutes:s?.briniAutoMinutes??0,briniPenaltyStartDate:!s?.briniPenaltyStartDate||s.briniPenaltyStartDate==='2026-12-20'?'2026-12-19':s.briniPenaltyStartDate,briniPenaltyTotal:s?.briniPenaltyTotal??0,briniPenaltyStep:s?.briniPenaltyStep??0,dailyGoal:s?.dailyGoal??120,subjectGoals:s?.subjectGoals||{},sessions:Array.isArray(s?.sessions)?s.sessions:[],deletedSessions:s?.deletedSessions&&typeof s.deletedSessions==='object'?s.deletedSessions:{}}));
 const timeOf=v=>{const n=Date.parse(v||'');return Number.isFinite(n)?n:0};
 let syncing=false;
 async function pushToCloud(forceFresh=false){if(!navigator.onLine){status('Offline');return}status('Sincronizando…');const s=getState();if(forceFresh||!s.updatedAt)s.updatedAt=new Date().toISOString();localStorage.setItem(K,JSON.stringify(s));sig=localStorage.getItem(K)||'';try{await rpc('enem_sync_write',{p_sync_code:cleanCfg().code,p_payload:s});status('Sincronizado')}catch(e){status('Local · '+e.message)}}
@@ -1892,6 +2000,7 @@ async function syncNow(interactive=false){
 window.pushToCloud=pushToCloud;window.pullFromCloud=pullFromCloud;window.restoreLocalBackup=restoreLocalBackup;
 const bar=document.createElement('details');bar.id='cloud-dock';bar.className='cloud-dock';bar.innerHTML='<summary class="cloud-toggle" id="cloud-toggle" aria-label="Abrir opções da nuvem" title="Opções de sincronização">☁<i class="cloud-indicator" id="cloud-indicator" data-state="offline"></i></summary><div class="cloud-panel" id="cloud-panel"><span id="cloud-status">Offline</span><button class="small-btn" type="button" id="cloud-config">Configurar nuvem</button><button class="small-btn" type="button" id="cloud-sync">Sincronizar agora</button><button class="small-btn" type="button" id="cloud-pull">Baixar da nuvem</button><button class="small-btn" type="button" id="cloud-restore">Recuperar backup local</button></div>';document.body.appendChild(bar);
 const cloudToggle=document.getElementById('cloud-toggle');bar.addEventListener('toggle',()=>cloudToggle.setAttribute('aria-expanded',String(bar.open)));
+const lastSyncLabel=document.createElement('span');lastSyncLabel.id='last-cloud-sync';lastSyncLabel.className='sub';document.getElementById('cloud-status').after(lastSyncLabel);showLastSync();
 document.addEventListener('click',e=>{if(!bar.contains(e.target))bar.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')bar.open=false});
 document.getElementById('cloud-config').onclick=()=>{const c=cfg();const url=prompt('SUPABASE_URL',c.url||'');if(url===null)return;const key=prompt('SUPABASE_ANON_KEY',c.key||'');if(key===null)return;const code=prompt('sync_code (segredo pessoal)',c.code||'');if(code===null)return;localStorage.setItem(C,JSON.stringify({url,key,code}));status('Configuração salva · sincronizando');syncNow(false)};
