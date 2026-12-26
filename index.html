@@ -1472,7 +1472,8 @@
           if (minutes >= 120) { step = 0; base = 0; }
           else if (minutes === 0) {
             if (step === 0) base = record.opening >= 30 ? 4 : 2;
-            penalty = -(base + step * 2);
+            // Preserve penalties before the cap was introduced.
+            penalty = -(day >= '2026-12-26' ? Math.min(10, base + step * 2) : base + step * 2);
             step += 1;
           }
         }
@@ -1653,7 +1654,7 @@
       const resetToday = studyMinutesOn(state.sessions, todayISO()) >= 120;
       const step = resetToday ? 0 : (Number(ruleToday?.step) || 0);
       const base = step ? (Number(ruleToday?.base) || 2) : ((ruleToday?.opening ?? state.briniPoints) >= 30 ? 4 : 2);
-      $('briniPenaltyHint').textContent = `Saldo de abertura: ${ruleToday?.opening ?? state.briniPoints} · ${(ruleToday?.opening ?? state.briniPoints) <= -30 || (state.briniRaids?.[raidWeekFor(today)]?.day === today && today >= (state.briniRaidActiveFrom || RAID_RELEASE)) ? 'ganhos ×2' : 'ganhos ×1'} · Próximo desconto em dia sem estudo: −${base + step * 2}. Estudar 2h reinicia a sequência.`;
+      $('briniPenaltyHint').textContent = `Saldo de abertura: ${ruleToday?.opening ?? state.briniPoints} · ${(ruleToday?.opening ?? state.briniPoints) <= -30 || (state.briniRaids?.[raidWeekFor(today)]?.day === today && today >= (state.briniRaidActiveFrom || RAID_RELEASE)) ? 'ganhos ×2' : 'ganhos ×1'} · Próximo desconto em dia sem estudo: −${Math.min(10, base + step * 2)} (limite −10). Estudar 2h reinicia a sequência.`;
 
       const raid = state.briniRaids?.[raidWeekFor(today)];
       const raidDate = raid ? new Date(raid.day + 'T12:00:00').toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'2-digit', year:'numeric'}) : '';
