@@ -1159,7 +1159,7 @@
             <p class="sub" id="xpSuggestion" aria-live="polite"></p>
             <details><summary>Como o XP é calculado?</summary>
               <p class="sub">Antes: máximo entre 5, mínimo de 20 e piso(minutos ÷ 30) × 10, e o peso da atividade. Somavam-se 10 XP por bônus semanal de 3 dias ou 3 áreas. Isso podia igualar 20 minutos e 2 horas.</p>
-              <p class="sub">Agora: arredondar (minutos ÷ 60 × média dos pesos). Pesos por hora: aula 15, exercícios 20, revisão 15, redação 40, simulado 60, correção e leitura 10.</p>
+              <p class="sub">Agora: some os minutos de cada atividade ÷ 60 × seu peso e arredonde o resultado final. Pesos por hora: aula 15, exercícios 20, revisão 15, redação 40, simulado 60, correção e leitura 10.</p>
             </details>
           </div>
           <div class="wide">
@@ -1288,7 +1288,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./study-v28.js"></script>
-  <script src="./study-ui-v28.js?v=31.1"></script>
+    <script src="./activity-v33.js"></script>
+  <script src="./study-ui-v28.js?v=33.1"></script>
   <script src="./month-history-v30.js"></script>
   <script src="./design-v31.js"></script>
   <script>
@@ -1876,11 +1877,12 @@
 
     let sessionPicker, editPicker;
     function suggestedXP() {
-      return {xp:StudyV28.xp(Number($('minutesInput').value)||0,sessionPicker?.types()||[])};
+      return {xp:sessionPicker?.activityXP() ?? null};
     }
     function showXPSuggestion() {
       const xp=suggestedXP().xp;
-      $('xpSuggestion').textContent='Sugestão +'+xp+' XP · minutos ÷ 60 × média dos pesos, arredondada.';
+      $('xpSuggestion').textContent=xp===null ? 'Distribua os minutos entre as atividades para calcular o XP.' :
+        'Sugestão +'+xp+' XP · soma do XP dos minutos de cada atividade.';
     }
 
     function renderWeeklySummary(now) {
@@ -2052,7 +2054,10 @@
       save(); render(); toast('Metas por área salvas.');
     });
     sessionPicker=StudyUIV28.picker($('sessionChoices'),$('minutesInput'),showXPSuggestion);
-    function refreshEditXp(){if($('editAutoXp').checked) $('editXp').value=StudyV28.xp(Number($('editMinutes').value)||0,editPicker?.types()||[]);}
+    function refreshEditXp(){
+      const xp=editPicker?.activityXP();
+      if($('editAutoXp').checked && xp!==null && xp!==undefined) $('editXp').value=xp;
+    }
     editPicker=StudyUIV28.picker($('editChoices'),$('editMinutes'),refreshEditXp,true);
     $('editAutoXp').addEventListener('change',refreshEditXp);
     $('editXp').addEventListener('input',()=>{$('editAutoXp').checked=false;});
