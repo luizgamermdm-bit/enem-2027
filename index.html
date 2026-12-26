@@ -726,6 +726,103 @@
 
     .modal-box h3 { margin: 0; }
 
+    /* Each era changes the whole dashboard while keeping text on dark surfaces. */
+    body[data-era] {
+      --era-tint: color-mix(in srgb, var(--era-color) 22%, #10182b);
+      --era-line: color-mix(in srgb, var(--era-color) 46%, #27334b);
+      background-color: #0b1020;
+      background-image:
+        radial-gradient(ellipse at 82% 0%, color-mix(in srgb, var(--era-color) 31%, #0b1020), transparent 48%),
+        radial-gradient(ellipse at 0% 28%, color-mix(in srgb, var(--era-color) 17%, #0b1020), transparent 42%),
+        repeating-linear-gradient(var(--era-angle, 135deg), #ffffff04 0 1px, transparent 1px 23px);
+      background-attachment: fixed;
+    }
+    body[data-era] .topbar {
+      background: color-mix(in srgb, var(--era-tint) 64%, #0b1020 36%);
+      border-bottom: 1px solid var(--era-line);
+      box-shadow: 0 4px 26px color-mix(in srgb, var(--era-color) 12%, transparent);
+    }
+    body[data-era] .card, body[data-era] .weeks-history {
+      background: linear-gradient(145deg, color-mix(in srgb, var(--era-tint) 50%, #172238), #11192b 85%);
+      border-color: var(--era-line);
+    }
+    body[data-era] .metric .value, body[data-era] .goal-number strong { color: var(--era-color); }
+    body[data-era] .hero {
+      isolation: isolate;
+      background: linear-gradient(120deg, #152139 8%, var(--era-tint) 60%, color-mix(in srgb, var(--era-color) 32%, #11192b));
+      box-shadow: 0 12px 38px #03071266, inset 0 1px 0 var(--era-line);
+    }
+    .era-art {
+      position:absolute; right:17%; top:50%; transform:translateY(-50%) rotate(-12deg);
+      font: 130px/1 Georgia, serif; color:var(--era-color); opacity:.13;
+      pointer-events:none; user-select:none; z-index:-1;
+      text-shadow:0 0 38px var(--era-color);
+    }
+    .era-theme-label {
+      display:inline-flex; align-items:center; gap:7px; margin-top:10px;
+      color:var(--era-color); font-size:11px; font-weight:750; letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    .era-theme-label::before {
+      content:''; width:8px; height:8px; border-radius:50%; background:var(--era-color);
+      box-shadow:0 0 12px var(--era-color);
+    }
+    @media(max-width:560px) { .era-art { right:13%; font-size:85px; } }
+    body[data-era] .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: repeating-linear-gradient(var(--era-angle, 135deg), transparent 0 19px, #ffffff08 20px 21px, transparent 22px 36px);
+      mask-image: linear-gradient(90deg, transparent 15%, #000 100%);
+      pointer-events: none;
+    }
+    body[data-era] .hero::after {
+      width: 310px; height: 310px; right: -95px; bottom: -170px;
+      border: 1px solid var(--era-line);
+      box-shadow: 0 0 0 24px color-mix(in srgb, var(--era-color) 10%, transparent), 0 0 0 52px color-mix(in srgb, var(--era-color) 7%, transparent), 0 0 0 82px color-mix(in srgb, var(--era-color) 4%, transparent);
+    }
+    body[data-era] .era-icon {
+      background: linear-gradient(140deg, var(--era-tint), #0b1020);
+      box-shadow: 0 0 26px color-mix(in srgb, var(--era-color) 30%, transparent);
+    }
+    body[data-era] .progress > i {
+      background: linear-gradient(90deg, color-mix(in srgb, var(--era-color) 55%, #364a86), var(--era-color));
+      box-shadow: 0 0 14px color-mix(in srgb, var(--era-color) 48%, transparent);
+    }
+    body[data-era] .bar i, body[data-era] .track i {
+      background: linear-gradient(0deg, color-mix(in srgb, var(--era-color) 52%, #293650), var(--era-color));
+    }
+    body[data-era] .brand-icon, body[data-era] .week-now, body[data-era] .era-row.current {
+      border-color: var(--era-color);
+      background: color-mix(in srgb, var(--era-color) 13%, #11192b);
+    }
+    body[data-era] .btn.primary {
+      background: linear-gradient(115deg, var(--era-color), color-mix(in srgb, var(--era-color) 65%, #eef3ff));
+      color: #0b1020;
+    }
+    body[data-era] .quick-xp-btn:hover, body[data-era] .small-btn:hover {
+      border-color: var(--era-color);
+      background: color-mix(in srgb, var(--era-color) 16%, #11192b);
+    }
+    body[data-era] .sublevel-pill.active, body[data-era] .week-now strong { color: var(--era-color); }
+    body[data-era] .era-theme-label { text-shadow: 0 0 16px color-mix(in srgb, var(--era-color) 65%, transparent); }
+    body[data-era] .hero.blue-age-glow {
+      min-height: 280px;
+      background: radial-gradient(ellipse at 90% 15%, #89cfff44, transparent 55%), linear-gradient(135deg, #162c48, #15234b 75%) !important;
+      border-color: #89cfff !important;
+      box-shadow: 0 0 38px #89cfff55, inset 0 0 28px #89cfff22 !important;
+    }
+    body[data-era="6"] .hero::before {
+      background: radial-gradient(circle at 18% 25%, #bce5ff 0 1px, transparent 2px), radial-gradient(circle at 70% 55%, #89cfff 0 1px, transparent 2px), repeating-linear-gradient(125deg, transparent 0 30px, #89cfff13 31px 32px, transparent 33px 54px);
+      background-size: 75px 70px, 110px 95px, auto;
+      mask-image: linear-gradient(90deg, transparent, #000);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body[data-era="6"] .hero .era-icon { animation: blue-breathe 4s ease-in-out infinite; }
+      @keyframes blue-breathe { 50% { box-shadow: 0 0 38px #89cfff88; } }
+    }
+
     .toast {
       position: fixed;
       z-index: 20;
@@ -799,11 +896,13 @@
   <main class="wrap main">
     <section class="grid hero-grid">
       <article class="card hero" id="eraCard">
+        <span class="era-art" id="eraArt" aria-hidden="true"></span>
         <div class="hero-top">
           <div>
             <span class="tag" id="levelTag">Nível 0</span>
             <h2 id="eraName">Dragon Egg</h2>
             <p class="sub" id="eraDesc">Início da jornada — construa o ritmo no seu tempo.</p>
+            <span class="era-theme-label" id="eraThemeLabel"></span>
           </div>
           <div class="era-icon" id="eraIcon">🥚</div>
         </div>
@@ -1163,6 +1262,11 @@
       { level: 10, name: 'Blue, Lord of Dragons', xp: 3200, color: '#ffd76a', icon: '👑', desc: 'O Senhor dos Dragões. Conquiste 3.500 XP para completar a jornada.' }
     ];
     const FINAL_XP = 3500;
+    const ERA_VISUALS = [
+      ['Âmbar','⬡',115], ['Verde claro','✧',145], ['Esmeralda','❖',125],
+      ['Lilás','✦',135], ['Coral','◇',155], ['Azul bebê','✧',125],
+      ['Vermelho','✹',115], ['Índigo','☾',150], ['Azul elétrico','ϟ',110], ['Dourado','♛',135]
+    ];
     function sublevelStarts(index) {
       const era = ERAS[index];
       const end = ERAS[index+1]?.xp ?? FINAL_XP;
@@ -1405,6 +1509,11 @@
 
       $('brandIcon').textContent = era.icon;
       document.body.style.setProperty('--era-color', era.color);
+      document.body.dataset.era = String(era.level);
+      const [themeName, mark, angle] = ERA_VISUALS[eraIdx];
+      document.body.style.setProperty('--era-angle', `${angle}deg`);
+      $('eraArt').textContent = mark;
+      $('eraThemeLabel').textContent = `Tema ${themeName}`;
       $('eraIcon').textContent = era.icon;
       $('eraName').textContent = era.name;
       $('eraDesc').textContent = era.desc;
