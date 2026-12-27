@@ -74,6 +74,6 @@ assert.match(html,/planningFilterStatus/);
 assert.match(html,/planningFilterBlocked/);
 assert.match(html,/catalog_pre_import/);
 assert.match(html,/enemHoldCatalogImportLocal/);
-assert.match(sw,/enem-eras-pwa-v36/);
+assert.match(sw,/enem-eras-pwa-v37/);
 assert.match(sw,/catalogo-conteudos-enem-2027-revisado\.json/);
 console.log('OK: simulação, origem, atualização idempotente, proteção de dados, backup e filtros do catálogo');

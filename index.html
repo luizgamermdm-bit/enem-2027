@@ -1147,6 +1147,7 @@
 
     <section class="card planning-panel" id="planejamento" aria-labelledby="planningTitle">
       <div class="section-head"><div><h3 id="planningTitle">Planejamento</h3><p>Um cardápio flexível de conteúdos. Escolha o que faz sentido para hoje.</p></div></div>
+      <details class="planning-blocked"><summary>Cadastro manual de conteúdo</summary>
       <form id="planningCreateForm" class="form-grid planning-create">
         <div><label for="planningSubject">Matéria</label><select class="field" id="planningSubject" required></select></div>
         <div><label for="planningTitleInput">Conteúdo</label><input class="field" id="planningTitleInput" maxlength="120" placeholder="Ex.: Função do 1º grau" required></div>
@@ -1155,9 +1156,10 @@
         <label class="planning-priority"><input type="checkbox" id="planningPriority"> Mostrar como prioridade da sequência</label>
         <div class="wide"><button class="btn primary" type="submit">Adicionar conteúdo</button></div>
       </form>
+      </details>
       <div class="planning-catalog-tools">
-        <div><b>Catálogo curricular 2027</b><p class="sub" id="planningCatalogSummary">Carregando o catálogo…</p></div>
-        <button class="small-btn" type="button" id="planningCatalogImport" disabled>Adicionar ao Planejamento</button>
+        <div><b>Planejamento automático ENEM 2027</b><p class="sub" id="planningCatalogSummary">Carregando o catálogo…</p></div>
+        <button class="small-btn" type="button" id="planningCatalogImport" disabled>Atualizar catálogo</button>
       </div>
       <div class="planning-filters" aria-label="Filtros do Planejamento">
         <label>Área<select class="field" id="planningFilterArea"><option value="">Todas as áreas</option><option>Matemática e suas Tecnologias</option><option>Ciências da Natureza e suas Tecnologias</option><option>Linguagens e suas Tecnologias</option><option>Ciências Humanas e Sociais Aplicadas</option></select></label>
@@ -2268,24 +2270,31 @@
       const more=e.target.closest('[data-plan-expand]');
       if(more){const key=more.dataset.planExpand;if(planningExpanded.has(key))planningExpanded.delete(key);else planningExpanded.add(key);renderPlanning();return;}
     });
-    $('planningCatalogImport').addEventListener('click',()=>{
+    function applyPlanningCatalog(automatic=false) {
       if(!planningCatalog){toast('O catálogo ainda não carregou. Tente novamente em instantes.');return;}
       const previous=JSON.stringify(state);
       try {
-        // Persist and download a rollback copy before touching the local planning data.
+        // Keep a rollback copy before changing local planning data.
         localStorage.setItem(KEY+'_catalog_pre_import',previous);
-        const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-        a.href=url;a.download=`enem2027_backup_pre_catalogo_${todayISO()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),500);
+        if(!automatic) {
+          const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+          a.href=url;a.download=`enem2027_backup_pre_catalogo_${todayISO()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),500);
+        }
         const result=PlanningV1.mergeCatalog(state.planning,planningCatalog);
         const next={...state,planning:result.state,updatedAt:new Date().toISOString()};
+        window.enemHoldCatalogImportLocal?.();
         localStorage.setItem(KEY,JSON.stringify(next));state=next;
         window.enemHoldCatalogImportLocal?.();
-        render();toast(`Catálogo aplicado localmente: ${result.summary.added} novos; ${result.summary.existing} existentes preservados. A sincronização ficou pausada até você solicitá-la.`);
+        render();if(!automatic)toast(`Catálogo aplicado localmente: ${result.summary.added} novos; ${result.summary.existing} existentes preservados. A sincronização ficou pausada até você solicitá-la.`);
       } catch(error) { toast(`Integração não aplicada: ${error.message}`); }
-    });
+    }
+    $('planningCatalogImport').addEventListener('click',()=>applyPlanningCatalog());
     fetch('./catalogo-conteudos-enem-2027-revisado.json').then(response=>{if(!response.ok)throw new Error('Arquivo de catálogo indisponível');return response.json();}).then(catalog=>{
       if(!Array.isArray(catalog.contents)||catalog.contents.length!==139)throw new Error('Catálogo incompleto: eram esperados 139 conteúdos.');
-      planningCatalog=catalog;$('planningCatalogImport').disabled=false;renderPlanning();
+      planningCatalog=catalog;
+      const preview=PlanningV1.previewCatalog(state.planning,catalog);
+      if(preview.added||preview.updated||preview.manualMatches) applyPlanningCatalog(true);
+      renderPlanning();
     }).catch(error=>{planningCatalogError=`Catálogo não carregado · ${error.message}`;$('planningCatalogImport').disabled=true;renderPlanning();});
     $('planningCreateForm').addEventListener('submit', e => {
       e.preventDefault();

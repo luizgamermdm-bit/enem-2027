@@ -91,5 +91,5 @@ assert.match(html,/\@media\(max-width:900px\).*planning-groups/s);
 assert.match(html,/\@media\(max-width:600px\)[\s\S]*planning-groups \{ grid-template-columns:1fr/);
 assert.match(html,/\.planning-edit-form \.field \{ box-sizing:border-box; width:100%; min-width:0/);
 assert.match(html,/overflow-wrap:anywhere/);
-assert.match(fs.readFileSync('service-worker.js','utf8'),/enem-eras-pwa-v36/);
+assert.match(fs.readFileSync('service-worker.js','utf8'),/enem-eras-pwa-v37/);
 console.log('OK: edição, pré-requisitos, evidências e conflitos concorrentes');
