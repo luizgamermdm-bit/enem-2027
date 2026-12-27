@@ -2,7 +2,7 @@
   'use strict';
   const weights = {
     'Aula / conteúdo novo':15, 'Exercícios':20, 'Revisão':15, 'Redação':40,
-    'Simulado':60, 'Correção de erros':10, 'Leitura / resumo':10
+    'Simulado':60, 'Correção de erros':10, 'Leitura / resumo':10, 'Anotações':10
   };
   const subjects = ['Matemática','Redação','Linguagens','Física','Química','Biologia',
     'História','Geografia','Filosofia','Sociologia','Inglês/Espanhol','Interdisciplinar','Outra'];
@@ -67,20 +67,20 @@
   function awardSum(awards) {return Object.values(awards||{}).reduce((n,v)=>n+(Number(v)||0),0);}
   function reconcile(state,today,legacyMinutes) {
     const initialized=initLedger(state,today,legacyMinutes), old=state.milestones.awards||{};
-    const next=desired(state,today,legacyMinutes), delta=awardSum(next)-awardSum(old);
+    const next={...old,...desired(state,today,legacyMinutes)}, delta=awardSum(next)-awardSum(old);
     const changed=initialized || JSON.stringify(Object.entries(old).sort())!==JSON.stringify(Object.entries(next).sort());
     if(changed) {
-      state.xp=Math.max(0,(Number(state.xp)||0)+delta);
+      state.xp=Math.max(0,(Number(state.xp)||0)+Math.max(0,delta));
       state.milestones.awards=next;
     }
     return changed;
   }
   function mergeLedger(local,cloud) {
-    if(!local) return cloud ? {...cloud,awards:{}} : null;
+    if(!local) return cloud ? {...cloud,awards:{...(cloud.awards||{})}} : null;
     if(!cloud) return local;
     const first=String(local.createdAt||'')<=String(cloud.createdAt||'')?local:cloud;
     // Keep local credited awards as the accounting reference; reconcile after merging sessions.
-    return {...first,awards:{...(local.awards||{})}};
+    return {...first,awards:{...(cloud.awards||{}),...(local.awards||{})}};
   }
   const api={weights,subjects,weekly,total,shift,week,valid,sum,activities,xp,split,allocations,metrics,
     initLedger,desired,awardSum,reconcile,mergeLedger};

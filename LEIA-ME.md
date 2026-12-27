@@ -1,15 +1,33 @@
-# Projeto ENEM 2027 — PWA
+# Projeto ENEM 2027 — PWA de estudos
 
-Arquivos: `index.html`, `manifest.json`, `service-worker.js`, ícones SVG, painel original atualizado e `supabase.sql`.
+O projeto é uma PWA sem etapa de compilação. `index.html` contém o painel e os fluxos de registro. Os módulos carregados pela página cuidam de XP e marcos (`study-v28.js`), do modelo de conteúdos (`planning-v1.js`), de atividades e minutos (`activity-v33.js`, `study-ui-v28.js`), do histórico mensal (`month-history-v30.js`) e dos indicadores de área (`design-v31.js`).
 
-## Hospedagem
+## Registrar e acompanhar sessões
 
-Suba todos os arquivos mantendo-os na mesma pasta. No GitHub Pages, publique a branch/pasta `outputs` (ou copie o conteúdo para a raiz do repositório) e abra a URL HTTPS publicada. No Vercel, importe o repositório e use essa pasta como diretório publicado. O service worker requer HTTPS (localhost também funciona durante desenvolvimento).
+Uma sessão pode ter várias matérias e atividades, com minutos distribuídos e editáveis. O tempo da sessão é contado uma vez nos resumos. O XP automático soma `minutos da atividade ÷ 60 × peso`, arredonda ao final e aceita correção manual. Pesos por hora: aula/conteúdo novo 15, exercícios 20, revisão 15, redação 40, simulado 60, correção 10, leitura/resumo 10 e anotações 10.
 
-## Instalar no Android
+As sessões aparecem no histórico por mês, podem ser buscadas, editadas ou excluídas. O XP acumulado é permanente: corrigir ou excluir uma sessão não reduz XP já concedido. Marcos semanais: 3h +20 XP, 6h +40 XP e 10h +100 XP, reiniciando na segunda. Marcos totais: 10h +100, 25h +150, 50h +250 e 100h +400 XP. Marcos totais atingidos antes da ativação do controle são marcados sem pagamento retroativo. O XP de marcos já creditado não é retirado após editar sessões.
 
-Abra a URL HTTPS no Chrome, toque no menu ⋮ e escolha **Instalar app** ou **Adicionar à tela inicial**. Abra o ícone instalado para iniciar em modo standalone. O service worker guarda a página, o manifesto e os ícones para abrir offline após a primeira visita.
+## Planejamento
 
-## Supabase
+A área Planejamento mantém um cardápio de conteúdos flexível, sem calendário por matéria. Cada conteúdo registra matéria, título, descrição, pré-requisitos, estado de aprendizagem, dificuldade, próximo passo, evidências e sessões vinculadas. Estados: Não iniciado, Em andamento, Praticando, Consolidado e Revisão pendente.
 
-Execute `supabase.sql` no SQL Editor. No painel do app, informe a URL do projeto, a chave pública (`sb_publishable_...`) e um `sync_code` aleatório privado com pelo menos 32 caracteres. Use os mesmos três valores no PC e no celular. A chave pública é enviada no cabeçalho `apikey`; não use a chave secreta. O código pessoal funciona como credencial bearer: quem obtiver esse código poderá ler e substituir o estado sincronizado. Na v26, os minutos de estudo são somados por dia. As primeiras 1, 2, 3 e 4 horas valem 1, 3, 6 e 10 Brini Points. Com saldo de abertura de −30 ou menos, os ganhos novos valem o dobro. Em dias sem estudo, os descontos aumentam de 2 em 2, começando em −4 se o saldo de abertura for +30 ou maior, ou em −2 nos demais casos. Estudar pelo menos 2 horas reinicia a sequência. O saldo anterior à migração é preservado. Editar ou excluir sessões recalcula os dias afetados. No histórico, **Editar** e **Excluir** corrigem sessões e o XP associado; se houver sessões diferentes, **Sincronizar agora** pergunta qual cópia manter; **Baixar da nuvem** aplica a cópia remota diretamente no aparelho. O app permanece local se os campos ficarem vazios.
+Sessões podem ser associadas a um conteúdo, mas não alteram o estado de aprendizagem. O estudante registra uma evidência (explicação, anotação, exercícios, correção, revisão ou redação) e escolhe explicitamente o estado observado. As recomendações apresentam Prioridade, Continuidade e Livre escolha; conteúdos com pré-requisitos ainda não consolidados ficam visíveis em uma lista de bloqueados. Conteúdos antigos não são convertidos automaticamente em progresso. Arquivos de backup antigos continuam válidos: se não tiverem o campo `planning`, ele começa vazio.
+
+Planejamento não dá XP, não reduz XP e não cria penalidades por metas não cumpridas. O sistema atual de Brini Points fica separado: os ganhos progressivos por horas completas (1, 3, 6, 10, 15...) e a sequência de descontos de dias sem estudo continuam como estavam; Raid Days podem dobrar os ganhos elegíveis até 2x. A primeira semana de Raid é 28/12/2026 a 03/01/2027; depois, o sorteio ocorre por semana de segunda a domingo. Com saldo de abertura semanal de −16 ou menor, são dois Raid Days; com −15 ou maior, um.
+
+O catálogo curricular revisado está em `catalogo-conteudos-enem-2027-revisado.json`. A seção Planejamento oferece filtros de área, matéria, estado, bloqueio e busca. A aplicação é explícita: **Adicionar ao Planejamento** faz primeiro um backup local e um arquivo JSON de download, adiciona só os IDs ausentes e marca a origem. A importação não infere estado a partir das sessões e não envia dados à nuvem. Após aplicar o catálogo, a sincronização automática fica pausada até o usuário escolher **Sincronizar agora**. Conteúdos importados guardam versão e valores de catálogo usados; em atualizações futuras, os campos ainda não editados podem atualizar, e edições pessoais são preservadas e mostradas para decisão. Correspondências com cadastros pessoais são vinculadas sem trocar o estado, evidências, sessões ou campos pessoais.
+
+## Dados, backup e sincronização
+
+O estado local fica em `localStorage` na chave `projeto_enem_2027_eras_v1`. O botão Exportar gera JSON completo; importar um backup antigo é compatível com os campos novos. O app também mantém uma cópia local antes de substituir dados durante a sincronização.
+
+A nuvem é opcional. Para sincronizar entre aparelhos, execute `supabase.sql` no SQL Editor do Supabase e configure a URL, a chave pública `sb_publishable_...` e um `sync_code` aleatório privado de pelo menos 32 caracteres. Use os mesmos valores em cada aparelho. Não use a chave secreta do Supabase. O `sync_code` dá acesso aos dados; não o compartilhe. O planejamento é incluído no backup e na assinatura/mesclagem da sincronização.
+
+## Testes
+
+Com Node.js instalado, rode `node --test tests/*.test.cjs`. Os testes cobrem XP, atividades, histórico mensal, Brini Points, Raid Days, planejamento, recomendações, pré-requisitos e reconciliação do catálogo. `tests/mobile-v30.html` e `tests/mobile-preview-v31.html` são páginas de verificação visual.
+
+## Publicação e instalação
+
+Publique os arquivos da pasta na raiz do GitHub Pages. O Service Worker (`service-worker.js`) atualiza o cache quando a versão muda. Para instalar no Android, abra o endereço HTTPS no Chrome e escolha **Instalar app** ou **Adicionar à tela inicial**. Após atualizar a PWA, recarregue o app para ativar os novos arquivos. O app também abre offline depois da primeira visita.

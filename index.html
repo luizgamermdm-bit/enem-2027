@@ -908,16 +908,70 @@
     .month-bar-track { display:flex; height:95px; align-items:end; justify-content:center; background:#080e1b; border-radius:8px; overflow:hidden; }
     .month-bar-track i { width:65%; min-height:2px; border-radius:6px 6px 0 0; background:linear-gradient(0deg,#488be0,#62d9ed); }
     .month-bar small { color:var(--muted); }
+    #planejamento { scroll-margin-top:76px; }
+    .planning-create { margin:14px 0 20px; padding:14px; border:1px solid var(--line); border-radius:14px; background:#ffffff04; }
+    .planning-catalog-tools { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:12px 0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#ffffff04; }
+    .planning-catalog-tools p { margin:3px 0 0; }
+    .planning-filters { display:grid; grid-template-columns:repeat(4,minmax(125px,1fr)); gap:9px; margin:12px 0 5px; }
+    .planning-filters label { min-width:0; display:grid; gap:5px; font-size:12px; }
+    .planning-filters .planning-search { grid-column:span 2; }
+    .planning-prereqs { min-width:0; border:1px solid var(--line); border-radius:11px; padding:10px; }
+    .planning-prereqs legend { padding:0 5px; color:var(--muted); font-size:12px; }
+    .planning-checks { display:flex; flex-wrap:wrap; gap:6px; }
+    .planning-checks label { display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:9px; padding:6px 9px; }
+    .planning-priority { display:flex; align-items:center; gap:7px; }
+    .planning-groups { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .planning-groups > section { min-width:0; padding:12px; border:1px solid var(--line); border-radius:13px; background:#080e1b66; }
+    .planning-groups h4 { margin:0; font-size:15px; }
+    .planning-list { display:grid; gap:9px; margin-top:10px; }
+    .planning-content { min-width:0; border:1px solid var(--line); border-radius:11px; padding:11px; background:var(--panel); }
+    .planning-content h5 { margin:6px 0 3px; font-size:14px; overflow-wrap:anywhere; }
+    .planning-content p { margin:5px 0; overflow-wrap:anywhere; }
+    .planning-content summary { cursor:pointer; font-weight:700; }
+    .planning-status { display:inline-flex; width:max-content; max-width:100%; border:1px solid color-mix(in srgb,var(--era-color) 42%,var(--line)); border-radius:99px; padding:3px 8px; font-size:11px; color:var(--era-color); }
+    .planning-meta { display:flex; flex-wrap:wrap; gap:6px; margin:7px 0; }
+    .planning-next { padding:8px 9px; border-radius:9px; background:#ffffff08; font-size:12px; }
+    .planning-session { padding:6px 0; border-bottom:1px solid var(--line); font-size:12px; }
+    .planning-session:last-child { border:0; }
+    .planning-update { display:grid; gap:9px; margin-top:10px; }
+    .planning-update .field { min-width:0; }
+    .planning-blocked { margin-top:14px; padding:10px; border:1px solid var(--line); border-radius:11px; }
+    .planning-blocked summary { cursor:pointer; font-weight:700; }
+    .planning-empty { margin:12px 0 0; }
+    .planning-groups > section { overflow-wrap:anywhere; }
+    .planning-checks label { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+    .planning-editor { margin:10px 0; padding:8px 9px; border:1px solid var(--line); border-radius:10px; }
+    .planning-editor summary { cursor:pointer; font-weight:750; }
+    .planning-edit-form { display:grid; gap:10px; margin-top:10px; }
+    .planning-edit-form > label:not(.planning-priority) { display:grid; gap:5px; }
+    .planning-edit-form .field { box-sizing:border-box; width:100%; min-width:0; }
+    .planning-conflict { margin:9px 0; padding:10px; border:1px solid color-mix(in srgb,var(--amber,#f6c66a) 65%,var(--line)); border-radius:10px; background:#f6c66a0a; }
+    .planning-conflict h6 { margin:0 0 5px; font-size:13px; }
+    .planning-conflict-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .planning-conflict-choices article { min-width:0; padding:8px; border:1px solid var(--line); border-radius:9px; overflow-wrap:anywhere; }
+    .planning-conflict-choices button { max-width:100%; white-space:normal; }
+    .milestone-summary { margin:12px 0; padding:10px 12px; border:1px solid var(--line); border-radius:10px; color:var(--text); background:#ffffff06; font-weight:700; overflow-wrap:anywhere; }
+    .milestone-row small { display:block; line-height:1.45; overflow-wrap:anywhere; }
+    @media(max-width:900px) { .planning-groups { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:800px) { .planning-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } .planning-filters .planning-search { grid-column:span 2; } }
     @media(max-width:600px) {
       .monthly-chart { grid-template-columns:repeat(3,minmax(0,1fr)); }
       .study-choices label { min-height:38px; }
     }
     @media(max-width:600px) {
       .quick-nav .wrap { display:grid; grid-template-columns:minmax(0,1fr); justify-content:stretch; gap:5px; padding:6px 0; }
-      .quick-links { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px; }
-      .quick-links a { padding:5px 2px; min-height:44px; font-size:13px; }
+      .quick-links { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px; }
+      .quick-links a { padding:5px 1px; min-height:44px; font-size:12px; line-height:1.1; overflow-wrap:anywhere; }
       .quick-nav .btn { display:flex; align-items:center; justify-content:center; width:100%; min-height:44px; padding:6px 10px; text-align:center; text-decoration:none; }
-      #painel, #registrar, #historico, #marcos { scroll-margin-top:120px; }
+      #painel, #registrar, #historico, #marcos, #planejamento { scroll-margin-top:120px; }
+      .planning-groups { grid-template-columns:1fr; }
+      .planning-create { padding:10px; }
+      .planning-catalog-tools { align-items:stretch; flex-direction:column; }
+      .planning-catalog-tools button { width:100%; min-height:44px; }
+      .planning-filters { grid-template-columns:1fr; }
+      .planning-filters .planning-search { grid-column:auto; }
+      .planning-conflict-choices { grid-template-columns:1fr; }
+      .planning-update button, .planning-edit-form button { width:100%; min-height:44px; }
       .single-allocation { display:none; }
       .study-choices label { min-height:44px; }
       .form-grid .field, .study-choices input[type="number"] { font-size:16px; }
@@ -965,6 +1019,7 @@
         <a href="#registrar">Registrar</a>
         <a href="#historico">Histórico</a>
         <a href="#marcos">Marcos</a>
+        <a href="#planejamento">Planejamento</a>
       </div>
       <a class="btn primary" href="#registrar">+ Registrar sessão</a>
     </div>
@@ -1090,6 +1145,39 @@
       <div id="totalMilestones" role="tabpanel" aria-labelledby="totalTab" hidden></div>
     </section>
 
+    <section class="card planning-panel" id="planejamento" aria-labelledby="planningTitle">
+      <div class="section-head"><div><h3 id="planningTitle">Planejamento</h3><p>Um cardápio flexível de conteúdos. Escolha o que faz sentido para hoje.</p></div></div>
+      <form id="planningCreateForm" class="form-grid planning-create">
+        <div><label for="planningSubject">Matéria</label><select class="field" id="planningSubject" required></select></div>
+        <div><label for="planningTitleInput">Conteúdo</label><input class="field" id="planningTitleInput" maxlength="120" placeholder="Ex.: Função do 1º grau" required></div>
+        <div class="wide"><label for="planningDescription">Descrição ou observações</label><input class="field" id="planningDescription" maxlength="500" placeholder="O que você quer aprender ou lembrar?"></div>
+        <fieldset class="wide planning-prereqs"><legend>Pré-requisitos (opcional)</legend><div id="planningPrereqs" class="planning-checks"></div></fieldset>
+        <label class="planning-priority"><input type="checkbox" id="planningPriority"> Mostrar como prioridade da sequência</label>
+        <div class="wide"><button class="btn primary" type="submit">Adicionar conteúdo</button></div>
+      </form>
+      <div class="planning-catalog-tools">
+        <div><b>Catálogo curricular 2027</b><p class="sub" id="planningCatalogSummary">Carregando o catálogo…</p></div>
+        <button class="small-btn" type="button" id="planningCatalogImport" disabled>Adicionar ao Planejamento</button>
+      </div>
+      <div class="planning-filters" aria-label="Filtros do Planejamento">
+        <label>Área<select class="field" id="planningFilterArea"><option value="">Todas as áreas</option><option>Matemática e suas Tecnologias</option><option>Ciências da Natureza e suas Tecnologias</option><option>Linguagens e suas Tecnologias</option><option>Ciências Humanas e Sociais Aplicadas</option></select></label>
+        <label>Matéria<select class="field" id="planningFilterSubject"><option value="">Todas as matérias</option></select></label>
+        <label>Estado<select class="field" id="planningFilterStatus"><option value="">Todos os estados</option><option value="not-started">Não iniciado</option><option value="in-progress">Em andamento</option><option value="practicing">Praticando</option><option value="consolidated">Consolidado</option><option value="review-pending">Revisão pendente</option></select></label>
+        <label>Pré-requisitos<select class="field" id="planningFilterBlocked"><option value="">Todos</option><option value="ready">Disponíveis</option><option value="blocked">Bloqueados</option></select></label>
+        <label class="planning-search">Buscar conteúdo<input class="field" id="planningFilterSearch" type="search" placeholder="Nome, descrição ou próximo passo"></label>
+      </div>
+      <p class="sub" id="planningFilterSummary" aria-live="polite"></p>
+      <div class="planning-groups">
+        <section aria-labelledby="planningPriorityTitle"><h4 id="planningPriorityTitle">Prioridade</h4><p class="sub">Sugestões alinhadas à sequência e a revisões pendentes.</p><div id="planningPriorityList" class="planning-list"></div></section>
+        <section aria-labelledby="planningContinuityTitle"><h4 id="planningContinuityTitle">Continuidade</h4><p class="sub">Assuntos em andamento que você pode retomar.</p><div id="planningContinuityList" class="planning-list"></div></section>
+        <section aria-labelledby="planningFreeTitle"><h4 id="planningFreeTitle">Livre escolha</h4><p class="sub">Conteúdos disponíveis, sem obrigação de seguir a prioridade.</p><div id="planningFreeList" class="planning-list"></div></section>
+      </div>
+      <p class="planning-next planning-suggestion" id="planningSuggested" aria-live="polite"></p>
+      <details class="planning-blocked"><summary>Ver conteúdos aguardando pré-requisitos <span id="planningBlockedCount">0</span></summary><div id="planningBlockedList" class="planning-list"></div></details>
+      <details class="planning-blocked"><summary>Conteúdos arquivados</summary><div id="planningArchivedList" class="planning-list"></div></details>
+      <p class="sub planning-empty" id="planningEmpty">Cadastre conteúdos para montar seu cardápio. Nenhum progresso será presumido a partir das sessões antigas.</p>
+    </section>
+
     <section class="grid two-col">
       <article class="card goal-card">
         <div style="flex:1">
@@ -1148,6 +1236,7 @@
             <input class="field" id="minutesInput" type="number" min="1" max="720" placeholder="Ex.: 50" required>
           </div>
           <div class="wide" id="sessionChoices"></div>
+          <div class="wide"><label for="sessionContent">Conteúdo do planejamento (opcional)</label><select class="field" id="sessionContent"><option value="">Sem vínculo com conteúdo</option></select></div>
           <div class="wide">
             <label for="descInput">O que você estudou?</label>
             <input class="field" id="descInput" maxlength="120" placeholder="Ex.: funções do 1º grau e lista 3" required>
@@ -1159,7 +1248,7 @@
             <p class="sub" id="xpSuggestion" aria-live="polite"></p>
             <details><summary>Como o XP é calculado?</summary>
               <p class="sub">Antes: máximo entre 5, mínimo de 20 e piso(minutos ÷ 30) × 10, e o peso da atividade. Somavam-se 10 XP por bônus semanal de 3 dias ou 3 áreas. Isso podia igualar 20 minutos e 2 horas.</p>
-              <p class="sub">Agora: some os minutos de cada atividade ÷ 60 × seu peso e arredonde o resultado final. Pesos por hora: aula 15, exercícios 20, revisão 15, redação 40, simulado 60, correção e leitura 10.</p>
+              <p class="sub">Agora: some os minutos de cada atividade ÷ 60 × seu peso e arredonde o resultado final. Pesos por hora: aula 15, exercícios 20, revisão 15, redação 40, simulado 60, correção, leitura e anotações 10.</p>
             </details>
           </div>
           <div class="wide">
@@ -1256,10 +1345,10 @@
         <button class="small-btn" type="button" data-close="removeModal">Fechar</button>
       </div>
       <div class="divider"></div>
-      <p class="sub">Excluir esta sessão e descontar o XP que ela concedeu?</p>
+      <p class="sub">Excluir esta sessão do histórico? O XP já acumulado permanece.</p>
       <div class="actions" style="justify-content:flex-end; margin-top:14px">
         <button class="small-btn" type="button" data-close="removeModal">Cancelar</button>
-        <button class="btn danger" type="button" id="confirmRemoveBtn">Excluir sessão e XP</button>
+        <button class="btn danger" type="button" id="confirmRemoveBtn">Excluir sessão</button>
       </div>
     </div>
   </div>
@@ -1288,8 +1377,9 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./study-v28.js"></script>
+    <script src="./planning-v1.js"></script>
     <script src="./activity-v33.js"></script>
-  <script src="./study-ui-v28.js?v=33.1"></script>
+  <script src="./study-ui-v28.js?v=36.1"></script>
   <script src="./month-history-v30.js"></script>
   <script src="./design-v31.js"></script>
   <script>
@@ -1361,7 +1451,7 @@
       return d.toISOString().slice(0, 10);
     };
 
-    const fresh = () => ({ xp: 0, briniPoints: -30, briniAutoMinutes: 0, briniPenaltyStartDate: BRINI_PENALTY_START_DATE, briniPenaltyTotal: 0, briniPenaltyStep: 0, briniPenaltyThrough: '', sessions: [], deletedSessions: {}, dailyGoal: 120 });
+    const fresh = () => ({ xp: 0, briniPoints: -30, briniAutoMinutes: 0, briniPenaltyStartDate: BRINI_PENALTY_START_DATE, briniPenaltyTotal: 0, briniPenaltyStep: 0, briniPenaltyThrough: '', sessions: [], deletedSessions: {}, planning: PlanningV1.clean(), dailyGoal: 120 });
 
     function load() {
       try {
@@ -1390,6 +1480,7 @@
           deletedSessions: x.deletedSessions && typeof x.deletedSessions === 'object' && !Array.isArray(x.deletedSessions) ? x.deletedSessions : {},
           dailyGoal: Number.isFinite(x.dailyGoal) ? Math.min(720, Math.max(15, x.dailyGoal)) : 120,
           subjectGoals: cleanSubjectGoals(x.subjectGoals),
+          planning: PlanningV1.clean(x.planning),
           updatedAt: typeof x.updatedAt === 'string' ? x.updatedAt : ''
         };
       } catch (err) {
@@ -1398,6 +1489,9 @@
     }
 
     let state = load();
+    let planningCatalog = null;
+    let planningCatalogError = '';
+    const planningExpanded = new Set();
     let toastTimer = null;
     let resetArmed = false;
     let pendingRemoveId = null;
@@ -1405,6 +1499,7 @@
 
     const save = () => {
       StudyV28.reconcile(state,todayISO(),OLD_MINUTES);
+      state.planning = PlanningV1.clean(state.planning);
       try {
         state.updatedAt = new Date().toISOString();
         localStorage.setItem(KEY, JSON.stringify(state));
@@ -1610,7 +1705,6 @@
           if (minutes >= 120) { step = 0; base = 0; }
           else if (minutes === 0) {
             if (step === 0) base = record.opening >= 30 ? 4 : 2;
-            // Preserve penalties before the cap was introduced.
             penalty = -(day >= '2026-12-26' ? Math.min(10, base + step * 2) : base + step * 2);
             step += 1;
           }
@@ -1788,12 +1882,11 @@
           : state.briniPoints === 0
             ? 'Saldo zerado!'
             : 'Saldo positivo disponível.';
-      const ruleToday = state.briniDays?.[todayISO()];
-      const resetToday = studyMinutesOn(state.sessions, todayISO()) >= 120;
-      const step = resetToday ? 0 : (Number(ruleToday?.step) || 0);
-      const base = step ? (Number(ruleToday?.base) || 2) : ((ruleToday?.opening ?? state.briniPoints) >= 30 ? 4 : 2);
       const todayIsRaid = raidDays(state.briniRaids?.[raidWeekFor(today)]).includes(today) && today >= (state.briniRaidActiveFrom || RAID_RELEASE);
-      $('briniPenaltyHint').textContent = `Saldo de abertura: ${ruleToday?.opening ?? state.briniPoints} · ${todayIsRaid ? 'ganhos ×2 (Raid Day)' : 'ganhos normais'} · Próximo desconto em dia sem estudo: −${Math.min(10, base + step * 2)} (limite −10). Estudar 2h reinicia a sequência.`;
+      const step = studyMinutesOn(state.sessions, today) >= 120 ? 0 : (Number(state.briniDays?.[today]?.step) || 0);
+      const opening = state.briniDays?.[today]?.opening ?? state.briniPoints;
+      const base = step ? (Number(state.briniDays?.[today]?.base) || 2) : (opening >= 30 ? 4 : 2);
+      $('briniPenaltyHint').textContent = `Saldo de abertura: ${opening} · ${todayIsRaid ? 'ganhos ×2 (Raid Day)' : 'ganhos normais'} · Próximo desconto em dia sem estudo: −${Math.min(10, base + step * 2)} (limite −10). Estudar 2h reinicia a sequência.`;
 
       const raid = state.briniRaids?.[raidWeekFor(today)];
       const raidDate = raidDays(raid).map(d => new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'2-digit', year:'numeric'}));
@@ -1838,6 +1931,7 @@
       renderWeeklySummary(now);
       renderBreakdown(monthSessions);
       renderHistory();
+      renderPlanning();
       renderEras();
       renderMilestones();
     }
@@ -2042,7 +2136,7 @@
       if (pendingRemoveId !== null) {
         const previousState = JSON.parse(JSON.stringify(state));
         const removed = state.sessions.find((s) => String(s.id) === String(pendingRemoveId));
-        state.xp = Math.max(0, Number(state.xp) - (Number(removed?.xpAdded) || 0));
+        // Earned XP is permanent; removing a session edits the log without clawing XP back.
         if (removed && Object.prototype.hasOwnProperty.call(removed, 'briniTrackedMinutes')) {
           adjustBriniStudyMinutes(-(Number(removed.briniTrackedMinutes) || 0));
         }
@@ -2054,7 +2148,7 @@
         pendingRemoveId = null;
         save();
         render();
-        toast('Sessão removida e XP corrigido.', () => { state = previousState; save(); render(); });
+        toast('Sessão removida. XP acumulado preservado.', () => { state = previousState; save(); render(); });
       }
       $('removeModal').classList.remove('open');
     });
@@ -2074,7 +2168,7 @@
       const choice=editPicker.read();
       if(!choice){toast('Confira matérias, atividades e a soma dos minutos.');return;}
       const previousState = JSON.parse(JSON.stringify(state));
-      state.xp = Math.max(0, Number(state.xp) + xp - (Number(session.xpAdded) || 0));
+      state.xp = Math.max(Number(state.xp) || 0, (Number(state.xp) || 0) + xp - (Number(session.xpAdded) || 0));
       if (Object.prototype.hasOwnProperty.call(session, 'briniTrackedMinutes')) {
         const trackedAfter = choice.type === 'Não feito' ? 0 : minutes;
         adjustBriniStudyMinutes(trackedAfter - (Number(session.briniTrackedMinutes) || 0));
@@ -2095,11 +2189,148 @@
       save();
       render();
       $('editSessionModal').classList.remove('open');
-      toast('Sessão corrigida e XP atualizado.', () => { state = previousState; save(); render(); });
+      toast('Sessão corrigida. XP acumulado não diminui.', () => { state = previousState; save(); render(); });
     });
 
     $('raidRedraw').addEventListener('click', () => {
       if (redrawRaid(state)) { save(); render(); toast('Novo Raid Day sorteado.'); }
+    });
+    function escapePlan(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function renderPlanning() {
+      const plan = PlanningV1.clean(state.planning);
+      state.planning = plan;
+      const oldChoice = $('sessionContent')?.value || '';
+      const contents = plan.contents.filter(c => !c.archived);
+      $('sessionContent').innerHTML = '<option value="">Sem vínculo com conteúdo</option>' + contents.map(c => `<option value="${escapePlan(c.id)}">${escapePlan(c.subject)} · ${escapePlan(c.title)}</option>`).join('');
+      $('sessionContent').value = contents.some(c => c.id === oldChoice) ? oldChoice : '';
+      const subjectSelect = $('planningSubject');
+      if (!subjectSelect.options.length) subjectSelect.innerHTML = StudyV28.subjects.map(s => `<option value="${escapePlan(s)}">${escapePlan(s)}</option>`).join('');
+      const filterSubject=$('planningFilterSubject');
+      if(filterSubject.options.length===1) filterSubject.innerHTML='<option value="">Todas as matérias</option>'+StudyV28.subjects.map(s=>`<option value="${escapePlan(s)}">${escapePlan(s)}</option>`).join('');
+      const prereqHost = $('planningPrereqs');
+      const selected = new Set([...prereqHost.querySelectorAll('input:checked')].map(i => i.value));
+      prereqHost.innerHTML = contents.length ? contents.map(c => `<label><input type="checkbox" value="${escapePlan(c.id)}" ${selected.has(c.id)?'checked':''}> ${escapePlan(c.subject)} · ${escapePlan(c.title)}</label>`).join('') : '<span class="sub">Cadastre outro conteúdo primeiro para adicionar pré-requisitos.</span>';
+      const result = PlanningV1.recommendations(plan, state.sessions, todayISO());
+      const areaBySubject={'Matemática':'Matemática e suas Tecnologias','Física':'Ciências da Natureza e suas Tecnologias','Química':'Ciências da Natureza e suas Tecnologias','Biologia':'Ciências da Natureza e suas Tecnologias','Linguagens':'Linguagens e suas Tecnologias','Inglês/Espanhol':'Linguagens e suas Tecnologias','Redação':'Linguagens e suas Tecnologias','História':'Ciências Humanas e Sociais Aplicadas','Geografia':'Ciências Humanas e Sociais Aplicadas','Filosofia':'Ciências Humanas e Sociais Aplicadas','Sociologia':'Ciências Humanas e Sociais Aplicadas'};
+      const matches = row => {
+        const c=row.content, area=c.area||areaBySubject[c.subject]||'';
+        const areaFilter=$('planningFilterArea').value, subjectFilter=$('planningFilterSubject').value, statusFilter=$('planningFilterStatus').value, blockedFilter=$('planningFilterBlocked').value;
+        const query=$('planningFilterSearch').value.trim().toLocaleLowerCase('pt-BR');
+        if(areaFilter&&area!==areaFilter)return false;
+        if(subjectFilter&&c.subject!==subjectFilter)return false;
+        if(statusFilter&&c.status!==statusFilter)return false;
+        if(blockedFilter==='blocked'&&row.category!=='blocked')return false;
+        if(blockedFilter==='ready'&&row.category==='blocked')return false;
+        return !query||`${c.title} ${c.description} ${c.nextStep} ${c.subject}`.toLocaleLowerCase('pt-BR').includes(query);
+      };
+      const allRows=[...result.priority,...result.continuity,...result.free,...result.blocked];
+      const filtered=allRows.filter(matches);
+      const groups=[['priority','planningPriorityList',result.priority,'Sem prioridade pendente.'],['continuity','planningContinuityList',result.continuity,'Nenhum assunto em andamento agora.'],['free','planningFreeList',result.free,'Nenhum conteúdo disponível para estes filtros.'],['blocked','planningBlockedList',result.blocked,'Nenhum conteúdo aguardando pré-requisitos para estes filtros.']];
+      const renderGroup = (key,hostId, rows, empty) => {
+        const matching=rows.filter(matches), expanded=planningExpanded.has(key), visible=expanded?matching:matching.slice(0,12);
+        $(hostId).innerHTML = matching.length ? visible.map(row => {
+          const c = row.content;
+          const area=c.area||areaBySubject[c.subject]||'';
+          const linked = row.linked.slice(0,4).map(s => `<div class="planning-session">${escapePlan(s.date)} · ${escapePlan(s.desc || s.type || 'Sessão')} · ${Number(s.minutes)||0} min</div>`).join('');
+          const evidence = c.evidence.slice(-4).reverse().map(e => `<div class="planning-session">${escapePlan(PlanningV1.EVIDENCE_LABELS[e.type])} · ${escapePlan(PlanningV1.STATUS_LABELS[e.status] || '')}${e.note ? ` · ${escapePlan(e.note)}` : ''}</div>`).join('');
+          const prereqs = c.prerequisiteIds.map(pid => plan.contents.find(x=>x.id===pid)).filter(Boolean).map(p=>`${p.status==='consolidated'?'✓':'○'} ${escapePlan(p.title)}`).join(' · ');
+          const options = PlanningV1.STATUSES.map(s => `<option value="${s}" ${s===c.status?'selected':''}>${PlanningV1.STATUS_LABELS[s]}</option>`).join('');
+          const evidenceOptions = PlanningV1.EVIDENCE.map(e => `<option value="${e}">${PlanningV1.EVIDENCE_LABELS[e]}</option>`).join('');
+          const editSubjects = [...new Set([...StudyV28.subjects,c.subject])].map(s=>`<option value="${escapePlan(s)}" ${s===c.subject?'selected':''}>${escapePlan(s)}</option>`).join('');
+          const editPrereqs = plan.contents.filter(p=>p.id!==c.id).map(p=>`<label><input type="checkbox" name="prerequisiteIds" value="${escapePlan(p.id)}" ${c.prerequisiteIds.includes(p.id)?'checked':''}> ${escapePlan(p.subject)} · ${escapePlan(p.title)}${p.archived?' (arquivado)':''}</label>`).join('');
+          const editForm = `<details class="planning-editor"><summary>Editar cadastro</summary><form class="planning-update planning-edit-form" data-content-id="${escapePlan(c.id)}"><label>Matéria<select class="field" name="subject" required>${editSubjects}</select></label><label>Nome do conteúdo<input class="field" name="title" maxlength="120" value="${escapePlan(c.title)}" required></label><label>Descrição ou observações<textarea class="field" name="description" rows="3" maxlength="500">${escapePlan(c.description)}</textarea></label><fieldset class="planning-prereqs"><legend>Pré-requisitos</legend><div class="planning-checks">${editPrereqs || '<span class="sub">Nenhum outro conteúdo cadastrado.</span>'}</div></fieldset><label class="planning-priority"><input type="checkbox" name="priority" ${c.priority?'checked':''}> Mostrar como prioridade da sequência</label><button class="small-btn" type="submit">Salvar cadastro</button></form></details>`;
+          const conflicts = c.conflicts.filter(conflict=>!conflict.resolution).map(conflict=>`<div class="planning-conflict"><h6>Alterações divergentes entre dispositivos</h6><p class="sub">As duas versões foram preservadas. Escolha qual cadastro usar; evidências e sessões serão mantidas.</p><div class="planning-conflict-choices">${conflict.choices.map((choice,index)=>`<article><b>Versão ${index+1} · ${escapePlan(choice.updatedAt || 'data não informada')}</b><p>${escapePlan(choice.fields.subject)} · ${escapePlan(choice.fields.title)}</p><p class="sub">${escapePlan(choice.fields.description || 'Sem descrição')}</p><p class="sub">Pré-requisitos: ${choice.fields.prerequisiteIds.map(pid=>escapePlan(plan.contents.find(x=>x.id===pid)?.title || 'conteúdo não encontrado')).join(', ') || 'nenhum'}</p><p class="sub">Prioridade: ${choice.fields.priority?'sim':'não'} · Estado: ${escapePlan(PlanningV1.STATUS_LABELS[choice.fields.status]||choice.fields.status)} · Dificuldade: ${escapePlan(choice.fields.difficulty)}</p><button class="small-btn" type="button" data-plan-resolve="${escapePlan(conflict.id)}" data-plan-content="${escapePlan(c.id)}" data-plan-revision="${escapePlan(choice.revisionId)}">Manter versão ${index+1}</button></article>`).join('')}</div></div>`).join('');
+          const catalogChanges=(c.catalogSource?.pendingChanges||[]).map(change=>`<p class="sub">Atualização do catálogo em <b>${escapePlan(change.field)}</b>: seu valor foi mantido e há uma sugestão nova.</p><button class="small-btn" type="button" data-plan-catalog-apply="${escapePlan(c.id)}" data-plan-catalog-field="${escapePlan(change.field)}">Adotar atualização do catálogo</button>`).join('');
+          return `<article class="planning-content"><span class="planning-status">${PlanningV1.STATUS_LABELS[c.status]}</span><div class="planning-meta"><span class="tag">${escapePlan(c.subject)}</span>${area?`<span class="tag">${escapePlan(area)}</span>`:''}<span class="tag">${c.origin==='catalog'?'Catálogo ENEM 2027':'Cadastro pessoal'}</span>${c.priorityLevel?`<span class="tag">Prioridade ${escapePlan(c.priorityLevel)}</span>`:''}${c.difficulty==='hard'?'<span class="tag">Dificuldade registrada</span>':''}</div><h5>${escapePlan(c.title)}</h5>${c.description?`<p class="sub">${escapePlan(c.description)}</p>`:''}${prereqs?`<p class="sub"><b>Pré-requisitos:</b> ${prereqs}</p>`:''}<p class="planning-next"><b>Próximo passo:</b> ${escapePlan(c.nextStep)}</p>${c.priorityRationale?`<p class="sub">Prioridade: ${escapePlan(c.priorityRationale)}</p>`:''}<p class="sub">${escapePlan(row.reason)} · ${row.linked.length} sessão(ões) vinculada(s)</p>${catalogChanges}${conflicts}${editForm}<details><summary>Histórico e atualizar progresso</summary>${linked || '<p class="sub">Nenhuma sessão associada ainda.</p>'}${evidence || '<p class="sub">Nenhuma evidência registrada ainda.</p>'}<form class="planning-update" data-content-id="${escapePlan(c.id)}"><label>Evidência<select class="field" name="type" required>${evidenceOptions}</select></label><label>Estado observado<select class="field" name="status" required>${options}</select></label><label>Dificuldade percebida<select class="field" name="difficulty"><option value="normal">Normal</option><option value="easy">Tranquilo</option><option value="hard">Difícil</option></select></label><label>Anotação<textarea class="field" name="note" rows="2" maxlength="500" placeholder="O que conseguiu explicar, resolver ou corrigir?"></textarea></label><label>Próximo passo<input class="field" name="nextStep" maxlength="240" value="${escapePlan(c.nextStep)}"></label><button class="small-btn" type="submit">Salvar evidência e estado</button></form><button class="small-btn" type="button" data-plan-archive="${escapePlan(c.id)}">Arquivar conteúdo</button></details></article>`;
+        }).join('') : `<p class="sub">${empty}</p>`;
+        if(matching.length>12) $(hostId).innerHTML+=`<button class="small-btn" type="button" data-plan-expand="${key}">${expanded?'Mostrar menos':`Mostrar mais ${matching.length-12}`}</button>`;
+      };
+      groups.forEach(([key,host,rows,empty])=>renderGroup(key,host,rows,empty));
+      $('planningBlockedCount').textContent = String(filtered.filter(x=>x.category==='blocked').length);
+      $('planningFilterSummary').textContent=`${filtered.length} de ${allRows.length} conteúdos ativos; ${filtered.filter(x=>x.category==='blocked').length} aguardam pré-requisitos.`;
+      const suggested = filtered.find(x=>x.category==='priority') || filtered.find(x=>x.category==='continuity') || filtered.find(x=>x.category==='free');
+      $('planningSuggested').textContent = suggested ? `Sugestão, se combinar com seu tempo: ${suggested.content.subject} · ${suggested.content.title}. ${suggested.reason}` : 'Cadastre um conteúdo para receber uma sugestão; você continua livre para escolher outro.';
+      const archived = plan.contents.filter(c=>c.archived);
+      $('planningArchivedList').innerHTML = archived.length ? archived.filter(c=>matches({content:c,category:'free'})).map(c => `<article class="planning-content"><span class="planning-status">${PlanningV1.STATUS_LABELS[c.status]}</span><h5>${escapePlan(c.subject)} · ${escapePlan(c.title)}</h5><p class="planning-next">${escapePlan(c.nextStep)}</p><p class="sub">${PlanningV1.linkedSessions(c,state.sessions).length} sessão(ões) vinculada(s) · ${c.evidence.length} evidência(s)${c.conflicts.some(x=>!x.resolution)?' · conflito de sincronização pendente':''}</p><button class="small-btn" type="button" data-plan-restore="${escapePlan(c.id)}">Restaurar no cardápio${c.conflicts.some(x=>!x.resolution)?' para resolver conflito':''}</button></article>`).join('') || '<p class="sub">Nenhum conteúdo arquivado para estes filtros.</p>' : '<p class="sub">Nenhum conteúdo arquivado.</p>';
+      $('planningEmpty').hidden = contents.length > 0;
+      if(!planningCatalog) $('planningCatalogSummary').textContent=planningCatalogError||'Carregando o catálogo…';
+      else {
+        const preview=PlanningV1.previewCatalog(plan,planningCatalog);
+        $('planningCatalogSummary').textContent=`v${planningCatalog.catalogVersion} · ${preview.added} novos · ${preview.existing} já existentes · ${preview.manualMatches} correspondências pessoais · ${preview.alreadyImported+preview.alreadyLinked} já vinculados · ${preview.states['not-started']||0} sem evidências`+(preview.duplicateCandidates.length?` · ${preview.duplicateCandidates.length} possível(is) duplicata(s) para revisar`:'');
+        $('planningCatalogImport').disabled=preview.added===0&&preview.updated===0&&preview.manualMatches===0;
+      }
+    }
+    for(const id of ['planningFilterArea','planningFilterSubject','planningFilterStatus','planningFilterBlocked']) $(id).addEventListener('change',()=>{planningExpanded.clear();renderPlanning()});
+    $('planningFilterSearch').addEventListener('input',()=>{planningExpanded.clear();renderPlanning()});
+    $('planejamento').addEventListener('click',e=>{
+      const more=e.target.closest('[data-plan-expand]');
+      if(more){const key=more.dataset.planExpand;if(planningExpanded.has(key))planningExpanded.delete(key);else planningExpanded.add(key);renderPlanning();return;}
+    });
+    $('planningCatalogImport').addEventListener('click',()=>{
+      if(!planningCatalog){toast('O catálogo ainda não carregou. Tente novamente em instantes.');return;}
+      const previous=JSON.stringify(state);
+      try {
+        // Persist and download a rollback copy before touching the local planning data.
+        localStorage.setItem(KEY+'_catalog_pre_import',previous);
+        const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+        a.href=url;a.download=`enem2027_backup_pre_catalogo_${todayISO()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),500);
+        const result=PlanningV1.mergeCatalog(state.planning,planningCatalog);
+        const next={...state,planning:result.state,updatedAt:new Date().toISOString()};
+        localStorage.setItem(KEY,JSON.stringify(next));state=next;
+        window.enemHoldCatalogImportLocal?.();
+        render();toast(`Catálogo aplicado localmente: ${result.summary.added} novos; ${result.summary.existing} existentes preservados. A sincronização ficou pausada até você solicitá-la.`);
+      } catch(error) { toast(`Integração não aplicada: ${error.message}`); }
+    });
+    fetch('./catalogo-conteudos-enem-2027-revisado.json').then(response=>{if(!response.ok)throw new Error('Arquivo de catálogo indisponível');return response.json();}).then(catalog=>{
+      if(!Array.isArray(catalog.contents)||catalog.contents.length!==139)throw new Error('Catálogo incompleto: eram esperados 139 conteúdos.');
+      planningCatalog=catalog;$('planningCatalogImport').disabled=false;renderPlanning();
+    }).catch(error=>{planningCatalogError=`Catálogo não carregado · ${error.message}`;$('planningCatalogImport').disabled=true;renderPlanning();});
+    $('planningCreateForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const prerequisites = [...$('planningPrereqs').querySelectorAll('input:checked')].map(x=>x.value);
+      const item = {id:crypto.randomUUID?.() || `content-${Date.now()}`,subject:$('planningSubject').value,title:$('planningTitleInput').value.trim(),description:$('planningDescription').value.trim(),prerequisiteIds:prerequisites,status:'not-started',nextStep:PlanningV1.defaultNextStep('not-started'),priority:$('planningPriority').checked,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),evidence:[]};
+      try { state.planning = PlanningV1.upsert(state.planning,item); save(); e.target.reset(); $('planningPriority').checked=false; render(); toast('Conteúdo adicionado ao planejamento.'); }
+      catch (error) { toast(error.message); }
+    });
+    $('planejamento').addEventListener('submit', e => {
+      const form = e.target.closest('.planning-edit-form, .planning-update');
+      if (!form) return;
+      e.preventDefault();
+      const data = new FormData(form);
+      try {
+        if(form.classList.contains('planning-edit-form')) {
+          state.planning=PlanningV1.updateMetadata(state.planning,form.dataset.contentId,{subject:data.get('subject'),title:data.get('title'),description:data.get('description'),priority:data.get('priority')==='on',prerequisiteIds:data.getAll('prerequisiteIds')});
+          save();render();toast('Cadastro atualizado; evidências e sessões vinculadas preservadas.');return;
+        }
+        const content=state.planning.contents.find(c=>c.id===form.dataset.contentId);
+        if(!content)return;
+        const next=PlanningV1.addEvidence(content,{type:data.get('type'),status:data.get('status'),difficulty:data.get('difficulty'),note:data.get('note'),nextStep:data.get('nextStep'),date:todayISO()});
+        state.planning=PlanningV1.upsert(state.planning,next);save();render();toast('Evidência e estado de aprendizagem salvos.');
+      }
+      catch (error) { toast(error.message); }
+    });
+    $('planejamento').addEventListener('click', e => {
+      const catalogApply=e.target.closest('[data-plan-catalog-apply]');
+      if(catalogApply) {
+        try { state.planning=PlanningV1.adoptCatalogChange(state.planning,catalogApply.dataset.planCatalogApply,catalogApply.dataset.planCatalogField);save();render();toast('Atualização do catálogo aplicada; evidências e sessões foram mantidas.'); }
+        catch(error) { toast(error.message); }
+        return;
+      }
+      const resolve=e.target.closest('[data-plan-resolve]');
+      if(resolve) {
+        try { state.planning=PlanningV1.resolveConflict(state.planning,resolve.dataset.planContent,resolve.dataset.planResolve,resolve.dataset.planRevision);save();render();toast('Versão escolhida. As evidências e sessões vinculadas foram mantidas.'); }
+        catch(error) { toast(error.message); }
+        return;
+      }
+      const button = e.target.closest('[data-plan-archive], [data-plan-restore]');
+      if (!button) return;
+      const content = state.planning.contents.find(c=>c.id===(button.dataset.planArchive || button.dataset.planRestore));
+      if (!content) return;
+      const archived=Boolean(button.dataset.planArchive);
+      try { state.planning=PlanningV1.setArchived(state.planning,content.id,archived);save();render();toast(archived ? 'Conteúdo arquivado; o histórico foi preservado.' : 'Conteúdo restaurado ao cardápio.'); }
+      catch(error) { toast(error.message); }
     });
     $('dateInput').value = todayISO();
     $('subjectGoalsList').innerHTML = AREAS.map((a,i) => `<label>${a}<input class="field" type="number" min="0" max="10080" step="1" id="subjectGoal${i}" value="${cleanSubjectGoals(state.subjectGoals)[a]}"></label>`).join('');
@@ -2128,7 +2359,7 @@
     showXPSuggestion();
     $('weekRefOpen').addEventListener('click', () => $('weekRefModal').classList.add('open'));
     function updateQuickNavigation() {
-      const target = ['#painel','#registrar','#historico','#marcos'].includes(location.hash) ? location.hash : '#painel';
+      const target = ['#painel','#registrar','#historico','#marcos','#planejamento'].includes(location.hash) ? location.hash : '#painel';
       document.querySelectorAll('.quick-links a').forEach(link => {
         if (link.getAttribute('href') === target) link.setAttribute('aria-current','location');
         else link.removeAttribute('aria-current');
@@ -2159,6 +2390,7 @@
         minutes,
         desc,
         ...choice,
+        contentId: $('sessionContent').value || '',
         xpAdded: xp,
         xpMode: automatic ? 'auto' : 'manual',
         briniTrackedMinutes: minutes,
@@ -2170,6 +2402,7 @@
       recalculateNoStudyPenalties();
       $('minutesInput').value = '';
       $('descInput').value = '';
+      $('sessionContent').value = '';
       sessionPicker.reset();
       showXPSuggestion();
       save();
@@ -2261,6 +2494,8 @@
           state = {
             ...fresh(),
             ...x,
+            xp: Math.max(Number(state.xp) || 0, Number(x.xp) || 0),
+            planning: PlanningV1.clean(x.planning),
             deletedSessions: x.deletedSessions && typeof x.deletedSessions === 'object' && !Array.isArray(x.deletedSessions) ? x.deletedSessions : {},
             dailyGoal: Number.isFinite(x.dailyGoal) ? x.dailyGoal : 120,
             sessions: x.sessions.map((s) => ({
@@ -2292,7 +2527,9 @@
         return;
       }
       resetArmed = false;
+      const earnedXP = Number(state.xp) || 0;
       state = fresh();
+      state.xp = earnedXP;
       updatePenaltySnapshot(state);
       save();
       render();
@@ -2341,15 +2578,15 @@ const status=t=>{let e=document.getElementById('cloud-status');if(e)e.textConten
 function showLastSync(){const el=document.getElementById('last-cloud-sync');if(!el)return;const d=new Date(localStorage.getItem(S)||'');el.textContent=Number.isFinite(d.getTime())?'Última sincronização · '+d.toLocaleString('pt-BR'):'Nenhuma sincronização confirmada neste aparelho.'}
 const getState=()=>JSON.parse(localStorage.getItem(K)||'{"xp":0,"briniPoints":-30,"sessions":[]}');
 async function rpc(name,body){const c=cleanCfg();if(!c.url||!c.key||!c.code)throw Error('Configure URL, chave pública e sync_code.');const headers={apikey:c.key,'Content-Type':'application/json'};if(!c.key.startsWith('sb_publishable_'))headers.Authorization='Bearer '+c.key;const r=await fetch(c.url+'/rest/v1/rpc/'+name,{method:'POST',headers,body:JSON.stringify(body)});if(!r.ok)throw Error('Supabase respondeu '+r.status);return r.status===204?null:r.json()}
-const hasData=s=>Object.values(s?.briniRaids||{}).some(r=>r.rerolls>0)||Number(s?.xp||0)!==0||Number(s?.briniPoints??-30)!==-30||Number(s?.dailyGoal??120)!==120||Object.values(s?.subjectGoals||{}).some(v=>Number(v)>0)||(Array.isArray(s?.sessions)&&s.sessions.length>0)||(s?.deletedSessions&&Object.keys(s.deletedSessions).length>0);
+const hasData=s=>Object.values(s?.briniRaids||{}).some(r=>r.rerolls>0)||Number(s?.xp||0)!==0||Number(s?.briniPoints??-30)!==-30||Number(s?.dailyGoal??120)!==120||Object.values(s?.subjectGoals||{}).some(v=>Number(v)>0)||PlanningV1.clean(s?.planning).contents.length>0||(Array.isArray(s?.sessions)&&s.sessions.length>0)||(s?.deletedSessions&&Object.keys(s.deletedSessions).length>0);
 const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.keys(v).sort().reduce((o,k)=>(o[k]=stable(v[k]),o),{}):v;
-const signature=s=>JSON.stringify(stable({xp:s?.xp??0,briniPoints:s?.briniPoints??-30,briniAutoMinutes:s?.briniAutoMinutes??0,briniPenaltyStartDate:!s?.briniPenaltyStartDate||s.briniPenaltyStartDate==='2026-12-20'?'2026-12-19':s.briniPenaltyStartDate,briniPenaltyTotal:s?.briniPenaltyTotal??0,briniPenaltyStep:s?.briniPenaltyStep??0,milestones:s?.milestones||null,briniDays:s?.briniDays||{},briniRaids:s?.briniRaids||{},briniRaidActiveFrom:s?.briniRaidActiveFrom||'',briniRaidBaseline:s?.briniRaidBaseline||0,dailyGoal:s?.dailyGoal??120,subjectGoals:s?.subjectGoals||{},sessions:Array.isArray(s?.sessions)?s.sessions:[],deletedSessions:s?.deletedSessions&&typeof s.deletedSessions==='object'?s.deletedSessions:{}}));
+const signature=s=>JSON.stringify(stable({xp:s?.xp??0,briniPoints:s?.briniPoints??-30,briniAutoMinutes:s?.briniAutoMinutes??0,briniPenaltyStartDate:!s?.briniPenaltyStartDate||s.briniPenaltyStartDate==='2026-12-20'?'2026-12-19':s.briniPenaltyStartDate,briniPenaltyTotal:s?.briniPenaltyTotal??0,briniPenaltyStep:s?.briniPenaltyStep??0,milestones:s?.milestones||null,briniDays:s?.briniDays||{},briniRaids:s?.briniRaids||{},briniRaidActiveFrom:s?.briniRaidActiveFrom||'',briniRaidBaseline:s?.briniRaidBaseline||0,dailyGoal:s?.dailyGoal??120,subjectGoals:s?.subjectGoals||{},planning:PlanningV1.clean(s?.planning),sessions:Array.isArray(s?.sessions)?s.sessions:[],deletedSessions:s?.deletedSessions&&typeof s.deletedSessions==='object'?s.deletedSessions:{}}));
 const timeOf=v=>{const n=Date.parse(v||'');return Number.isFinite(n)?n:0};
 let syncing=false;
 async function pushToCloud(forceFresh=false){if(!navigator.onLine){status('Offline');return}status('Sincronizando…');const s=getState();if(forceFresh||!s.updatedAt)s.updatedAt=new Date().toISOString();localStorage.setItem(K,JSON.stringify(s));sig=localStorage.getItem(K)||'';try{await rpc('enem_sync_write',{p_sync_code:cleanCfg().code,p_payload:s});status('Sincronizado')}catch(e){status('Local · '+e.message)}}
 function backupBeforeReplace(){const previous=localStorage.getItem(K);if(previous!==null)localStorage.setItem(K+'_backup',previous)}
 function restoreLocalBackup(){const b=localStorage.getItem(K+'_backup');if(!b){alert('Nenhum backup local encontrado ainda.');return}if(!confirm('Restaurar a cópia local salva antes da última sincronização? Os dados atuais serão substituídos.'))return;localStorage.setItem(K,b);status('Backup local restaurado · atualizando');location.reload()}
-async function pullFromCloud(){if(!navigator.onLine){status('Offline');return}status('Baixando da nuvem…');try{const cloud=await rpc('enem_sync_read',{p_sync_code:cleanCfg().code});if(cloud&&cloud.payload){backupBeforeReplace();localStorage.setItem(K,JSON.stringify(cloud.payload));status('Dados baixados · atualizando');location.reload()}else status('Código não localizado · final '+cleanCfg().code.slice(-6))}catch(e){status('Local · '+e.message)}}
+async function pullFromCloud(){if(!navigator.onLine){status('Offline');return}status('Baixando da nuvem…');try{const cloud=await rpc('enem_sync_read',{p_sync_code:cleanCfg().code});if(cloud&&cloud.payload){backupBeforeReplace();const local=getState();const payload={...cloud.payload,xp:Math.max(Number(local.xp)||0,Number(cloud.payload.xp)||0),milestones:StudyV28.mergeLedger(local.milestones,cloud.payload.milestones)};localStorage.setItem(K,JSON.stringify(payload));status('Dados baixados · atualizando');location.reload()}else status('Código não localizado · final '+cleanCfg().code.slice(-6))}catch(e){status('Local · '+e.message)}}
 function mergeStates(local,cloud,remoteUpdatedAt){
   const lt=timeOf(local.updatedAt),ct=timeOf(remoteUpdatedAt||cloud.updatedAt);
   const cloudNewer=ct>lt;
@@ -2399,7 +2636,7 @@ function mergeStates(local,cloud,remoteUpdatedAt){
   const newer=cloudNewer?cloud:local;
   return {
     ...newer,
-    xp:Math.max(0,(Number(local.xp)||0)+xpDelta),
+    xp:Math.max(Number(local.xp)||0,(Number(local.xp)||0)+xpDelta,Number(cloud.xp)||0),
     briniAutoMinutes:newMin,
     briniPoints:(Number(local.briniPoints??-30))+briniDelta,
     milestones:StudyV28.mergeLedger(local.milestones,cloud.milestones),
@@ -2415,11 +2652,14 @@ function mergeStates(local,cloud,remoteUpdatedAt){
     briniPenaltyThrough:local.briniPenaltyThrough||'',
     sessions:mergedSessions,
     deletedSessions:mergedDeleted,
+    planning:PlanningV1.merge(local.planning,cloud.planning),
     updatedAt:new Date().toISOString()
   };
 }
 async function syncNow(interactive=false){
   if(syncing)return;
+  if(localStorage.getItem(K+'_catalog_import_local_only')==='1'&&!interactive){status('Local · catálogo aguardando sincronização manual');return;}
+  if(interactive)localStorage.removeItem(K+'_catalog_import_local_only');
   if(!navigator.onLine){status('Offline');window.enemApplyNoStudyPenalties?.();return}
   if(!cleanCfg().url||!cleanCfg().key||!cleanCfg().code){status('Local · nuvem não configurada');window.enemApplyNoStudyPenalties?.();return}
   syncing=true;status('Sincronizando…');
@@ -2457,7 +2697,9 @@ document.getElementById('cloud-sync').onclick=()=>{bar.open=false;return syncNow
 document.getElementById('cloud-pull').onclick=()=>{bar.open=false;return pullFromCloud()};
 document.getElementById('cloud-restore').onclick=()=>{bar.open=false;return restoreLocalBackup()};
 const restoreBtn=document.getElementById('restoreBackupBtn');if(restoreBtn)restoreBtn.onclick=()=>restoreLocalBackup();
-let sig=localStorage.getItem(K)||'';setInterval(()=>{const c=cfg();if(!c.url||!c.key||!c.code)return;const v=localStorage.getItem(K)||'';if(v!==sig){sig=v;clearTimeout(window._cloudDebounce);window._cloudDebounce=setTimeout(()=>syncNow(false),1200)}},1800);
+let sig=localStorage.getItem(K)||'';
+window.enemHoldCatalogImportLocal=()=>{localStorage.setItem(K+'_catalog_import_local_only','1');sig=localStorage.getItem(K)||'';status('Local · catálogo aguardando sincronização manual')};
+setInterval(()=>{const c=cfg();if(!c.url||!c.key||!c.code)return;const v=localStorage.getItem(K)||'';if(v!==sig){sig=v;clearTimeout(window._cloudDebounce);window._cloudDebounce=setTimeout(()=>syncNow(false),1200)}},1800);
 window.enemRunCloudSync=()=>syncNow(false);
 // Check again when returning to the app or when an open tab reaches a new day.
 setInterval(()=>{if(navigator.onLine&&!document.hidden)syncNow(false)},60000);

@@ -108,6 +108,23 @@
     return {read,set,types:()=>[...types],activityXP:()=>A.xp(Number(minutesInput.value)||0,types,activityMinutes),
       reset:()=>{names=[V.subjects[0]];types=[Object.keys(V.weights)[0]];equal();equalActivities();draw()}};
   }
+  function milestoneView(item,minutes,credited,grandfather=false) {
+    const progress=Math.max(0,Number(minutes)||0), done=progress>=item.min;
+    const remaining=Math.max(0,item.min-progress);
+    const fmt=n=>`${Math.floor(n/60)}h${String(n%60).padStart(2,'0')}`;
+    let detail;
+    if(grandfather) detail=`Cumprido antes do controle · sem XP retroativo · progresso atual ${fmt(progress)}`;
+    else if(credited) detail=`XP já resgatado · +${item.xp} XP · progresso atual ${fmt(progress)}${done?'':` · faltam ${fmt(remaining)}`}`;
+    else detail=done?'Meta atingida · crédito de XP pendente':'Progresso atual '+fmt(progress)+' · faltam '+fmt(remaining);
+    return {progress:Math.min(progress,item.min),remaining,creditedXP:credited?item.xp:0,grandfathered:grandfather,done,detail};
+  }
+  function milestoneSummary(totalXP,kind,minutes,credited) {
+    const fmt=n=>`${Math.floor(n/60)}h${String(n%60).padStart(2,'0')}`;
+    const progress=fmt(Math.max(0,Number(minutes)||0));
+    return kind==='w'
+      ? `XP permanente acumulado: ${Number(totalXP)||0} · Progresso desta semana: ${progress} · XP já creditado em marcos nesta semana: +${Number(credited)||0}`
+      : `XP permanente acumulado: ${Number(totalXP)||0} · Progresso total registrado: ${progress} · XP já creditado por marcos totais: +${Number(credited)||0}`;
+  }
   function renderMilestones(state,today,legacy,weeklyBox,totalBox) {
     const ledger=state.milestones;
     if(!ledger)return;
@@ -115,19 +132,25 @@
     const week=V.week(today), mins=m.weeks[week]||0;
     function fill(box,items,minutes,key) {
       box.replaceChildren();
+      const awards=ledger.awards||{};
+      const totalCredited=items.reduce((sum,t)=>sum+(awards[key==='t'?'t:'+t.min:'w:'+week+':'+t.min]||0),0);
+      const summary=document.createElement('div');summary.className='milestone-summary';
+      summary.textContent=milestoneSummary(state.xp,key,minutes,totalCredited);
+      box.append(summary);
       for(const t of items) {
         const row=document.createElement('div');row.className='milestone-row';
         const label=document.createElement('div');label.textContent=(t.min/60)+'h · +'+t.xp+' XP';
         const bar=document.createElement('progress');bar.max=t.min;bar.value=Math.min(minutes,t.min);
         const detail=document.createElement('small');
         const grandfather=key==='t' && ledger.grandfather.includes(String(t.min));
-        const credited=Boolean(ledger.awards[key==='t'?'t:'+t.min:'w:'+week+':'+t.min]);
-        detail.textContent=minutes>=t.min ? (grandfather?'Concluído · sem XP retroativo':credited?'Concluído · XP creditado':'Concluído') :
-          'Faltam '+Math.floor((t.min-minutes)/60)+'h'+String((t.min-minutes)%60).padStart(2,'0');
+        const credited=Boolean(awards[key==='t'?'t:'+t.min:'w:'+week+':'+t.min]);
+        const view=milestoneView(t,minutes,credited,grandfather);
+        bar.value=view.progress;
+        detail.textContent=view.detail;
         row.append(label,bar,detail);box.append(row);
       }
     }
     fill(weeklyBox,V.weekly,mins,'w');fill(totalBox,V.total,m.total,'t');
   }
-  root.StudyUIV28={picker,renderMilestones};
+  root.StudyUIV28={picker,renderMilestones,milestoneView,milestoneSummary};
 })(globalThis);

@@ -1,0 +1,4211 @@
+{
+  "catalogVersion": "2027.1",
+  "title": "Catálogo curricular de referência para ENEM 2027",
+  "createdAt": "2026-12-27",
+  "disclaimer": "Proposta de organização pedagógica baseada nas referências listadas. Não é um edital nem previsão oficial de incidência. Não importado para o planejamento pessoal.",
+  "sources": [
+    {
+      "id": "inep-matriz",
+      "title": "Matrizes de Referência do Enem (publicação INEP/MEC, 2026)",
+      "publisher": "INEP",
+      "url": "https://download.inep.gov.br/enem/outros_documentos/enem_matriz_de_referencia_v1.pdf",
+      "scope": "Competências, habilidades e objetos de conhecimento da publicação oficial de 2026."
+    },
+    {
+      "id": "bncc-em",
+      "title": "Base Nacional Comum Curricular — Ensino Médio",
+      "publisher": "MEC/CNE",
+      "url": "https://www.gov.br/mec/pt-br/cne/bncc_ensino_medio.pdf",
+      "scope": "Competências e habilidades por área; referência complementar, não uma lista de tópicos do Enem."
+    },
+    {
+      "id": "inep-provas-2025",
+      "title": "Enem 2025 — provas e gabaritos",
+      "publisher": "INEP",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/2025",
+      "scope": "Cadernos oficiais usados para contextualizar tipos de leitura e aplicação; não foi feita estatística de incidência."
+    },
+    {
+      "id": "inep-redacao",
+      "title": "Cartilha do participante — redação do Enem (página oficial de documentos)",
+      "publisher": "INEP",
+      "url": "https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/outros-documentos",
+      "scope": "Orientações e competências avaliadas na redação; conferir a edição vigente quando a prova 2027 for publicada."
+    }
+  ],
+  "officialFamilies": [
+    {
+      "area": "Matemática e suas Tecnologias",
+      "items": [
+        "Conhecimentos numéricos",
+        "Conhecimentos geométricos",
+        "Conhecimentos de estatística e probabilidade",
+        "Conhecimentos algébricos",
+        "Conhecimentos algébricos/geométricos"
+      ]
+    },
+    {
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "items": [
+        "Conhecimentos básicos e fundamentais de Física",
+        "Movimento, equilíbrio e leis físicas",
+        "Energia, trabalho e potência",
+        "Fenômenos elétricos e magnéticos",
+        "Transformações químicas",
+        "Materiais, propriedades e usos",
+        "Ecologia e ciências ambientais",
+        "Origem e evolução da vida",
+        "Qualidade de vida das populações humanas"
+      ]
+    },
+    {
+      "area": "Linguagens e suas Tecnologias",
+      "items": [
+        "Estudo do texto e gêneros textuais",
+        "Práticas corporais",
+        "Produção e recepção de textos artísticos",
+        "Estudo do texto literário",
+        "Aspectos linguísticos em diferentes textos",
+        "Texto argumentativo"
+      ]
+    },
+    {
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "items": [
+        "Diversidade cultural, conflitos e vida em sociedade",
+        "Organização social, movimentos e Estado",
+        "Estruturas produtivas",
+        "Domínios naturais e relação ser humano-ambiente"
+      ]
+    }
+  ],
+  "classificationGuide": {
+    "officialFamilies": "Nomes agrupadores transcritos/parafraseados de perto a partir do anexo da Matriz INEP; não são uma lista exaustiva do currículo escolar.",
+    "sourceClassification": "Cada registro granular deste catálogo é uma subdivisão pedagógica. A lista officialFamilies separa as famílias amplas nomeadas pela Matriz, e skillExamples aponta habilidades relacionadas sem afirmar que o título do registro é exigência literal.",
+    "priorityLevel": "Sugestão pedagógica por pré-requisitos e utilidade transversal; não é ranking oficial nem previsão de cobrança.",
+    "skillExamples": "Exemplos de aplicação alinhados às habilidades indicadas, não enunciados literais nem garantia de incidência."
+  },
+  "planningV1Compatibility": {
+    "contents": "A matriz de objetos contents contém id, subject, title, description, prerequisiteIds, nextStep, priority e evidence, aceitos por PlanningV1.clean.",
+    "status": "Todos começam em not-started; evidence é vazio.",
+    "catalogOnlyFields": "area, skillExamples, references, priorityLevel e sourceClassification não são preservados por PlanningV1.clean v1. A importação direta perderia esses metadados; este arquivo é para revisão e não deve ser importado automaticamente.",
+    "subjectValues": "Os valores de subject usam matérias aceitas pelo app, incluindo Inglês/Espanhol."
+  },
+  "independentContents": [
+    "mat-conjuntos-numericos",
+    "mat-geometria-angulos",
+    "mat-estatistica-dados",
+    "fis-grandezas",
+    "qui-materia",
+    "bio-celula",
+    "bio-ecologia",
+    "lin-leitura",
+    "art-linguagens",
+    "edf-praticas-corporais",
+    "leitura-estrangeira",
+    "his-fontes-memoria",
+    "geo-cartografia",
+    "fil-problemas-argumentacao",
+    "soc-socializacao-cultura"
+  ],
+  "contents": [
+    {
+      "id": "mat-conjuntos-numericos",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Conjuntos numéricos e representações",
+      "description": "Naturais, inteiros, racionais e reais; comparação e representação na reta.",
+      "prerequisiteIds": [],
+      "nextStep": "Resolva problemas contextualizados e justifique a escolha da representação.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-operacoes",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Operações e propriedades",
+      "description": "Cálculo com números naturais, inteiros, racionais e reais, estimativas e ordem de grandeza.",
+      "prerequisiteIds": [
+        "mat-conjuntos-numericos"
+      ],
+      "nextStep": "Pratique operações e confira se o resultado é razoável.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H4",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-divisibilidade",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Divisibilidade, múltiplos e fatoração",
+      "description": "Critérios de divisibilidade, decomposição e aplicações em problemas numéricos.",
+      "prerequisiteIds": [
+        "mat-operacoes"
+      ],
+      "nextStep": "Resolva problemas com divisibilidade e decomposição em fatores.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-fracoes",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Frações e números decimais",
+      "description": "Equivalência, comparação e operações com frações e decimais.",
+      "prerequisiteIds": [
+        "mat-operacoes"
+      ],
+      "nextStep": "Converta entre representações e resolva problemas cotidianos.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-razao-proporcao",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Razão e proporção",
+      "description": "Comparação multiplicativa de grandezas e equivalência de razões.",
+      "prerequisiteIds": [
+        "mat-fracoes"
+      ],
+      "nextStep": "Identifique grandezas proporcionais em tabelas e contextos.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H10",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-regra-tres",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Proporcionalidade e regra de três",
+      "description": "Relações direta e inversamente proporcionais em situações contextualizadas.",
+      "prerequisiteIds": [
+        "mat-razao-proporcao"
+      ],
+      "nextStep": "Modele uma situação com tabela antes de calcular.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H10",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-porcentagem",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Porcentagem e variação percentual",
+      "description": "Acréscimos, descontos, taxas e comparação de variações.",
+      "prerequisiteIds": [
+        "mat-razao-proporcao"
+      ],
+      "nextStep": "Resolva situações de variação e explique a base percentual.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H4",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H10",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-juros",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Juros simples e compostos",
+      "description": "Comparação de crescimento linear e composto em situações financeiras.",
+      "prerequisiteIds": [
+        "mat-porcentagem"
+      ],
+      "nextStep": "Compare propostas com prazo e taxa claramente identificados.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H10",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-algebra-expressoes",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Expressões algébricas e fatoração",
+      "description": "Linguagem algébrica, propriedades, produtos notáveis e fatoração.",
+      "prerequisiteIds": [
+        "mat-operacoes"
+      ],
+      "nextStep": "Simplifique expressões e relacione-as a uma situação.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H21",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-potencias",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Potências e raízes",
+      "description": "Propriedades de potências, raízes e notação científica em cálculos e modelos.",
+      "prerequisiteIds": [
+        "mat-operacoes"
+      ],
+      "nextStep": "Simplifique potências e interprete ordens de grandeza.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-equacoes",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Equações e inequações",
+      "description": "Resolução e interpretação de equações e desigualdades.",
+      "prerequisiteIds": [
+        "mat-algebra-expressoes"
+      ],
+      "nextStep": "Resolva e interprete o conjunto de soluções no contexto.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H21",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-sistemas",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Sistemas de equações",
+      "description": "Modelagem e resolução de sistemas lineares e interpretação gráfica.",
+      "prerequisiteIds": [
+        "mat-equacoes"
+      ],
+      "nextStep": "Monte um sistema a partir de duas condições de um problema.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H21",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-sequencias",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Sequências e padrões",
+      "description": "Regularidades, leis de formação e previsão de termos.",
+      "prerequisiteIds": [
+        "mat-operacoes"
+      ],
+      "nextStep": "Explique a regra de formação antes de calcular termos.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-pa-pg",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Progressões aritméticas e geométricas",
+      "description": "Termo geral e soma em sequências com variação constante ou multiplicativa.",
+      "prerequisiteIds": [
+        "mat-sequencias"
+      ],
+      "nextStep": "Compare crescimento aditivo e multiplicativo em contexto.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-funcao-conceito",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Funções e leitura de gráficos",
+      "description": "Relação entre grandezas, domínio, imagem, variação e leitura gráfica.",
+      "prerequisiteIds": [
+        "mat-plano-cartesiano",
+        "mat-equacoes"
+      ],
+      "nextStep": "Interprete eixos, escalas, intervalos e tendências.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H20",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H21",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-funcao-afim",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Função afim",
+      "description": "Modelagem de relações lineares e interpretação dos coeficientes.",
+      "prerequisiteIds": [
+        "mat-funcao-conceito"
+      ],
+      "nextStep": "Associe tabela, expressão e gráfico a uma situação.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H20",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H21",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-funcao-quadratica",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Função quadrática",
+      "description": "Gráfico, raízes, vértice e modelagem de relações quadráticas.",
+      "prerequisiteIds": [
+        "mat-funcao-conceito",
+        "mat-equacoes"
+      ],
+      "nextStep": "Interprete máximos ou mínimos em um contexto.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H20",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H21",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-exponencial-log",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Funções exponenciais e logarítmicas",
+      "description": "Crescimento, decaimento e escalas logarítmicas em contexto.",
+      "prerequisiteIds": [
+        "mat-funcao-conceito",
+        "mat-potencias"
+      ],
+      "nextStep": "Compare modelos de crescimento e seus gráficos.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H20",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H21",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-plano-cartesiano",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Plano cartesiano e coordenadas",
+      "description": "Localização, distância intuitiva e representação de relações no plano.",
+      "prerequisiteIds": [
+        "mat-conjuntos-numericos"
+      ],
+      "nextStep": "Leia e produza representações com escala explícita.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H6",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H21",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-geometria-angulos",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Ângulos, retas e paralelismo",
+      "description": "Relações angulares e posições relativas de retas.",
+      "prerequisiteIds": [],
+      "nextStep": "Identifique relações em diagramas e justificativas.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H7",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H8",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-triangulos",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Triângulos, semelhança e relações métricas",
+      "description": "Classificação, congruência, semelhança, Tales e medidas no triângulo.",
+      "prerequisiteIds": [
+        "mat-geometria-angulos",
+        "mat-razao-proporcao"
+      ],
+      "nextStep": "Resolva uma situação com desenho, escala e proporção.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H7",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H8",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H9",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-areas-perimetros",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Perímetros e áreas de figuras planas",
+      "description": "Medidas e composição/decomposição de áreas em figuras usuais.",
+      "prerequisiteIds": [
+        "mat-operacoes",
+        "mat-geometria-angulos"
+      ],
+      "nextStep": "Estime e calcule áreas em plantas ou objetos.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H7",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H8",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H12",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-circunferencia",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Circunferência e círculo",
+      "description": "Elementos, comprimento e área em problemas geométricos.",
+      "prerequisiteIds": [
+        "mat-areas-perimetros"
+      ],
+      "nextStep": "Relacione raio, diâmetro e medidas circulares.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H7",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H8",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H12",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-geometria-espacial",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Geometria espacial",
+      "description": "Prismas, cilindros, pirâmides, cones e esferas; áreas e volumes.",
+      "prerequisiteIds": [
+        "mat-areas-perimetros"
+      ],
+      "nextStep": "Interprete planificações e estime capacidade/volume.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H6",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H7",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H8",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H12",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-escala",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Escalas e unidades de medida",
+      "description": "Conversão de unidades, escala cartográfica e relações entre medidas.",
+      "prerequisiteIds": [
+        "mat-razao-proporcao"
+      ],
+      "nextStep": "Leia a escala e escolha unidades consistentes.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H10",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H11",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H12",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-trigonometria",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Trigonometria no triângulo retângulo",
+      "description": "Seno, cosseno e tangente de ângulos agudos em medidas indiretas.",
+      "prerequisiteIds": [
+        "mat-triangulos"
+      ],
+      "nextStep": "Modele uma altura ou distância com triângulo retângulo.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H8",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H12",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-estatistica-dados",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Tabelas, gráficos e leitura de dados",
+      "description": "Construção e análise de tabelas, gráficos, escalas e possíveis distorções.",
+      "prerequisiteIds": [],
+      "nextStep": "Compare representações e sustente uma conclusão com dados.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H24",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H25",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H26",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H27",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-estatistica-medidas",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Média, mediana, moda e dispersão",
+      "description": "Medidas de tendência central e noções de variabilidade.",
+      "prerequisiteIds": [
+        "mat-estatistica-dados"
+      ],
+      "nextStep": "Compare conjuntos que têm mesma média e dispersões diferentes.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H27",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H28",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H29",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-probabilidade",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Probabilidade e contagem",
+      "description": "Espaço amostral, eventos, princípios de contagem e probabilidade básica.",
+      "prerequisiteIds": [
+        "mat-fracoes"
+      ],
+      "nextStep": "Represente resultados possíveis antes de calcular a chance.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H28",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H29",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "mat-analise-combinatoria",
+      "area": "Matemática e suas Tecnologias",
+      "subject": "Matemática",
+      "title": "Princípios de contagem",
+      "description": "Princípio multiplicativo e organização de casos sem repetição indevida.",
+      "prerequisiteIds": [
+        "mat-probabilidade"
+      ],
+      "nextStep": "Organize escolhas em etapas e verifique casos equivalentes.",
+      "skillExamples": [
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        },
+        {
+          "matrixArea": "Matemática e suas Tecnologias",
+          "code": "H28",
+          "example": "Exemplo pedagógico: resolver ou interpretar uma situação contextualizada mobilizando esta habilidade da Matriz INEP; a redação do código não é reproduzida."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "fis-grandezas",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Física",
+      "title": "Grandezas, unidades, notação científica e gráficos",
+      "description": "Sistema Internacional, conversões, ordem de grandeza, vetores e leitura de dados físicos.",
+      "prerequisiteIds": [],
+      "nextStep": "Leia uma situação experimental e identifique grandezas e unidades.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "fis-cinematica",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Física",
+      "title": "Movimento e cinemática",
+      "description": "Referencial, posição, velocidade, aceleração e gráficos do movimento.",
+      "prerequisiteIds": [
+        "fis-grandezas",
+        "mat-funcao-afim"
+      ],
+      "nextStep": "Interprete um gráfico posição/tempo ou velocidade/tempo.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H17",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H18",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "fis-dinamica",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Física",
+      "title": "Forças e leis de Newton",
+      "description": "Forças, inércia, massa, atrito e diagramas de corpo livre.",
+      "prerequisiteIds": [
+        "fis-cinematica"
+      ],
+      "nextStep": "Desenhe forças e explique como resultam no movimento.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H17",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H18",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "fis-energia",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Física",
+      "title": "Trabalho, energia e potência",
+      "description": "Transferências, conservação e dissipação de energia mecânica.",
+      "prerequisiteIds": [
+        "fis-dinamica"
+      ],
+      "nextStep": "Faça um balanço qualitativo de energia em um sistema.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "fis-hidrostatica",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Física",
+      "title": "Hidrostática",
+      "description": "Pressão, densidade, empuxo e princípios de Pascal, Stevin e Arquimedes.",
+      "prerequisiteIds": [
+        "fis-grandezas"
+      ],
+      "nextStep": "Explique pressão ou flutuação usando propriedades do fluido.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "fis-termodinamica",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Física",
+      "title": "Calor, temperatura e termodinâmica",
+      "description": "Equilíbrio térmico, calorimetria, mudanças de estado e máquinas térmicas.",
+      "prerequisiteIds": [
+        "fis-grandezas"
+      ],
+      "nextStep": "Interprete transferência de calor em um processo cotidiano.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "fis-ondas",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Física",
+      "title": "Ondas e fenômenos ondulatórios",
+      "description": "Frequência, período, comprimento de onda, som, luz e aplicações.",
+      "prerequisiteIds": [
+        "fis-grandezas"
+      ],
+      "nextStep": "Relacione propriedades de onda a uma aplicação tecnológica.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "fis-optica",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Física",
+      "title": "Óptica geométrica",
+      "description": "Reflexão, refração, espelhos, lentes e formação de imagens.",
+      "prerequisiteIds": [
+        "fis-ondas"
+      ],
+      "nextStep": "Construa um esquema de raios para explicar uma imagem.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "fis-eletricidade",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Física",
+      "title": "Eletricidade e circuitos",
+      "description": "Carga, corrente, tensão, resistência, potência, consumo e circuitos.",
+      "prerequisiteIds": [
+        "fis-grandezas",
+        "mat-razao-proporcao"
+      ],
+      "nextStep": "Leia um circuito simples e estime consumo e custo energético.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "fis-magnetismo",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Física",
+      "title": "Magnetismo e indução",
+      "description": "Campos magnéticos, ímãs, aplicações e indução eletromagnética.",
+      "prerequisiteIds": [
+        "fis-eletricidade"
+      ],
+      "nextStep": "Relacione campo e corrente a uma aplicação.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "fis-gravitacao",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Física",
+      "title": "Gravitação e astronomia",
+      "description": "Gravitação, órbitas e modelos sobre movimentos celestes.",
+      "prerequisiteIds": [
+        "fis-cinematica"
+      ],
+      "nextStep": "Compare modelos usando evidências e escalas.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "qui-materia",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Química",
+      "title": "Matéria, propriedades e estados físicos",
+      "description": "Propriedades, estados, mudanças de estado e modelos de partículas.",
+      "prerequisiteIds": [],
+      "nextStep": "Descreva uma transformação distinguindo observação e modelo.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "qui-misturas",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Química",
+      "title": "Substâncias, misturas e separação",
+      "description": "Sistemas homogêneos/heterogêneos e métodos de separação.",
+      "prerequisiteIds": [
+        "qui-materia"
+      ],
+      "nextStep": "Escolha um método de separação pelas propriedades envolvidas.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "qui-atomos",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Química",
+      "title": "Modelos atômicos e tabela periódica",
+      "description": "Estrutura atômica, isótopos, elementos e organização periódica.",
+      "prerequisiteIds": [
+        "qui-materia"
+      ],
+      "nextStep": "Relacione posição periódica a propriedades observáveis.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "qui-ligacoes",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Química",
+      "title": "Ligações e propriedades das substâncias",
+      "description": "Ligações iônica, covalente e metálica; polaridade e interações.",
+      "prerequisiteIds": [
+        "qui-atomos"
+      ],
+      "nextStep": "Explique uma propriedade a partir da estrutura e interação.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "qui-reacoes",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Química",
+      "title": "Reações químicas e equações",
+      "description": "Evidências, representação simbólica e balanceamento.",
+      "prerequisiteIds": [
+        "qui-atomos"
+      ],
+      "nextStep": "Balanceie equação e relacione-a a evidências experimentais.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "qui-mol",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Química",
+      "title": "Mol, massa molar e estequiometria",
+      "description": "Relações quantitativas entre partículas, massa, volume e reação.",
+      "prerequisiteIds": [
+        "qui-reacoes",
+        "mat-razao-proporcao"
+      ],
+      "nextStep": "Resolva uma proporção estequiométrica com unidades.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "qui-solucoes",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Química",
+      "title": "Soluções e concentração",
+      "description": "Solubilidade, concentração e diluição em sistemas aquosos.",
+      "prerequisiteIds": [
+        "qui-materia",
+        "mat-razao-proporcao"
+      ],
+      "nextStep": "Interprete rótulos ou prepare cálculo de diluição.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "qui-acidos-bases",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Química",
+      "title": "Ácidos, bases, sais, óxidos e pH",
+      "description": "Classificação, propriedades, indicadores e neutralização.",
+      "prerequisiteIds": [
+        "qui-solucoes"
+      ],
+      "nextStep": "Interprete pH e uma neutralização em contexto.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "qui-termoquimica",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Química",
+      "title": "Termoquímica",
+      "description": "Calor de reação, entalpia e conservação de energia química.",
+      "prerequisiteIds": [
+        "qui-reacoes",
+        "fis-termodinamica"
+      ],
+      "nextStep": "Compare processos endotérmicos e exotérmicos.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "qui-cinetica-equilibrio",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Química",
+      "title": "Cinética e equilíbrio químico",
+      "description": "Velocidade, fatores de influência, equilíbrio e deslocamento.",
+      "prerequisiteIds": [
+        "qui-reacoes",
+        "qui-solucoes"
+      ],
+      "nextStep": "Explique qualitativamente efeito de uma mudança no sistema.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "qui-eletroquimica",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Química",
+      "title": "Oxirredução, pilhas e eletrólise",
+      "description": "Transferência de elétrons, potenciais e aplicações eletroquímicas.",
+      "prerequisiteIds": [
+        "qui-reacoes"
+      ],
+      "nextStep": "Identifique oxidação/redução em um dispositivo ou processo.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "qui-organica",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Química",
+      "title": "Química orgânica e funções",
+      "description": "Carbono, funções orgânicas, propriedades e aplicações de compostos.",
+      "prerequisiteIds": [
+        "qui-ligacoes"
+      ],
+      "nextStep": "Reconheça grupos funcionais em estruturas simples do cotidiano.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "qui-ambiente",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Química",
+      "title": "Química, tecnologia e ambiente",
+      "description": "Água, poluição, materiais, alimentos, energia e impactos de processos químicos.",
+      "prerequisiteIds": [
+        "qui-misturas",
+        "qui-reacoes"
+      ],
+      "nextStep": "Avalie evidências e trade-offs de uma solução tecnológica.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "bio-celula",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Biologia",
+      "title": "Células e organização da vida",
+      "description": "Estruturas celulares, membranas e níveis de organização biológica.",
+      "prerequisiteIds": [],
+      "nextStep": "Relacione estrutura a uma função celular.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H4",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H5",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H8",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "bio-bioquimica",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Biologia",
+      "title": "Biomoléculas e metabolismo",
+      "description": "Água, sais, carboidratos, lipídios, proteínas, enzimas e energia celular.",
+      "prerequisiteIds": [
+        "bio-celula"
+      ],
+      "nextStep": "Explique o papel de uma molécula em um processo biológico.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H4",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H5",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H8",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "bio-genetica",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Biologia",
+      "title": "Genética e hereditariedade",
+      "description": "DNA, genes, padrões básicos de herança e variabilidade.",
+      "prerequisiteIds": [
+        "bio-celula"
+      ],
+      "nextStep": "Interprete um heredograma ou evidência genética simples.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H13",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H14",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H15",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "bio-evolucao",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Biologia",
+      "title": "Evolução e seleção natural",
+      "description": "Evidências, teorias evolutivas, seleção e diversidade.",
+      "prerequisiteIds": [
+        "bio-genetica"
+      ],
+      "nextStep": "Use evidências para explicar mudança populacional ao longo do tempo.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H16",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H17",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H18",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "bio-ecologia",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Biologia",
+      "title": "Ecologia e relações ecológicas",
+      "description": "Ecossistemas, populações, comunidades, interações e sucessão.",
+      "prerequisiteIds": [],
+      "nextStep": "Represente relações ecológicas em um sistema.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H9",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H10",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "bio-fluxo-ciclos",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Biologia",
+      "title": "Energia, cadeias e ciclos biogeoquímicos",
+      "description": "Fluxo energético, teias alimentares e ciclos da matéria.",
+      "prerequisiteIds": [
+        "bio-ecologia"
+      ],
+      "nextStep": "Analise consequências de alterar um nível trófico ou ciclo.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H9",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H10",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "bio-biomas",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Biologia",
+      "title": "Biomas, biodiversidade e conservação",
+      "description": "Biomas brasileiros, distribuição, conservação e impactos humanos.",
+      "prerequisiteIds": [
+        "bio-ecologia"
+      ],
+      "nextStep": "Compare pressões e ações de conservação em escalas diferentes.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H9",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H10",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "bio-saude",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Biologia",
+      "title": "Saúde, prevenção e qualidade de vida",
+      "description": "Agentes, prevenção, vacinação, indicadores e determinantes sociais da saúde.",
+      "prerequisiteIds": [
+        "bio-celula"
+      ],
+      "nextStep": "Avalie uma medida preventiva usando evidências e contexto.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H8",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H30",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "bio-fisiologia",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Biologia",
+      "title": "Fisiologia humana",
+      "description": "Integração de sistemas corporais e manutenção do organismo.",
+      "prerequisiteIds": [
+        "bio-celula",
+        "bio-bioquimica"
+      ],
+      "nextStep": "Explique a interação entre sistemas em uma situação.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H4",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H5",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H8",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "bio-microorganismos",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Biologia",
+      "title": "Microrganismos e aplicações",
+      "description": "Vírus, bactérias, fungos, saúde, ambiente e biotecnologia.",
+      "prerequisiteIds": [
+        "bio-celula"
+      ],
+      "nextStep": "Compare efeitos e usos de microrganismos em contexto.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H8",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H10",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "bio-biotec",
+      "area": "Ciências da Natureza e suas Tecnologias",
+      "subject": "Biologia",
+      "title": "Biotecnologia",
+      "description": "Técnicas e aplicações biotecnológicas, impactos e questões éticas.",
+      "prerequisiteIds": [
+        "bio-genetica"
+      ],
+      "nextStep": "Analise benefício, risco e evidência de uma aplicação.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H13",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências da Natureza e suas Tecnologias",
+          "code": "H15",
+          "example": "Exemplo pedagógico: interpretar fenômenos, dados ou aplicações de ciência/tecnologia ligados ao conteúdo; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "lin-leitura",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Leitura global e inferência",
+      "description": "Tema, tese, informações explícitas, implícitos e inferências em diferentes textos.",
+      "prerequisiteIds": [],
+      "nextStep": "Leia textos de gêneros diversos e sustente inferências com marcas textuais.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H6",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H7",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H18",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "lin-generos",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Gêneros e situação comunicativa",
+      "description": "Finalidade, público, suporte, circulação e estrutura de gêneros textuais.",
+      "prerequisiteIds": [
+        "lin-leitura"
+      ],
+      "nextStep": "Compare como gênero e contexto moldam a mensagem.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H15",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H16",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "lin-argumentacao",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Argumentação e pontos de vista",
+      "description": "Tese, argumentos, evidências, pressupostos, contra-argumentação e persuasão.",
+      "prerequisiteIds": [
+        "lin-leitura"
+      ],
+      "nextStep": "Mapeie tese e evidências e avalie a força do argumento.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H21",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H22",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H23",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "lin-coesao",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Coesão e progressão textual",
+      "description": "Referência, conectores, organização de ideias e relações lógico-semânticas.",
+      "prerequisiteIds": [
+        "lin-leitura"
+      ],
+      "nextStep": "Explique o efeito de um conector ou retomada no texto.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H18",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H19",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "lin-linguagem-efeitos",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Recursos expressivos e efeitos de sentido",
+      "description": "Escolhas lexicais, figuras, humor, ironia, ambiguidade e funções da linguagem.",
+      "prerequisiteIds": [
+        "lin-leitura"
+      ],
+      "nextStep": "Relacione uma escolha expressiva ao efeito e à situação.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H16",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H17",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H19",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "lin-gramatica-contexto",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Gramática em uso",
+      "description": "Variação, registro, sintaxe, pontuação e convenções em contexto comunicativo.",
+      "prerequisiteIds": [
+        "lin-generos"
+      ],
+      "nextStep": "Compare usos linguísticos sem separar forma, propósito e contexto.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H8",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H19",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H20",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "lin-multimodal",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Textos multimodais e mídia",
+      "description": "Integração de palavra, imagem, som, diagrama e recursos digitais.",
+      "prerequisiteIds": [
+        "lin-leitura"
+      ],
+      "nextStep": "Analise como elementos verbais e visuais se complementam ou divergem.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H21",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H28",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H29",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "lin-redacao",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Redação dissertativo-argumentativa",
+      "description": "Projeto de texto, defesa de tese, coesão, norma escrita e proposta de intervenção.",
+      "prerequisiteIds": [
+        "lin-argumentacao",
+        "lin-coesao"
+      ],
+      "nextStep": "Planeje tese, repertório, argumentos e proposta respeitando direitos humanos.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H22",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H23",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H24",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em",
+        "inep-redacao"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "lit-generos",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Gêneros literários e leitura estética",
+      "description": "Elementos narrativos, líricos e dramáticos e construção de sentidos.",
+      "prerequisiteIds": [
+        "lin-leitura"
+      ],
+      "nextStep": "Relacione escolhas formais a efeitos de leitura.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H15",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H16",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H17",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "lit-formacao-brasileira",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Formação da literatura brasileira",
+      "description": "Movimentos, contextos, continuidades e rupturas na produção literária brasileira.",
+      "prerequisiteIds": [
+        "lit-generos"
+      ],
+      "nextStep": "Compare obras sem reduzir leitura a memorização de escolas.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H15",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H16",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H17",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "lit-literatura-sociedade",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Literatura, sociedade e identidade",
+      "description": "Representações, vozes, memória, diversidade e relações entre literatura e sociedade.",
+      "prerequisiteIds": [
+        "lit-generos"
+      ],
+      "nextStep": "Analise voz e contexto histórico-cultural em um texto.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H5",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "lit-contemporanea",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Literatura contemporânea e interartes",
+      "description": "Produções contemporâneas, suportes e diálogos com outras linguagens.",
+      "prerequisiteIds": [
+        "lit-generos",
+        "lin-multimodal"
+      ],
+      "nextStep": "Observe como suporte e diálogo artístico alteram a recepção.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H15",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H16",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H17",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "art-linguagens",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Artes visuais, música, dança e teatro",
+      "description": "Elementos, procedimentos, contextos e modos de produção em linguagens artísticas.",
+      "prerequisiteIds": [],
+      "nextStep": "Interprete uma produção considerando forma e contexto.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H12",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H13",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H14",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "art-patrimonio",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Arte, patrimônio e identidade",
+      "description": "Patrimônio, diversidade cultural, circulação e memória nas artes.",
+      "prerequisiteIds": [
+        "art-linguagens"
+      ],
+      "nextStep": "Compare valores e contextos atribuídos a produções culturais.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H5",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "art-cultura-contemporanea",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Arte e cultura contemporânea",
+      "description": "Produção, recepção, mídias e questões sociais em manifestações artísticas.",
+      "prerequisiteIds": [
+        "art-linguagens",
+        "lin-multimodal"
+      ],
+      "nextStep": "Relacione linguagem artística e debate social sem pressupor resposta única.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H12",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H13",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H14",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "edf-praticas-corporais",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Esporte, jogos, dança e lutas",
+      "description": "Práticas corporais como manifestações culturais, sociais e expressivas.",
+      "prerequisiteIds": [],
+      "nextStep": "Analise regras, sentidos e contextos de uma prática corporal.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H9",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H10",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H11",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "edf-corpo-saude",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Corpo, saúde e atividade física",
+      "description": "Exercício, saúde, condicionamento, lazer e discursos sobre o corpo.",
+      "prerequisiteIds": [
+        "edf-praticas-corporais"
+      ],
+      "nextStep": "Avalie uma afirmação sobre corpo e saúde considerando evidências e contexto.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H9",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H10",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H11",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "edf-cultura-inclusao",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Linguagens",
+      "title": "Corpo, identidade e inclusão",
+      "description": "Identidades, acesso, gênero, diversidade e participação nas práticas corporais.",
+      "prerequisiteIds": [
+        "edf-praticas-corporais"
+      ],
+      "nextStep": "Identifique barreiras e possibilidades de participação inclusiva.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H9",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H10",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H11",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "leitura-estrangeira",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Inglês/Espanhol",
+      "title": "Compreensão global em língua estrangeira",
+      "description": "Tema, propósito e informação relevante em textos de inglês ou espanhol; escolha uma língua de estudo.",
+      "prerequisiteIds": [],
+      "nextStep": "Identifique tema e propósito antes de traduzir palavras isoladas.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H5",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H6",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H7",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "leitura-estrategias",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Inglês/Espanhol",
+      "title": "Inferência e estratégias de leitura",
+      "description": "Cognatos, contexto, referência, pistas visuais e inferência lexical.",
+      "prerequisiteIds": [
+        "leitura-estrangeira"
+      ],
+      "nextStep": "Justifique inferências com pistas do próprio texto.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H5",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H6",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H7",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "leitura-cultura",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Inglês/Espanhol",
+      "title": "Língua, diversidade e cultura",
+      "description": "Variação linguística, identidades, circulação cultural e leitura crítica.",
+      "prerequisiteIds": [
+        "leitura-estrangeira"
+      ],
+      "nextStep": "Analise quem fala, para quem e em qual contexto cultural.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H5",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H6",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H8",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "leitura-generos-digitais",
+      "area": "Linguagens e suas Tecnologias",
+      "subject": "Inglês/Espanhol",
+      "title": "Gêneros e comunicação em língua estrangeira",
+      "description": "Anúncios, campanhas, notícias, quadrinhos e textos digitais em contexto.",
+      "prerequisiteIds": [
+        "leitura-estrangeira"
+      ],
+      "nextStep": "Relacione gênero, suporte e intenção comunicativa.",
+      "skillExamples": [
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H5",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H6",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Linguagens e suas Tecnologias",
+          "code": "H7",
+          "example": "Exemplo pedagógico: interpretar finalidade, linguagem e efeitos de sentido em texto ou prática cultural; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "his-fontes-memoria",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "História",
+      "title": "Fontes históricas, tempo e memória",
+      "description": "Leitura de fontes, temporalidade, memória e interpretação histórica.",
+      "prerequisiteIds": [],
+      "nextStep": "Compare fontes e explicite autoria, contexto e limites.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H4",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "his-americas-colonizacao",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "História",
+      "title": "Colonização das Américas e povos indígenas",
+      "description": "Conquista, colonização, resistências e diferentes perspectivas históricas.",
+      "prerequisiteIds": [
+        "his-fontes-memoria"
+      ],
+      "nextStep": "Compare fontes e efeitos da colonização sobre diferentes grupos.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H4",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "his-escravidao-resistencia",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "História",
+      "title": "Escravidão, África e resistências",
+      "description": "Escravização, sociedades africanas, resistências e formação social brasileira.",
+      "prerequisiteIds": [
+        "his-fontes-memoria"
+      ],
+      "nextStep": "Analise agência, resistência e legado sem apagar diversidade histórica.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H5",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "his-brasil-imperio",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "História",
+      "title": "Brasil Império e construção do Estado",
+      "description": "Independência, disputas políticas, escravidão e construção da nação.",
+      "prerequisiteIds": [
+        "his-americas-colonizacao"
+      ],
+      "nextStep": "Relacione projeto de Estado, conflitos e cidadania.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H10",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "his-revolucoes-industriais",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "História",
+      "title": "Revoluções, industrialização e trabalho",
+      "description": "Transformações produtivas, movimentos sociais e novas relações de trabalho.",
+      "prerequisiteIds": [
+        "his-fontes-memoria"
+      ],
+      "nextStep": "Relacione mudança técnica a condições sociais e trabalho.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H10",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H11",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H12",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "his-republica-brasil",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "História",
+      "title": "República brasileira e cidadania",
+      "description": "Mudanças políticas, direitos, autoritarismo, participação e movimentos sociais.",
+      "prerequisiteIds": [
+        "his-brasil-imperio"
+      ],
+      "nextStep": "Compare ampliações e limites de direitos em períodos distintos.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H10",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H15",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "his-guerras-seculo-xx",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "História",
+      "title": "Guerras, totalitarismos e Guerra Fria",
+      "description": "Conflitos globais do século XX, ideologias e reorganização internacional.",
+      "prerequisiteIds": [
+        "his-revolucoes-industriais"
+      ],
+      "nextStep": "Interprete propaganda ou documento no contexto de conflito.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H7",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "his-direitos-movimentos",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "História",
+      "title": "Movimentos sociais, direitos e diversidade",
+      "description": "Lutas por direitos, identidades, memória e participação pública.",
+      "prerequisiteIds": [
+        "his-fontes-memoria"
+      ],
+      "nextStep": "Compare reivindicações, respostas institucionais e resultados históricos.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H2",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H10",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H15",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "geo-cartografia",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Geografia",
+      "title": "Cartografia, escala e representação",
+      "description": "Mapas, projeções, orientação, escala e leitura de dados espaciais.",
+      "prerequisiteIds": [],
+      "nextStep": "Interprete legenda, escala e recorte antes de concluir.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H6",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H7",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H8",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "geo-natureza",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Geografia",
+      "title": "Dinâmicas naturais e paisagens",
+      "description": "Relevo, clima, água, solos e interação entre processos naturais e sociais.",
+      "prerequisiteIds": [
+        "geo-cartografia"
+      ],
+      "nextStep": "Explique uma paisagem articulando processos e escalas.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H26",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H27",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H29",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "geo-ambiente",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Geografia",
+      "title": "Questões ambientais e sustentabilidade",
+      "description": "Recursos, degradação, riscos, conservação e conflitos socioambientais.",
+      "prerequisiteIds": [
+        "geo-natureza"
+      ],
+      "nextStep": "Avalie impactos e propostas considerando atores e escalas.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H27",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H28",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H29",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H30",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "geo-populacao",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Geografia",
+      "title": "População e mobilidade",
+      "description": "Distribuição, estrutura, migrações e indicadores demográficos.",
+      "prerequisiteIds": [
+        "geo-cartografia"
+      ],
+      "nextStep": "Leia indicadores sem confundir taxa, número absoluto e tendência.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H8",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H9",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H10",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "geo-urbano",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Geografia",
+      "title": "Urbanização e redes urbanas",
+      "description": "Cidades, hierarquia, segregação, mobilidade e serviços.",
+      "prerequisiteIds": [
+        "geo-populacao"
+      ],
+      "nextStep": "Relacione processos urbanos a mapas e desigualdades espaciais.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H8",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H9",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H18",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H19",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "geo-agrario",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Geografia",
+      "title": "Espaço agrário e produção de alimentos",
+      "description": "Estrutura fundiária, agricultura, trabalho, tecnologia e conflitos rurais.",
+      "prerequisiteIds": [
+        "geo-natureza"
+      ],
+      "nextStep": "Compare modelos produtivos e impactos socioambientais.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H18",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H19",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H29",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "geo-industria",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Geografia",
+      "title": "Industrialização e circulação",
+      "description": "Localização industrial, logística, redes e transformações do trabalho.",
+      "prerequisiteIds": [
+        "geo-cartografia"
+      ],
+      "nextStep": "Explique como infraestrutura e técnica reorganizam o espaço.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H18",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H19",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H20",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "geo-globalizacao",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Geografia",
+      "title": "Globalização e geopolítica",
+      "description": "Fluxos, redes, escalas de poder, organismos e conflitos contemporâneos.",
+      "prerequisiteIds": [
+        "geo-cartografia"
+      ],
+      "nextStep": "Analise atores, interesses e escalas em um mapa ou notícia.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H7",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H8",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H20",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "fil-problemas-argumentacao",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Filosofia",
+      "title": "Problemas filosóficos e argumentação",
+      "description": "Questões, conceitos, razões, objeções e análise de argumentos.",
+      "prerequisiteIds": [],
+      "nextStep": "Reconstrua argumento e avalie premissas antes de concordar.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H23",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "fil-etica",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Filosofia",
+      "title": "Ética e vida coletiva",
+      "description": "Responsabilidade, liberdade, justiça, virtude e dilemas morais.",
+      "prerequisiteIds": [
+        "fil-problemas-argumentacao"
+      ],
+      "nextStep": "Compare critérios éticos aplicados a um caso.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H23",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H24",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "fil-politica",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Filosofia",
+      "title": "Filosofia política, poder e Estado",
+      "description": "Legitimidade, autoridade, democracia, direitos e participação.",
+      "prerequisiteIds": [
+        "fil-problemas-argumentacao"
+      ],
+      "nextStep": "Compare concepções de poder e suas implicações políticas.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H23",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H24",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "fil-conhecimento",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Filosofia",
+      "title": "Conhecimento, ciência e verdade",
+      "description": "Justificação, evidência, racionalidade e limites do conhecimento.",
+      "prerequisiteIds": [
+        "fil-problemas-argumentacao"
+      ],
+      "nextStep": "Diferencie afirmação, evidência e pressuposto.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H23",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "fil-filosofia-brasileira",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Filosofia",
+      "title": "Filosofias, culturas e pensamento brasileiro",
+      "description": "Tradições e perspectivas diversas em diálogo com problemas contemporâneos.",
+      "prerequisiteIds": [
+        "fil-problemas-argumentacao"
+      ],
+      "nextStep": "Leia conceitos no contexto e reconheça pluralidade de tradições.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H5",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "soc-socializacao-cultura",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Sociologia",
+      "title": "Cultura, identidade e socialização",
+      "description": "Produção cultural, instituições, identidades e diversidade social.",
+      "prerequisiteIds": [],
+      "nextStep": "Analise como contexto e relações sociais produzem sentidos.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H1",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H5",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "soc-desigualdades",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Sociologia",
+      "title": "Estratificação e desigualdades",
+      "description": "Classe, raça, gênero, renda e acesso a direitos em análise sociológica.",
+      "prerequisiteIds": [
+        "soc-socializacao-cultura"
+      ],
+      "nextStep": "Compare indicadores e mecanismos sem naturalizar desigualdades.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H3",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H15",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H25",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "soc-trabalho",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Sociologia",
+      "title": "Trabalho e transformações sociais",
+      "description": "Divisão do trabalho, relações laborais, tecnologia e organização produtiva.",
+      "prerequisiteIds": [
+        "soc-socializacao-cultura"
+      ],
+      "nextStep": "Relacione mudanças econômicas à experiência de grupos sociais.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H18",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H20",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "soc-poder-cidadania",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Sociologia",
+      "title": "Poder, Estado, cidadania e movimentos",
+      "description": "Instituições, participação, direitos, políticas e ação coletiva.",
+      "prerequisiteIds": [
+        "soc-socializacao-cultura"
+      ],
+      "nextStep": "Compare formas de participação e seus efeitos.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H22",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H23",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H24",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H25",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "alta",
+      "priority": true,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    },
+    {
+      "id": "soc-midia",
+      "area": "Ciências Humanas e Sociais Aplicadas",
+      "subject": "Sociologia",
+      "title": "Mídia, tecnologia e sociedade",
+      "description": "Comunicação, plataformas, informação, poder e vida social.",
+      "prerequisiteIds": [
+        "soc-socializacao-cultura"
+      ],
+      "nextStep": "Avalie circulação, autoria e impacto social de uma mensagem.",
+      "skillExamples": [
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H21",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H28",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H29",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        },
+        {
+          "matrixArea": "Ciências Humanas e Sociais Aplicadas",
+          "code": "H30",
+          "example": "Exemplo pedagógico: interpretar fonte, processo social ou representação espacial e sustentar uma análise; conferir a habilidade citada na Matriz INEP."
+        }
+      ],
+      "references": [
+        "inep-matriz",
+        "bncc-em"
+      ],
+      "priorityLevel": "media",
+      "priority": false,
+      "sourceClassification": "subdivisao_pedagogica",
+      "status": "not-started",
+      "evidence": []
+    }
+  ]
+}

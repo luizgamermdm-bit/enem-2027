@@ -1,0 +1,16 @@
+{
+  "xp": 125,
+  "briniPoints": -13,
+  "dailyGoal": 120,
+  "sessions": [
+    {
+      "id": "fixture-session-v34",
+      "date": "2026-12-20",
+      "minutes": 45,
+      "subject": "Matemática",
+      "type": "Exercícios",
+      "desc": "Sessão fictícia do backup antigo",
+      "xpAdded": 12
+    }
+  ]
+}
