@@ -920,7 +920,10 @@
     .planning-checks { display:flex; flex-wrap:wrap; gap:6px; }
     .planning-checks label { display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:9px; padding:6px 9px; }
     .planning-priority { display:flex; align-items:center; gap:7px; }
-    .planning-groups { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .planning-groups { display:block; }
+    .planning-tabs { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 8px; }
+    .planning-tabs button[aria-selected="true"] { border-color:var(--era-color); color:var(--era-color); }
+    .planning-groups [hidden], .planning-tabs [hidden] { display:none !important; }
     .planning-groups > section { min-width:0; padding:12px; border:1px solid var(--line); border-radius:13px; background:#080e1b66; }
     .planning-groups h4 { margin:0; font-size:15px; }
     .planning-list { display:grid; gap:9px; margin-top:10px; }
@@ -1169,10 +1172,15 @@
         <label class="planning-search">Buscar conteúdo<input class="field" id="planningFilterSearch" type="search" placeholder="Nome, descrição ou próximo passo"></label>
       </div>
       <p class="sub" id="planningFilterSummary" aria-live="polite"></p>
+      <div class="planning-tabs" role="tablist" aria-label="Categorias do Planejamento">
+        <button class="small-btn" type="button" role="tab" id="planningTabPriority" aria-controls="planningPanelPriority" data-plan-tab="priority">Prioridade</button>
+        <button class="small-btn" type="button" role="tab" id="planningTabContinuity" aria-controls="planningPanelContinuity" data-plan-tab="continuity">Continuidade</button>
+        <button class="small-btn" type="button" role="tab" id="planningTabFree" aria-controls="planningPanelFree" data-plan-tab="free">Livre escolha</button>
+      </div>
       <div class="planning-groups">
-        <section aria-labelledby="planningPriorityTitle"><h4 id="planningPriorityTitle">Prioridade</h4><p class="sub">Sugestões alinhadas à sequência e a revisões pendentes.</p><div id="planningPriorityList" class="planning-list"></div></section>
-        <section aria-labelledby="planningContinuityTitle"><h4 id="planningContinuityTitle">Continuidade</h4><p class="sub">Assuntos em andamento que você pode retomar.</p><div id="planningContinuityList" class="planning-list"></div></section>
-        <section aria-labelledby="planningFreeTitle"><h4 id="planningFreeTitle">Livre escolha</h4><p class="sub">Conteúdos disponíveis, sem obrigação de seguir a prioridade.</p><div id="planningFreeList" class="planning-list"></div></section>
+        <section id="planningPanelPriority" role="tabpanel" aria-labelledby="planningTabPriority" hidden><p class="sub">Sugestões alinhadas à sequência e a revisões pendentes.</p><div id="planningPriorityList" class="planning-list"></div></section>
+        <section id="planningPanelContinuity" role="tabpanel" aria-labelledby="planningTabContinuity" hidden><p class="sub">Assuntos em andamento que você pode retomar.</p><div id="planningContinuityList" class="planning-list"></div></section>
+        <section id="planningPanelFree" role="tabpanel" aria-labelledby="planningTabFree" hidden><p class="sub">Conteúdos disponíveis, sem obrigação de seguir a prioridade.</p><div id="planningFreeList" class="planning-list"></div></section>
       </div>
       <p class="planning-next planning-suggestion" id="planningSuggested" aria-live="polite"></p>
       <details class="planning-blocked"><summary>Ver conteúdos aguardando pré-requisitos <span id="planningBlockedCount">0</span></summary><div id="planningBlockedList" class="planning-list"></div></details>
@@ -1493,7 +1501,8 @@
     let state = load();
     let planningCatalog = null;
     let planningCatalogError = '';
-    const planningExpanded = new Set();
+    const planningExpanded = new Map();
+    let planningActiveTab = '';
     let toastTimer = null;
     let resetArmed = false;
     let pendingRemoveId = null;
@@ -2231,7 +2240,7 @@
       const filtered=allRows.filter(matches);
       const groups=[['priority','planningPriorityList',result.priority,'Sem prioridade pendente.'],['continuity','planningContinuityList',result.continuity,'Nenhum assunto em andamento agora.'],['free','planningFreeList',result.free,'Nenhum conteúdo disponível para estes filtros.'],['blocked','planningBlockedList',result.blocked,'Nenhum conteúdo aguardando pré-requisitos para estes filtros.']];
       const renderGroup = (key,hostId, rows, empty) => {
-        const matching=rows.filter(matches), expanded=planningExpanded.has(key), visible=expanded?matching:matching.slice(0,12);
+        const matching=rows.filter(matches), limit=planningExpanded.get(key)||5, visible=matching.slice(0,limit);
         $(hostId).innerHTML = matching.length ? visible.map(row => {
           const c = row.content;
           const area=c.area||areaBySubject[c.subject]||'';
@@ -2247,9 +2256,21 @@
           const catalogChanges=(c.catalogSource?.pendingChanges||[]).map(change=>`<p class="sub">Atualização do catálogo em <b>${escapePlan(change.field)}</b>: seu valor foi mantido e há uma sugestão nova.</p><button class="small-btn" type="button" data-plan-catalog-apply="${escapePlan(c.id)}" data-plan-catalog-field="${escapePlan(change.field)}">Adotar atualização do catálogo</button>`).join('');
           return `<article class="planning-content"><span class="planning-status">${PlanningV1.STATUS_LABELS[c.status]}</span><div class="planning-meta"><span class="tag">${escapePlan(c.subject)}</span>${area?`<span class="tag">${escapePlan(area)}</span>`:''}<span class="tag">${c.origin==='catalog'?'Catálogo ENEM 2027':'Cadastro pessoal'}</span>${c.priorityLevel?`<span class="tag">Prioridade ${escapePlan(c.priorityLevel)}</span>`:''}${c.difficulty==='hard'?'<span class="tag">Dificuldade registrada</span>':''}</div><h5>${escapePlan(c.title)}</h5>${c.description?`<p class="sub">${escapePlan(c.description)}</p>`:''}${prereqs?`<p class="sub"><b>Pré-requisitos:</b> ${prereqs}</p>`:''}<p class="planning-next"><b>Próximo passo:</b> ${escapePlan(c.nextStep)}</p>${c.priorityRationale?`<p class="sub">Prioridade: ${escapePlan(c.priorityRationale)}</p>`:''}<p class="sub">${escapePlan(row.reason)} · ${row.linked.length} sessão(ões) vinculada(s)</p>${catalogChanges}${conflicts}${editForm}<details><summary>Histórico e atualizar progresso</summary>${linked || '<p class="sub">Nenhuma sessão associada ainda.</p>'}${evidence || '<p class="sub">Nenhuma evidência registrada ainda.</p>'}<form class="planning-update" data-content-id="${escapePlan(c.id)}"><label>Evidência<select class="field" name="type" required>${evidenceOptions}</select></label><label>Estado observado<select class="field" name="status" required>${options}</select></label><label>Dificuldade percebida<select class="field" name="difficulty"><option value="normal">Normal</option><option value="easy">Tranquilo</option><option value="hard">Difícil</option></select></label><label>Anotação<textarea class="field" name="note" rows="2" maxlength="500" placeholder="O que conseguiu explicar, resolver ou corrigir?"></textarea></label><label>Próximo passo<input class="field" name="nextStep" maxlength="240" value="${escapePlan(c.nextStep)}"></label><button class="small-btn" type="submit">Salvar evidência e estado</button></form><button class="small-btn" type="button" data-plan-archive="${escapePlan(c.id)}">Arquivar conteúdo</button></details></article>`;
         }).join('') : `<p class="sub">${empty}</p>`;
-        if(matching.length>12) $(hostId).innerHTML+=`<button class="small-btn" type="button" data-plan-expand="${key}">${expanded?'Mostrar menos':`Mostrar mais ${matching.length-12}`}</button>`;
+        if(matching.length>limit) $(hostId).innerHTML+=`<button class="small-btn" type="button" data-plan-expand="${key}">Mostrar mais ${Math.min(5,matching.length-limit)}</button>`;
+        if(limit>5) $(hostId).innerHTML+=`<button class="small-btn" type="button" data-plan-collapse="${key}">Mostrar menos</button>`;
       };
-      groups.forEach(([key,host,rows,empty])=>renderGroup(key,host,rows,empty));
+      const tabGroups=groups.filter(([key])=>key!=='blocked');
+      const availableTabs=tabGroups.filter(([, , rows])=>rows.some(matches)).map(([key])=>key);
+      if(!availableTabs.includes(planningActiveTab)) planningActiveTab=availableTabs[0]||'';
+      document.querySelectorAll('[data-plan-tab]').forEach(button=>{
+        const key=button.dataset.planTab, selected=key===planningActiveTab;
+        button.hidden=!availableTabs.includes(key);button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;
+        const panel=$(button.getAttribute('aria-controls'));panel.hidden=!selected;
+      });
+      groups.forEach(([key,host,rows,empty])=>{
+        if(key==='blocked'||key===planningActiveTab) renderGroup(key,host,rows,empty);
+        else $(host).replaceChildren();
+      });
       $('planningBlockedCount').textContent = String(filtered.filter(x=>x.category==='blocked').length);
       $('planningFilterSummary').textContent=`${filtered.length} de ${allRows.length} conteúdos ativos; ${filtered.filter(x=>x.category==='blocked').length} aguardam pré-requisitos.`;
       const suggested = filtered.find(x=>x.category==='priority') || filtered.find(x=>x.category==='continuity') || filtered.find(x=>x.category==='free');
@@ -2267,8 +2288,18 @@
     for(const id of ['planningFilterArea','planningFilterSubject','planningFilterStatus','planningFilterBlocked']) $(id).addEventListener('change',()=>{planningExpanded.clear();renderPlanning()});
     $('planningFilterSearch').addEventListener('input',()=>{planningExpanded.clear();renderPlanning()});
     $('planejamento').addEventListener('click',e=>{
+      const tab=e.target.closest('[data-plan-tab]');
+      if(tab){planningActiveTab=tab.dataset.planTab;renderPlanning();return;}
       const more=e.target.closest('[data-plan-expand]');
-      if(more){const key=more.dataset.planExpand;if(planningExpanded.has(key))planningExpanded.delete(key);else planningExpanded.add(key);renderPlanning();return;}
+      if(more){const key=more.dataset.planExpand;planningExpanded.set(key,(planningExpanded.get(key)||5)+5);renderPlanning();return;}
+      const collapse=e.target.closest('[data-plan-collapse]');
+      if(collapse){planningExpanded.delete(collapse.dataset.planCollapse);renderPlanning();return;}
+    });
+    $('planejamento').addEventListener('keydown',e=>{
+      if(!e.target.matches('[data-plan-tab]')||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+      e.preventDefault();const tabs=[...document.querySelectorAll('[data-plan-tab]')].filter(t=>!t.hidden),index=tabs.indexOf(e.target);
+      const next=tabs[e.key==='Home'?0:e.key==='End'?tabs.length-1:(index+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];
+      if(next){planningActiveTab=next.dataset.planTab;renderPlanning();next.focus();}
     });
     function applyPlanningCatalog(automatic=false) {
       if(!planningCatalog){toast('O catálogo ainda não carregou. Tente novamente em instantes.');return;}
